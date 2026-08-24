@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.occurrence-prefix-generic-lowering",
+  "title": "individual / portion occurrence prefixes do not lower to distinct kinds",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "The occurrence prefixes individual (`individual def`/`individual`), portion (`portion`), snapshot and timeslice parse but do not lower to their distinct occurrence element kinds — `individual def` in particular is not recognised as an OccurrenceDefinition marked individual, and the usage prefixes drop to a generic ReferenceUsage/OccurrenceUsage without their individual/portion role. An implementation limitation, not a language restriction; the concepts exist in the grammar.",
+  "keywords": [
+    "individual-definition",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "IndividualDefinition"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.occurrence-prefix-generic-lowering"
+  ],
+  "related_cards": [
+    "sysml.structure.occurrence-definition",
+    "sysml.structure.occurrence-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.cases.objective",
+  "title": "Objective",
+  "language": "SysML",
+  "category": [
+    "cases"
+  ],
+  "summary": "An objective states the requirement a case aims to satisfy — the goal that defines when the case has succeeded. It is written with the objective keyword inside a case and lowers to an objective membership carrying the requirement usage.",
+  "keywords": [
+    "objective",
+    "goal",
+    "requirement"
+  ],
+  "aliases": [
+    "ObjectiveRequirementUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "ObjectiveRequirementUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.22.4",
+      "anchor": "objectivemembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "UsageExtensionKeyword"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "ConstraintUsageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "RequirementBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "UsageExtensionKeyword",
+    "ConstraintUsageDeclaration",
+    "RequirementBody"
+  ],
+  "semantic_types": [
+    "ObjectiveMembership"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.cases.objective.positive.objective"
+    ],
+    "negative": [
+      "sysml.cases.objective.negative.malformed-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ObjectiveMembership",
+    "authority": "SysML",
+    "supertypes": [
+      "FeatureMembership"
+    ],
+    "shacl_shape": "ObjectiveMembershipShape",
+    "properties": [
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#ObjectiveMembership",
+      "references/sysmlv2/SysML-shapes.ttl#ObjectiveMembershipShape"
+    ]
+  }
+}

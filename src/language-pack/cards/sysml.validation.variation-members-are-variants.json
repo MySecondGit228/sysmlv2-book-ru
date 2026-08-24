@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.variation-members-are-variants",
+  "title": "Variation Members Are Variants",
+  "language": "SysML",
+  "category": [
+    "validation"
+  ],
+  "summary": "An owned usage of a variation must be a variant",
+  "keywords": [
+    "variation",
+    "members",
+    "are",
+    "variants",
+    "definition",
+    "usage",
+    "s082",
+    "s083",
+    "validation"
+  ],
+  "aliases": [
+    "S082",
+    "S083"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.6.2",
+      "anchor": "definition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "Definition",
+    "Usage"
+  ],
+  "validation_rules": [
+    "S082",
+    "S083"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Definition",
+    "authority": "SysML",
+    "supertypes": [
+      "Classifier"
+    ],
+    "shacl_shape": "DefinitionShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRendering",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#Definition",
+      "references/sysmlv2/SysML-shapes.ttl#DefinitionShape"
+    ]
+  }
+}

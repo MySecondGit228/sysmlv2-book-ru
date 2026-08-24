@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.constraint-usage-discovered",
+  "title": "Constraint Usage Discovered",
+  "language": "SysML",
+  "category": [
+    "expression",
+    "validation"
+  ],
+  "summary": "A `ConstraintUsage` and an `AssertConstraintUsage` are both surfaced as evaluable constraints.",
+  "keywords": [
+    "constraint",
+    "usage",
+    "discovered",
+    "constraints expressions",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "constraint-usage-discovered"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.20",
+      "anchor": "constraints",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "constraint-usage-discovered"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/constraints-expressions.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "e59cae873f99394081c7465cb648b5b1d870c6f3e5e5ccd2cd533318e101d8d4",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

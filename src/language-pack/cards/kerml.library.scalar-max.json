@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.library.scalar-max",
+  "title": "max (Scalar Function)",
+  "language": "KerML",
+  "category": [
+    "library"
+  ],
+  "summary": "The Kernel scalar function returning whichever of its two ordered scalar operands is the greater. Invoked as `max(a, b)` in expressions.",
+  "keywords": [
+    "max",
+    "library",
+    "kerml",
+    "maximum",
+    "greater",
+    "scalar",
+    "function",
+    "comparison",
+    "(scalar",
+    "function)"
+  ],
+  "aliases": [
+    "max"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "9.4.4",
+      "anchor": "scalar-functions",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "kerml.library.scalar-min"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Kernel Libraries/Kernel Function Library/ScalarFunctions.kerml",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "3a6baf3962079a395304f0a811f3b58da09f18f91aaf76ceef5f81ebeae7a258",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

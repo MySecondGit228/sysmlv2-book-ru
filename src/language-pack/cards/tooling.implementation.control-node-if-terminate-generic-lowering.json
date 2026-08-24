@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.control-node-if-terminate-generic-lowering",
+  "title": "if / terminate action nodes do not lower to distinct node kinds",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "The `if` control node and the `terminate` action node parse cleanly, but the lowering does not materialize their distinct IfActionUsage / TerminateActionUsage kinds — an `if` conditional succession lowers to a generic TransitionUsage and `terminate` does not surface a terminate node. An implementation limitation, not a language restriction; the grammar declares both node kinds.",
+  "keywords": [
+    "if-node",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "IfNode"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.control-node-if-terminate-generic-lowering"
+  ],
+  "related_cards": [
+    "sysml.behavior.transition-usage",
+    "sysml.behavior.action-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

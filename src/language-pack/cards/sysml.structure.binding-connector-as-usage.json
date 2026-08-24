@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.binding-connector-as-usage",
+  "title": "Binding Connector (as Usage)",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A binding connector as usage, written bind a = b, asserts that two features have the same value at all times. It lowers to a distinct BindingConnectorAsUsage — the SysML usage form of a KerML binding connector.",
+  "keywords": [
+    "bind",
+    "binding",
+    "equal",
+    "=",
+    "connector",
+    "(as",
+    "usage)"
+  ],
+  "aliases": [
+    "BindingConnectorAsUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "BindingConnectorAsUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.13.2",
+      "anchor": "bindingconnectorasusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "UsagePrefix"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "rule-ref",
+              "name": "BindingKeyword"
+            },
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "UsageDeclaration"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "bind"
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "ConnectorEndMember"
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "="
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "ConnectorEndMember"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "UsagePrefix",
+    "BindingKeyword",
+    "UsageDeclaration",
+    "ConnectorEndMember",
+    "DefinitionBody"
+  ],
+  "semantic_types": [
+    "BindingConnectorAsUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.binding-connector-as-usage.positive.bind"
+    ],
+    "negative": [
+      "sysml.structure.binding-connector-as-usage.negative.missing-ends"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "BindingConnectorAsUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "BindingConnector",
+      "ConnectorAsUsage"
+    ],
+    "shacl_shape": "BindingConnectorAsUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "targetFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#BindingConnectorAsUsage",
+      "references/sysmlv2/SysML-shapes.ttl#BindingConnectorAsUsageShape"
+    ]
+  }
+}

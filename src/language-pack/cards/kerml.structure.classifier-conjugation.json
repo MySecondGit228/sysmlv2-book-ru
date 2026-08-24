@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.classifier-conjugation",
+  "title": "Classifier Conjugation",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A classifier conjugation (`classifier C ~ D;` or `... conjugates D;`) declares a classifier as the conjugate of another, inheriting its features with directions reversed. The grammar rule `ClassifierConjugation` returns Conjugation — the declaring classifier is the conjugatedType, the target the originalType; there is no distinct ClassifierConjugation metaclass.",
+  "keywords": [
+    "classifier",
+    "conjugates",
+    "conjugation"
+  ],
+  "aliases": [
+    "ClassifierConjugation"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "ClassifierConjugation"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.2.4.2.1",
+      "anchor": "classifiers",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "assignment",
+    "feature": "originalType",
+    "operator": "=",
+    "item": {
+      "op": "cross-ref",
+      "name": "Classifier"
+    }
+  },
+  "rule_dependencies": [
+    "Classifier"
+  ],
+  "semantic_types": [
+    "Conjugation"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.classifier-conjugation.positive.classifier-tilde"
+    ],
+    "negative": [
+      "kerml.structure.classifier-conjugation.negative.unresolved-original"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

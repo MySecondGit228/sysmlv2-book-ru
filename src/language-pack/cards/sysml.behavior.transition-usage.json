@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.transition-usage",
+  "title": "Transition Usage",
+  "language": "SysML",
+  "category": [
+    "behavior",
+    "state-machine"
+  ],
+  "summary": "A transition usage specifies a change from a source state to a target state, optionally guarded by a condition and carrying trigger and effect behaviors. It is written with the transition keyword and a then target.",
+  "keywords": [
+    "transition",
+    "trigger",
+    "guard",
+    "first",
+    "then",
+    "usage"
+  ],
+  "aliases": [
+    "TransitionUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "TransitionUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.18.9",
+      "anchor": "transitionusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "TransitionUsageKeyword"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "UsageDeclaration"
+              }
+            },
+            {
+              "op": "keyword",
+              "value": "first"
+            }
+          ]
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "TransitionSourceMember"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "EmptyParameterMember"
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "assignment",
+              "feature": "ownedRelationship",
+              "operator": "+=",
+              "item": {
+                "op": "rule-ref",
+                "name": "EmptyParameterMember"
+              }
+            },
+            {
+              "op": "assignment",
+              "feature": "ownedRelationship",
+              "operator": "+=",
+              "item": {
+                "op": "rule-ref",
+                "name": "TriggerActionMember"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "GuardExpressionMember"
+          }
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "EffectBehaviorMember"
+          }
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "then"
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "TransitionSuccessionMember"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "ActionBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "TransitionUsageKeyword",
+    "UsageDeclaration",
+    "TransitionSourceMember",
+    "EmptyParameterMember",
+    "TriggerActionMember",
+    "GuardExpressionMember",
+    "EffectBehaviorMember",
+    "TransitionSuccessionMember",
+    "ActionBody"
+  ],
+  "semantic_types": [
+    "TransitionUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.transition-usage.positive.basic"
+    ],
+    "negative": [
+      "sysml.behavior.transition-usage.negative.missing-target"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "TransitionUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "ActionUsage"
+    ],
+    "shacl_shape": "TransitionUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "source",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "ActionUsage"
+      },
+      {
+        "name": "target",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "ActionUsage"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#TransitionUsage",
+      "references/sysmlv2/SysML-shapes.ttl#TransitionUsageShape"
+    ]
+  }
+}

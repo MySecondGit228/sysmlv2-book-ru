@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.quantity-arithmetic-dimension-rules",
+  "title": "Quantity Arithmetic Dimension Rules",
+  "language": "SysML",
+  "category": [
+    "behavior",
+    "validation"
+  ],
+  "summary": "+/− require equal dimension; × multiplies dimensions; relational ops require same quantity type.",
+  "keywords": [
+    "quantity",
+    "arithmetic",
+    "dimension",
+    "rules",
+    "ode physics",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "quantity-arithmetic-dimension-rules"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "9.8.9.1",
+      "anchor": "quantity-calculations-overview",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "quantity-arithmetic-dimension-rules"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/ode-physics.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "a2da516fe830d86a11c820de40919edbadb68efea8e09fdfdb20e0e2ec92b105",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

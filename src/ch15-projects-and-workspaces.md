@@ -12,7 +12,7 @@ That works fine for a single engineer experimenting. It breaks down when you nee
 - Reproduce the exact same dependency versions on every machine
 - Distribute your model as a publishable archive
 
-SysML v2 project infrastructure solves all of these. This chapter walks you through it by wrapping the coffee machine model in a proper project.
+`sysml-rs` project tooling addresses these workflow needs. This chapter walks through it by wrapping the coffee machine model in a proper project.
 
 ## Tooling Scope (Read This First)
 
@@ -32,24 +32,16 @@ Navigate to your coffee machine directory and run:
 sysml init
 ```
 
-This creates a `sysml.toml` manifest and a starter source file:
+For a fresh directory, this creates only a `sysml.toml` manifest and a starter source file:
 
 ```text
 coffee-machine/
-    sysml.toml
-    src/
-        main.sysml
-    types.sysml
-    parts.sysml
+├── sysml.toml
+└── src/
+    └── main.sysml
 ```
 
-The output confirms what was created:
-
-```text
-Created SysML project 'coffee-machine' in coffee-machine/
-  coffee-machine/sysml.toml
-  coffee-machine/src/main.sysml
-```
+If you initialize an existing coffee-machine directory, its model files remain where they are. The command prints the manifest and starter-file paths it created; the paths are absolute or relative to your current shell location.
 
 Alternatively, if you want to create a new project in a fresh directory rather than initializing the current one, pass `--name`:
 
@@ -59,14 +51,17 @@ sysml init --name coffee-machine
 
 This creates the `coffee-machine/` directory alongside the manifest and starter file.
 
-Run `sysml info` to see a summary:
+Run `sysml info` to see a summary. The output includes the project identity and effective standard-library selection:
 
 ```text
 Project: coffee-machine
 Version: 0.1.0
 SysML Edition: 2025
 IRI: urn:sysml:coffee-machine
-Manifest: coffee-machine/sysml.toml
+Manifest: /path/to/coffee-machine/sysml.toml
+Standard Libraries:
+  - semantic
+  ...
 ```
 
 That is a valid project. One command, and your loose directory of `.sysml` files now has identity.
@@ -112,10 +107,10 @@ authors = ["Alice <alice@example.com>"]
 
 - **description** is a one-line summary for humans.
 - **license** is an SPDX identifier such as `"MIT"` or `"Apache-2.0"`.
-- **sysml-edition** is the year of the SysML specification your model targets. Defaults to `"2025"`.
+- **sysml-edition** declares the SysML edition your project targets. It defaults to `"2025"`; sysml-rs records it in package metadata and validates it in supported tooling.
 - **authors** is a list of author strings.
 
-The `sysml-edition` field determines which version of the standard library is loaded. If you omit it, the tool defaults to the 2025 edition.
+The edition declaration does not select a separate local standard-library set in the current tool. That selection is controlled by `[stdlib]` below. If you omit `sysml-edition`, sysml-rs defaults it to the 2025 edition.
 
 ## Project IRIs
 
@@ -146,54 +141,45 @@ IRI: urn:acme:coffee-machine
 
 For internal projects and workspace dependencies, the auto-generated IRI is fine. Custom IRIs matter when you distribute to a registry or want a stable identifier independent of project name.
 
-## Standard Library Tiers
+## Selecting Standard Libraries
 
-Every SysML v2 project automatically loads a core set of standard libraries. These are split into tiers:
-
-**Tier 0+1 (always loaded):** These libraries are available in every project with no configuration required.
-
-| Library | What it provides |
-|---------|-----------------|
-| KerML Semantic Library | Base classifier and feature semantics |
-| KerML Data Type Library | `ScalarValues`, `String`, `Integer`, `Real`, `Boolean` |
-| KerML Function Library | Arithmetic and comparison operators |
-| SysML Systems Library | `Parts`, `Actions`, `States`, `Connections`, `Requirements`, `ISQ`, `SI` |
-
-This is why `import ScalarValues::*` has always worked in previous chapters -- `ScalarValues` is part of the Systems Library that loads automatically.
-
-**Tier 2 (opt-in):** These domain libraries are not loaded by default. They are larger and specialized, so you enable only what your project needs.
+This section describes **sysml-rs selection policy**, not a SysML language rule. A project with no `[stdlib]` section enables all ten embedded standard-library packages:
 
 | Library key | What it provides |
 |-------------|-----------------|
-| `quantities-and-units` | Extended quantities and units beyond ISQ/SI |
-| `analysis` | Trade study, objective, and measure definitions |
+| `semantic` | KerML semantic-library vocabulary |
+| `data-type` | Data types including `ScalarValues`, `String`, `Integer`, `Real`, and `Boolean` |
+| `function` | KerML function-library vocabulary |
+| `systems` | SysML systems-library vocabulary, including parts, actions, states, connections, requirements, ISQ, and SI |
+| `analysis` | Trade-study, objective, and measure definitions |
+| `cause-and-effect` | Cause-and-effect and FMEA patterns |
 | `geometry` | Spatial shapes, coordinates, and transforms |
 | `metadata` | Annotation and metadata framework |
-| `cause-and-effect` | Cause-and-effect and FMEA patterns |
+| `quantities-and-units` | Extended quantities and units beyond ISQ/SI |
 | `requirement-derivation` | Requirement decomposition and tracing |
 
-To enable a Tier 2 library, add a `[stdlib]` section to your `sysml.toml`:
+`sysml info` reports this effective selection under `Standard Libraries`; `sysml info --json` reports it as the `stdlib` array.
+
+Use `[stdlib]` only when you want to restrict that default set. `include_only` is an allowlist, and `exclude` removes entries after the allowlist is applied:
 
 ```toml
 [stdlib]
-quantities-and-units = true
-analysis = true
+include_only = [
+    "semantic",
+    "data-type",
+    "function",
+    "systems",
+    "analysis",
+    "quantities-and-units",
+]
+exclude = ["quantities-and-units"]
 ```
 
-After adding this, `sysml info` shows the enabled domain libraries:
+This leaves `semantic`, `data-type`, `function`, `systems`, and `analysis` enabled. If you omit `include_only`, `exclude` instead removes libraries from the default set of ten. An `exclude` entry of `"all"` or `"*"` disables all standard libraries.
 
-```text
-Project: coffee-machine
-Version: 0.1.0
-SysML Edition: 2025
-IRI: urn:sysml:coffee-machine
-Manifest: coffee-machine/sysml.toml
-Domain Libraries:
-  - quantities-and-units
-  - analysis
-```
+Older boolean-keyed examples such as `analysis = true` are invalid: the manifest parser rejects unknown keys in `[stdlib]`.
 
-When you build a `.kpar` with `sysml package`, enabled standard libraries are emitted as usage entries in the generated `.project.json` inside the archive. You still author the selection in `[stdlib]` in `sysml.toml`.
+When you build a `.kpar` with `sysml package`, the effective standard-library selection is emitted as usage entries in the generated `.project.json` inside the archive. You still author the selection in `[stdlib]` in `sysml.toml`.
 
 ## Adding Project Dependencies
 
@@ -291,7 +277,7 @@ Each `[[package]]` entry records a resolved dependency. The `source` field uses 
 - `registry:` -- a registry with the resolved version
 - `stdlib` -- a standard library entry (reserved in lock format)
 
-Current implementation note: lock resolution is complete for path dependencies. Git/KPAR/registry resolution is still in-progress in the resolver, so those entries may stay out of `sysml.lock` until that support lands.
+sysml-rs resolves path, Git, KPAR, and configured registry dependencies before writing the lock. Remote sources are cached and carry checksum evidence where the source provides it. Resolution can still fail for an unavailable URL, missing Git revision, invalid archive, or unavailable registry; treat the command result and `sysml.lock` as the authoritative record for a particular project.
 
 The lock file ensures that everyone on the team resolves to the same versions. Commit `sysml.lock` to version control alongside your `sysml.toml`.
 
@@ -504,9 +490,9 @@ authors = ["Alice <alice@example.com>"]
 [package]
 iri = "urn:acme:coffee-machine"
 
-# Tier 2 domain libraries to load (Tier 0+1 always loaded automatically)
+# Optional: restrict the default set of ten standard libraries.
 [stdlib]
-quantities-and-units = true
+include_only = ["semantic", "data-type", "function", "systems", "analysis"]
 
 # Project dependencies
 [dependencies]
@@ -521,7 +507,7 @@ sensor-defs = { kpar = "https://example.com/sensors-v2.kpar" }
 
 **Looking for `.project.json` or `.meta.json` in your source tree.** Day-to-day authoring uses `sysml.toml` and `sysml.lock`. The JSON project/meta files are interchange artifacts (not files you normally maintain by hand in the working project directory).
 
-**Using `urn:kpar:` IRIs for standard library dependencies.** The `urn:kpar:` scheme from earlier documentation is no longer used. Standard library loading is controlled by the `[stdlib]` section in `sysml.toml`. You do not add standard libraries to `[dependencies]` -- they are not project dependencies, they are part of the toolchain.
+**Adding standard libraries to `[dependencies]`.** Standard-library selection is controlled by `[stdlib]`, not by a dependency entry. With no `[stdlib]` section, sysml-rs enables all ten embedded standard-library packages; use `include_only` or `exclude` only to change that selection.
 
 **Forgetting to commit `sysml.lock`.** The lock file pins exact resolved versions for reproducibility. If you commit `sysml.toml` but not `sysml.lock`, different team members may resolve to different versions of the same dependency. Always commit both.
 
@@ -532,7 +518,7 @@ sensor-defs = { kpar = "https://example.com/sensors-v2.kpar" }
 ## What You Have Built
 
 The model is now a project rather than a pile of files. It has a manifest that
-names it and pins its library tier, a stable IRI, declared dependencies with a
+names it and records its standard-library selection, a stable IRI, declared dependencies with a
 lock file beside them so a colleague resolves exactly what you resolved, and --
 if it grew that far -- a workspace holding several projects that reference each
 other by name instead of by relative path.

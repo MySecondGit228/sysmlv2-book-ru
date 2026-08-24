@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.enumerated-value",
+  "title": "Enumerated Value",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An enumerated value is the member form inside an enumeration definition. The spec models it as an EnumerationUsage (the grammar rule `EnumeratedValue` returns EnumerationUsage), so both the bare-name value form and the `enum <name>` form lower to an EnumerationUsage via a VariantMembership — there is no distinct EnumeratedValue metaclass.",
+  "keywords": [
+    "enum",
+    "enumerated",
+    "literal",
+    "value"
+  ],
+  "aliases": [
+    "EnumeratedValue"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "EnumeratedValue"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.8.2",
+      "anchor": "enumeration-definitions-and-usages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "UsageExtensionKeyword"
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "rule-ref",
+          "name": "EnumerationUsageKeyword"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "Usage"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "UsageExtensionKeyword",
+    "EnumerationUsageKeyword",
+    "Usage"
+  ],
+  "semantic_types": [
+    "EnumerationUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.enumerated-value.positive.bare-value"
+    ],
+    "negative": [
+      "sysml.structure.enumerated-value.negative.empty-value"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

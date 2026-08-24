@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.requirements.actor",
+  "title": "Actor",
+  "language": "SysML",
+  "category": [
+    "requirements"
+  ],
+  "summary": "An actor is an external party — a person, system, or role — that interacts with the subject of a requirement or case. It is written with the actor keyword and lowers to an actor membership carrying the actor part.",
+  "keywords": [
+    "actor",
+    "external",
+    "role"
+  ],
+  "aliases": [
+    "ActorUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "ActorUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.21.2",
+      "anchor": "actormembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "keyword",
+        "value": "actor"
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "UsageExtensionKeyword"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "Usage"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "UsageExtensionKeyword",
+    "Usage"
+  ],
+  "semantic_types": [
+    "ActorMembership"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.requirements.actor.positive.actor"
+    ],
+    "negative": [
+      "sysml.requirements.actor.negative.malformed-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ActorMembership",
+    "authority": "SysML",
+    "supertypes": [
+      "ParameterMembership"
+    ],
+    "shacl_shape": "ActorMembershipShape",
+    "properties": [
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#ActorMembership",
+      "references/sysmlv2/SysML-shapes.ttl#ActorMembershipShape"
+    ]
+  }
+}

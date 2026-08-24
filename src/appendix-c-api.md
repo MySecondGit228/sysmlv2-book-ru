@@ -93,15 +93,39 @@ The same command is also reachable as a named route at `POST /api/commands/sysml
 
 ### Diagrams and views
 
-| Method | Path                                                   | Purpose                                              |
-|--------|--------------------------------------------------------|------------------------------------------------------|
-| GET    | `/models/:uri/diagram?view=general&expanded=`          | Diagram payload for the URL-named view.              |
-| GET    | `/models/:uri/views`                                   | List view definitions and usages in the model.       |
-| GET    | `/models/:uri/views/:view_id/render`                   | Render a specific view.                              |
+| Method | Path | Purpose |
+|--------|------|---------|
+| GET | `/models/:uri/views` | List declared view definitions and usages in the model. |
+| GET | `/models/:uri/views/:view_id/render` | Render a declared view as a renderer-neutral **ViewModel**. |
+| POST | `/views/scratch` | Produce a `view scratch` source snippet for an `expose` selection (a mutation route). |
 
-#### The diagram payload over the wire
+#### View data over the wire
 
-`GET /models/:uri/diagram` returns a `DiagramPayload` -- a JSON envelope with a discriminated `kind` field. Four `kind` values are supported today: `Interconnection`, `ActionFlow`, `StateTransition`, and `Browser`. Each carries a typed `nodes` and `edges` array; node and edge IDs are stable across renders for the same `(uri, view, expanded)` tuple. The MCP wrapper `sysml.views.render` returns the same envelope; the REST and MCP transports share a single producer.
+The forward diagram contract is the renderer-agnostic **`ViewModel`**: a scene plus design tokens, text-map, interaction descriptors, frame metadata, and (where applicable) a non-graph model. Call it through the native command surface, either with `POST /api/command` or its catalogued named alias `POST /api/commands/sysml.diagram.viewmodel`:
+
+```json
+{
+  "command": "sysml.diagram.viewmodel",
+  "params": {
+    "uri": "coffee.sysml",
+    "view_usage_id": "<declared-view-element-id>",
+    "expanded_ids": []
+  }
+}
+```
+
+`GET /commands` is the machine-readable catalog for the command surface; use it rather than copying a fixed command list into a client. The React-SVG application consumes `ViewModel`.
+
+`GET /models/:uri/views/:view_id/render` returns the same `ViewModel` contract as the named command. No native `GET /models/:uri/diagram` route is registered.
+
+To create a scratch-view snippet, post the selected names to the root-scoped route:
+
+```json
+POST /views/scratch
+{ "expose": ["Coffee::Brewer"] }
+```
+
+Like other native writes, this route requires `Authorization: Bearer <token>` when `SYSML_API_TOKEN` is configured.
 
 ### Sessions API
 

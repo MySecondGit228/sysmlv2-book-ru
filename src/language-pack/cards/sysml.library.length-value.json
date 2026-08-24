@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.library.length-value",
+  "title": "LengthValue (ISQ Base Quantity)",
+  "language": "SysML",
+  "category": [
+    "library"
+  ],
+  "summary": "The ISQ base quantity kind for length (dimension L). A LengthValue is a scalar quantity measured in a LengthUnit such as metre.",
+  "keywords": [
+    "lengthvalue",
+    "library",
+    "sysml",
+    "length",
+    "isq",
+    "quantity",
+    "dimension",
+    "l",
+    "(isq",
+    "base",
+    "quantity)"
+  ],
+  "aliases": [
+    "LengthValue"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "9.8.4",
+      "anchor": "isq",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.metre"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Domain Libraries/Quantities and Units/ISQBase.sysml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "cc5dc730d2a7167e914431a6f12d0318f792a5c6e2a204a37df9ab33f5e98435",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.feature-typing",
+  "title": "Feature Typing",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A feature typing relates a feature to a type that classifies it — the relationship behind `x : T`. The same abstract-syntax relationship is realized by two divergent concrete syntaxes: KerML's `'typing' typedFeature (':'|'typed' 'by') FeatureType` versus SysML's `OwnedFeatureTyping | ConjugatedPortTyping` dispatcher.",
+  "keywords": [
+    "typing",
+    "typed",
+    "by",
+    "feature"
+  ],
+  "aliases": [
+    "FeatureTyping"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "FeatureTyping"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.3.7",
+      "anchor": "featuretyping",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OwnedFeatureTyping"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ConjugatedPortTyping"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OwnedFeatureTyping",
+    "ConjugatedPortTyping"
+  ],
+  "semantic_types": [
+    "FeatureTyping"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.feature-typing.positive.typed-feature"
+    ],
+    "negative": [
+      "sysml.structure.feature-typing.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "kerml.structure.feature-typing"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.requirements.assert-constraint",
+  "title": "Assert Constraint",
+  "language": "SysML",
+  "category": [
+    "requirements"
+  ],
+  "summary": "An asserted constraint states a boolean condition that is claimed to hold for the enclosing element — it is taken as true rather than required or assumed. It is written with the assert keyword and lowers to a distinct assert-constraint usage.",
+  "keywords": [
+    "assert",
+    "constraint",
+    "holds",
+    "not"
+  ],
+  "aliases": [
+    "AssertConstraintUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "AssertConstraintUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.20.2",
+      "anchor": "assertconstraintusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "assert"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "isNegated",
+          "operator": "?=",
+          "item": {
+            "op": "keyword",
+            "value": "not"
+          }
+        }
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "assignment",
+                "feature": "ownedRelationship",
+                "operator": "+=",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "OwnedReferenceSubsetting"
+                }
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "FeatureSpecializationPart"
+                }
+              }
+            ]
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "rule-ref",
+                "name": "ConstraintUsageKeyword"
+              },
+              {
+                "op": "rule-ref",
+                "name": "ConstraintUsageDeclaration"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "rule-ref",
+        "name": "CalculationBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "OwnedReferenceSubsetting",
+    "FeatureSpecializationPart",
+    "ConstraintUsageKeyword",
+    "ConstraintUsageDeclaration",
+    "CalculationBody"
+  ],
+  "semantic_types": [
+    "AssertConstraintUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.requirements.assert-constraint.positive.assert"
+    ],
+    "negative": [
+      "sysml.requirements.assert-constraint.negative.malformed-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "AssertConstraintUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "ConstraintUsage",
+      "Invariant"
+    ],
+    "shacl_shape": "AssertConstraintUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#AssertConstraintUsage",
+      "references/sysmlv2/SysML-shapes.ttl#AssertConstraintUsageShape"
+    ]
+  }
+}

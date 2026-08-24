@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.binding-connector",
+  "title": "Binding Connector",
+  "language": "KerML",
+  "category": [
+    "structure",
+    "connection"
+  ],
+  "summary": "A binding connector asserts that its two ends are the same thing — a binding that forces the connected features to have identical values. It is written with the equals form.",
+  "keywords": [
+    "binding",
+    "bind",
+    "equal",
+    "connector"
+  ],
+  "aliases": [
+    "BindingConnector"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "BindingConnector"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.2.5.5.2",
+      "anchor": "binding-connectors",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "FeaturePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "binding"
+      },
+      {
+        "op": "rule-ref",
+        "name": "BindingConnectorDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "TypeBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "FeaturePrefix",
+    "BindingConnectorDeclaration",
+    "TypeBody"
+  ],
+  "semantic_types": [
+    "BindingConnectorAsUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.binding-connector.positive.bind"
+    ],
+    "negative": [
+      "kerml.structure.binding-connector.negative.missing-value"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

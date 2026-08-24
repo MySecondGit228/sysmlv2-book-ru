@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.at-most-one-state-subaction",
+  "title": "At Most One State Subaction",
+  "language": "SysML",
+  "category": [
+    "validation"
+  ],
+  "summary": "A state definition may have at most one entry, one do, and one exit action",
+  "keywords": [
+    "at",
+    "most",
+    "one",
+    "state",
+    "subaction",
+    "statedefinition",
+    "stateusage",
+    "s068",
+    "s069",
+    "validation"
+  ],
+  "aliases": [
+    "S068",
+    "S069"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.18.5",
+      "anchor": "statedefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "StateDefinition",
+    "StateUsage"
+  ],
+  "validation_rules": [
+    "S068",
+    "S069"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.behavior.state-definition",
+    "sysml.behavior.state-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

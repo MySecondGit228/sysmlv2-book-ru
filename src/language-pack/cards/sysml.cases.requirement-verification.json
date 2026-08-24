@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.cases.requirement-verification",
+  "title": "Requirement Verification",
+  "language": "SysML",
+  "category": [
+    "cases"
+  ],
+  "summary": "A requirement verification names the requirement a verification case is checking, tying the case's verdict to that requirement. It is written with the verify keyword and lowers to a requirement-verification membership carrying the requirement usage.",
+  "keywords": [
+    "verify",
+    "requirement",
+    "verdict",
+    "verification"
+  ],
+  "aliases": [
+    "RequirementVerificationUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "RequirementVerificationUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.24.2",
+      "anchor": "requirementverificationmembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "assignment",
+            "feature": "ownedRelationship",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "OwnedReferenceSubsetting"
+            }
+          },
+          {
+            "op": "zero-or-more",
+            "item": {
+              "op": "rule-ref",
+              "name": "FeatureSpecialization"
+            }
+          },
+          {
+            "op": "rule-ref",
+            "name": "RequirementBody"
+          }
+        ]
+      },
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "choice",
+            "items": [
+              {
+                "op": "sequence",
+                "items": [
+                  {
+                    "op": "zero-or-more",
+                    "item": {
+                      "op": "rule-ref",
+                      "name": "UsageExtensionKeyword"
+                    }
+                  },
+                  {
+                    "op": "rule-ref",
+                    "name": "RequirementUsageKeyword"
+                  }
+                ]
+              },
+              {
+                "op": "one-or-more",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "UsageExtensionKeyword"
+                }
+              }
+            ]
+          },
+          {
+            "op": "rule-ref",
+            "name": "ConstraintUsageDeclaration"
+          },
+          {
+            "op": "rule-ref",
+            "name": "RequirementBody"
+          }
+        ]
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OwnedReferenceSubsetting",
+    "FeatureSpecialization",
+    "RequirementBody",
+    "UsageExtensionKeyword",
+    "RequirementUsageKeyword",
+    "ConstraintUsageDeclaration"
+  ],
+  "semantic_types": [
+    "RequirementVerificationMembership"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.cases.requirement-verification.positive.verify"
+    ],
+    "negative": [
+      "sysml.cases.requirement-verification.negative.malformed-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "RequirementVerificationMembership",
+    "authority": "SysML",
+    "supertypes": [
+      "RequirementConstraintMembership"
+    ],
+    "shacl_shape": "RequirementVerificationMembershipShape",
+    "properties": [
+      {
+        "name": "kind",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "verifiedRequirement",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#RequirementVerificationMembership",
+      "references/sysmlv2/SysML-shapes.ttl#RequirementVerificationMembershipShape"
+    ]
+  }
+}

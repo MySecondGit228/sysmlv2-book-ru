@@ -1073,82 +1073,7 @@
           {
             "Edge": {
               "endpoint_mode": "StrictPort",
-              "id": "flow-5054c023-3942-4209-a39f-c1f138276fe9-33057c10-c7e2-45e4-960c-e7ac392386bd-12",
-              "kind": {
-                "ControlFlow": {
-                  "guard": null
-                }
-              },
-              "label": "",
-              "label_placement": {
-                "offset": null,
-                "position": 0.5,
-                "rotate": false,
-                "side": "on"
-              },
-              "precomputed_route": null,
-              "secondary_labels": [],
-              "source_id": "5054c023-3942-4209-a39f-c1f138276fe9",
-              "source_port_id": null,
-              "tags": [],
-              "target_id": "33057c10-c7e2-45e4-960c-e7ac392386bd",
-              "target_port_id": null
-            }
-          },
-          {
-            "Edge": {
-              "endpoint_mode": "StrictPort",
-              "id": "flow-33057c10-c7e2-45e4-960c-e7ac392386bd-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-13",
-              "kind": {
-                "ControlFlow": {
-                  "guard": null
-                }
-              },
-              "label": "",
-              "label_placement": {
-                "offset": null,
-                "position": 0.5,
-                "rotate": false,
-                "side": "on"
-              },
-              "precomputed_route": null,
-              "secondary_labels": [],
-              "source_id": "33057c10-c7e2-45e4-960c-e7ac392386bd",
-              "source_port_id": null,
-              "tags": [],
-              "target_id": "61f8b11d-3240-483f-9d0d-fcf93b2ddbf8",
-              "target_port_id": null
-            }
-          },
-          {
-            "Edge": {
-              "endpoint_mode": "StrictPort",
-              "id": "flow-77cd03d7-971a-433e-ac18-6d27f5f97d1b-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-14",
-              "kind": {
-                "ControlFlow": {
-                  "guard": null
-                }
-              },
-              "label": "",
-              "label_placement": {
-                "offset": null,
-                "position": 0.5,
-                "rotate": false,
-                "side": "on"
-              },
-              "precomputed_route": null,
-              "secondary_labels": [],
-              "source_id": "77cd03d7-971a-433e-ac18-6d27f5f97d1b",
-              "source_port_id": null,
-              "tags": [],
-              "target_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
-              "target_port_id": null
-            }
-          },
-          {
-            "Edge": {
-              "endpoint_mode": "StrictPort",
-              "id": "flow-7c43d741-4b53-4a62-bf7f-3cd1362c1529-33057c10-c7e2-45e4-960c-e7ac392386bd-15",
+              "id": "flow-7c43d741-4b53-4a62-bf7f-3cd1362c1529-33057c10-c7e2-45e4-960c-e7ac392386bd-12",
               "kind": {
                 "ControlFlow": {
                   "guard": null
@@ -1173,7 +1098,32 @@
           {
             "Edge": {
               "endpoint_mode": "StrictPort",
-              "id": "flow-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-8645f474-3e5d-4f50-9ef3-323291a4e0f7-16",
+              "id": "flow-77cd03d7-971a-433e-ac18-6d27f5f97d1b-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-13",
+              "kind": {
+                "ControlFlow": {
+                  "guard": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "77cd03d7-971a-433e-ac18-6d27f5f97d1b",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "StrictPort",
+              "id": "flow-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-8645f474-3e5d-4f50-9ef3-323291a4e0f7-14",
               "kind": {
                 "ControlFlow": {
                   "guard": null
@@ -1198,7 +1148,7 @@
           {
             "Edge": {
               "endpoint_mode": "StrictPort",
-              "id": "flow-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-77cd03d7-971a-433e-ac18-6d27f5f97d1b-17",
+              "id": "flow-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-77cd03d7-971a-433e-ac18-6d27f5f97d1b-15",
               "kind": {
                 "ControlFlow": {
                   "guard": null
@@ -1223,57 +1173,7 @@
           {
             "Edge": {
               "endpoint_mode": "StrictPort",
-              "id": "flow-8645f474-3e5d-4f50-9ef3-323291a4e0f7-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-18",
-              "kind": {
-                "ControlFlow": {
-                  "guard": null
-                }
-              },
-              "label": "",
-              "label_placement": {
-                "offset": null,
-                "position": 0.5,
-                "rotate": false,
-                "side": "on"
-              },
-              "precomputed_route": null,
-              "secondary_labels": [],
-              "source_id": "8645f474-3e5d-4f50-9ef3-323291a4e0f7",
-              "source_port_id": null,
-              "tags": [],
-              "target_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
-              "target_port_id": null
-            }
-          },
-          {
-            "Edge": {
-              "endpoint_mode": "StrictPort",
-              "id": "flow-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-2e4a0a8a-4b14-415d-817f-47208f8b08ae-19",
-              "kind": {
-                "ControlFlow": {
-                  "guard": null
-                }
-              },
-              "label": "",
-              "label_placement": {
-                "offset": null,
-                "position": 0.5,
-                "rotate": false,
-                "side": "on"
-              },
-              "precomputed_route": null,
-              "secondary_labels": [],
-              "source_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
-              "source_port_id": null,
-              "tags": [],
-              "target_id": "2e4a0a8a-4b14-415d-817f-47208f8b08ae",
-              "target_port_id": null
-            }
-          },
-          {
-            "Edge": {
-              "endpoint_mode": "StrictPort",
-              "id": "flow-33057010-dce7-45e4-9600-e7953c2386bd-7c43d741-4b53-4a62-bf7f-3cd1362c1529-20",
+              "id": "flow-33057010-dce7-45e4-9600-e7953c2386bd-7c43d741-4b53-4a62-bf7f-3cd1362c1529-16",
               "kind": {
                 "ControlFlow": {
                   "guard": null
@@ -1298,7 +1198,7 @@
           {
             "Edge": {
               "endpoint_mode": "StrictPort",
-              "id": "flow-33057010-dce7-45e4-9600-e7953c2386bd-5054c023-3942-4209-a39f-c1f138276fe9-21",
+              "id": "flow-33057010-dce7-45e4-9600-e7953c2386bd-5054c023-3942-4209-a39f-c1f138276fe9-17",
               "kind": {
                 "ControlFlow": {
                   "guard": null
@@ -1317,6 +1217,106 @@
               "source_port_id": null,
               "tags": [],
               "target_id": "5054c023-3942-4209-a39f-c1f138276fe9",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "StrictPort",
+              "id": "flow-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-2e4a0a8a-4b14-415d-817f-47208f8b08ae-18",
+              "kind": {
+                "ControlFlow": {
+                  "guard": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "2e4a0a8a-4b14-415d-817f-47208f8b08ae",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "StrictPort",
+              "id": "flow-5054c023-3942-4209-a39f-c1f138276fe9-33057c10-c7e2-45e4-960c-e7ac392386bd-19",
+              "kind": {
+                "ControlFlow": {
+                  "guard": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "5054c023-3942-4209-a39f-c1f138276fe9",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "33057c10-c7e2-45e4-960c-e7ac392386bd",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "StrictPort",
+              "id": "flow-33057c10-c7e2-45e4-960c-e7ac392386bd-61f8b11d-3240-483f-9d0d-fcf93b2ddbf8-20",
+              "kind": {
+                "ControlFlow": {
+                  "guard": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "33057c10-c7e2-45e4-960c-e7ac392386bd",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "61f8b11d-3240-483f-9d0d-fcf93b2ddbf8",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "StrictPort",
+              "id": "flow-8645f474-3e5d-4f50-9ef3-323291a4e0f7-320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8-21",
+              "kind": {
+                "ControlFlow": {
+                  "guard": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "8645f474-3e5d-4f50-9ef3-323291a4e0f7",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8",
               "target_port_id": null
             }
           },
@@ -1399,63 +1399,63 @@
       "2e4a0a8a-4b14-415d-817f-47208f8b08ae": {
         "col": 4,
         "end": 293,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 11,
         "start": 277
       },
       "320fa6e9-39eb-4ec5-9d08-d7fe6d6765c8": {
         "col": 4,
         "end": 443,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 21,
         "start": 437
       },
       "33057010-dce7-45e4-9600-e7953c2386bd": {
         "col": 4,
         "end": 338,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 14,
         "start": 333
       },
       "33057c10-c7e2-45e4-960c-e7ac392386bd": {
         "col": 4,
         "end": 387,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 17,
         "start": 382
       },
       "5054c023-3942-4209-a39f-c1f138276fe9": {
         "col": 4,
         "end": 220,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 8,
         "start": 208
       },
       "61f8b11d-3240-483f-9d0d-fcf93b2ddbf8": {
         "col": 4,
         "end": 432,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 20,
         "start": 425
       },
       "77cd03d7-971a-433e-ac18-6d27f5f97d1b": {
         "col": 4,
         "end": 248,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 9,
         "start": 225
       },
       "7c43d741-4b53-4a62-bf7f-3cd1362c1529": {
         "col": 4,
         "end": 203,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 7,
         "start": 190
       },
       "8645f474-3e5d-4f50-9ef3-323291a4e0f7": {
         "col": 4,
         "end": 272,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/brew-cycle-flow.sysml",
+        "file": "brew-cycle-flow.sysml",
         "line": 10,
         "start": 253
       }

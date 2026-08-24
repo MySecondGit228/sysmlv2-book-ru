@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.expression.constructor",
+  "title": "Constructor Expression",
+  "language": "Expressions",
+  "category": [
+    "expression"
+  ],
+  "summary": "A constructor expression (`new T(args)`) instantiates a type, binding some or all of its features to the argument results. The `new` keyword is the discriminator: `new Widget(size = 1)` lowers to a distinct ConstructorExpression (a subclass of InstantiationExpression), whereas the un-prefixed `Widget(size = 1)` lowers to a plain InvocationExpression.",
+  "keywords": [
+    "new",
+    "constructor",
+    "instantiate",
+    "expression"
+  ],
+  "aliases": [
+    "ConstructorExpression"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "expressions",
+      "name": "ConstructorExpression"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.8.3",
+      "anchor": "constructorexpression",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "keyword",
+        "value": "new"
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "InstantiatedTypeMember"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "ConstructorResultMember"
+        }
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "InstantiatedTypeMember",
+    "ConstructorResultMember"
+  ],
+  "semantic_types": [
+    "ConstructorExpression"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.expression.constructor.positive.new-constructor"
+    ],
+    "negative": [
+      "kerml.expression.constructor.negative.malformed-arguments"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.expressions.xtext/src/org/omg/kerml/expressions/xtext/KerMLExpressions.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "322cf9f30f701186b9eb0fe849d3cab1680424d5605ed8e4e961f6649201afcb",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ConstructorExpression",
+    "authority": "KerML",
+    "supertypes": [
+      "InstantiationExpression"
+    ],
+    "shacl_shape": "ConstructorExpressionShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#ConstructorExpression",
+      "references/sysmlv2/KerML-shapes.ttl#ConstructorExpressionShape"
+    ]
+  }
+}

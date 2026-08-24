@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.event-occurrence-usage",
+  "title": "Event Occurrence Usage",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An event occurrence usage marks a point event within an enclosing occurrence's life — the happening of an occurrence, rather than the occurrence itself. It is written with the event keyword and either references an existing occurrence or declares one inline.",
+  "keywords": [
+    "event",
+    "occurrence",
+    "happens",
+    "usage"
+  ],
+  "aliases": [
+    "EventOccurrenceUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "EventOccurrenceUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.9.2",
+      "anchor": "eventoccurrenceusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "event"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "assignment",
+                "feature": "ownedRelationship",
+                "operator": "+=",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "OwnedReferenceSubsetting"
+                }
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "FeatureSpecializationPart"
+                }
+              }
+            ]
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "rule-ref",
+                "name": "OccurrenceUsageKeyword"
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "UsageDeclaration"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "rule-ref",
+        "name": "UsageCompletion"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "OwnedReferenceSubsetting",
+    "FeatureSpecializationPart",
+    "OccurrenceUsageKeyword",
+    "UsageDeclaration",
+    "UsageCompletion"
+  ],
+  "semantic_types": [
+    "EventOccurrenceUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.event-occurrence-usage.positive.event-occurrence"
+    ],
+    "negative": [
+      "sysml.structure.event-occurrence-usage.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "EventOccurrenceUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "OccurrenceUsage"
+    ],
+    "shacl_shape": "EventOccurrenceUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#EventOccurrenceUsage",
+      "references/sysmlv2/SysML-shapes.ttl#EventOccurrenceUsageShape"
+    ]
+  }
+}

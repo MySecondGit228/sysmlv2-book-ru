@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.feature-conjugation",
+  "title": "Feature Conjugation",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A feature conjugation (`feature b ~ a;` or `... conjugates a;`) declares a feature as the conjugate of another feature. The grammar rule `FeatureConjugation` returns Conjugation — the declaring feature is the conjugatedType, the target feature the originalType; there is no distinct FeatureConjugation metaclass.",
+  "keywords": [
+    "feature",
+    "conjugates",
+    "conjugation"
+  ],
+  "aliases": [
+    "FeatureConjugation"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "FeatureConjugation"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.2.4.3.1",
+      "anchor": "features",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "assignment",
+    "feature": "originalType",
+    "operator": "=",
+    "item": {
+      "op": "cross-ref",
+      "name": "Feature"
+    }
+  },
+  "rule_dependencies": [
+    "Feature"
+  ],
+  "semantic_types": [
+    "Conjugation"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.feature-conjugation.positive.feature-tilde"
+    ],
+    "negative": [
+      "kerml.structure.feature-conjugation.negative.unresolved-original"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

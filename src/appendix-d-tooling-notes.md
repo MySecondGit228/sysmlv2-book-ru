@@ -133,13 +133,15 @@ Elements by kind:
   AttributeUsage                      14
 ```
 
-**Export.** Three targets -- `plantuml` for a diagram, `json` for canonical
-model JSON, `smodel` for the Sprotty shape the interactive viewer consumes:
+**Export.** Three targets are available. `plantuml` emits a text diagram and
+`json` emits canonical model JSON. `viewmodel` exports a declared view's
+renderer-agnostic `ViewModel` from a workspace; this is the diagram contract
+used by the React-SVG viewer.
 
 ```bash
 sysml export plantuml <file>
 sysml export json     <file>
-sysml export smodel   <file>
+sysml export viewmodel --workspace <directory> --view <declared-view-name>
 ```
 
 There are further subcommands for dependency and project work -- `init`, `add`,

@@ -26,6 +26,13 @@ simulation reference, diagnostic codes, a relationship and element kind
 reference, a lexical reference, modeling review checklists, and a guide to
 occurrences, time slices, and snapshots.
 
+After the appendices, a generated **Language Reference** section
+(`src/language-reference/`) indexes every SysML v2 / KerML language concept
+with its normative clause citations, examples, and measured tool support, and
+the underlying machine-readable card JSON ships with the built book under
+`language-pack/` for tools and agents. Both are rendered from the sysml-rs
+language pack by `./tools/render-language-pack.sh`.
+
 `src/SUMMARY.md` is the table of contents and the single source of truth for
 what is in the book.
 

@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.enumeration-usage",
+  "title": "Enumeration Usage",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An enumeration usage is an attribute usage whose type is an enumeration definition. Inside an `enum def` body, `enum <name>;` declares an enumerated value (owned through a VariantMembership); standalone, `enum <name> : <EnumDef>;` declares an ordinary usage typed by the enumeration (plain owned member — the VariantMembership wrapper is enum-def-body-only). Both lower to a distinct EnumerationUsage.",
+  "keywords": [
+    "enum",
+    "enumeration",
+    "value",
+    "usage"
+  ],
+  "aliases": [
+    "EnumerationUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "EnumerationUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.8.3",
+      "anchor": "enumerationusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "UsagePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "EnumerationUsageKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "Usage"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "UsagePrefix",
+    "EnumerationUsageKeyword",
+    "Usage"
+  ],
+  "semantic_types": [
+    "EnumerationUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.enumeration-usage.positive.enum-member"
+    ],
+    "negative": [
+      "sysml.structure.enumeration-usage.negative.missing-separator"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "EnumerationUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "AttributeUsage"
+    ],
+    "shacl_shape": "EnumerationUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#EnumerationUsage",
+      "references/sysmlv2/SysML-shapes.ttl#EnumerationUsageShape"
+    ]
+  }
+}

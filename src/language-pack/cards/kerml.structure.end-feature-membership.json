@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.end-feature-membership",
+  "title": "EndFeatureMembership",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "The EndFeatureMembership metamodel relationship (KerML abstract syntax). It has no dedicated concrete notation — it is how the model graph is wired — so it is documented as a metamodel concept with its inheritance and property constraints, not a grammar card.",
+  "keywords": [
+    "EndFeatureMembership",
+    "membership",
+    "metamodel"
+  ],
+  "aliases": [
+    "metamodel:EndFeatureMembership"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.3.3",
+      "anchor": "endfeaturemembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "EndFeatureMembership"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/Kerml-Vocab.ttl",
+      "references/sysmlv2/KerML-shapes.ttl"
+    ],
+    "source_hashes": [
+      "da13e961361cf8844449cfa417c64239f52925936a00fcd96ae8546462ce2b4a",
+      "8a2c5eba8c76ec0906995a5628dbcdc470d712c9430111115d9af3ef479627aa"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "EndFeatureMembership",
+    "authority": "KerML",
+    "supertypes": [
+      "FeatureMembership"
+    ],
+    "shacl_shape": "EndFeatureMembershipShape",
+    "properties": [
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#EndFeatureMembership",
+      "references/sysmlv2/KerML-shapes.ttl#EndFeatureMembershipShape"
+    ]
+  }
+}

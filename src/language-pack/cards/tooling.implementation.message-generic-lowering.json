@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.message-generic-lowering",
+  "title": "message / message-event do not lower to distinct kinds",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "A `message` (and its message event) parses cleanly but lowers to a generic FlowUsage / EventOccurrenceUsage rather than a distinct Message / MessageEvent, so the message's payload-transfer semantics are not modelled as such. An implementation limitation, not a language restriction; the concepts exist in the grammar.",
+  "keywords": [
+    "message",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "Message"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.message-generic-lowering"
+  ],
+  "related_cards": [
+    "sysml.structure.flow-connection",
+    "sysml.structure.event-occurrence-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

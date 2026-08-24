@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.metadata.metadata-definition",
+  "title": "Metadata Definition",
+  "language": "SysML",
+  "category": [
+    "metadata"
+  ],
+  "summary": "A metadata definition defines a kind of annotation that carries structured data about model elements — semantic tags a tool or process can read. Usages of it attach that data to the elements they annotate.",
+  "keywords": [
+    "metadata",
+    "def",
+    "annotation",
+    "abstract",
+    "definition"
+  ],
+  "aliases": [
+    "MetadataDefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "MetadataDefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.27.2",
+      "anchor": "metadatadefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "isAbstract",
+          "operator": "?=",
+          "item": {
+            "op": "keyword",
+            "value": "abstract"
+          }
+        }
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "DefinitionExtensionKeyword"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "MetadataDefKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "Definition"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "DefinitionExtensionKeyword",
+    "MetadataDefKeyword",
+    "Definition"
+  ],
+  "semantic_types": [
+    "MetadataDefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.metadata.metadata-definition.positive.basic"
+    ],
+    "negative": [
+      "sysml.metadata.metadata-definition.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "MetadataDefinition",
+    "authority": "SysML",
+    "supertypes": [
+      "ItemDefinition",
+      "Metaclass"
+    ],
+    "shacl_shape": "MetadataDefinitionShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRendering",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#MetadataDefinition",
+      "references/sysmlv2/SysML-shapes.ttl#MetadataDefinitionShape"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.metadata.documentation",
+  "title": "Documentation",
+  "language": "KerML",
+  "category": [
+    "metadata"
+  ],
+  "summary": "Documentation is comment text owned by the element it documents, giving that element a human-readable description. Its body is required; an optional locale tags the natural language.",
+  "keywords": [
+    "doc",
+    "documentation",
+    "description",
+    "locale"
+  ],
+  "aliases": [
+    "Documentation"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Documentation"
+    },
+    {
+      "grammar": "sysml",
+      "name": "Documentation"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.2.3.5",
+      "anchor": "documentation",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "keyword",
+        "value": "doc"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "rule-ref",
+          "name": "Identification"
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": "locale"
+            },
+            {
+              "op": "assignment",
+              "feature": "locale",
+              "operator": "=",
+              "item": {
+                "op": "terminal-ref",
+                "name": "STRING_VALUE"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "body",
+        "operator": "=",
+        "item": {
+          "op": "terminal-ref",
+          "name": "REGULAR_COMMENT"
+        }
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "Identification"
+  ],
+  "semantic_types": [
+    "Documentation"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.metadata.documentation.positive.on-element"
+    ],
+    "negative": [
+      "kerml.metadata.documentation.negative.missing-body"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Documentation",
+    "authority": "KerML",
+    "supertypes": [
+      "Comment"
+    ],
+    "shacl_shape": "DocumentationShape",
+    "properties": [
+      {
+        "name": "annotatedElement",
+        "multiplicity": "1..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "body",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Documentation",
+      "references/sysmlv2/KerML-shapes.ttl#DocumentationShape"
+    ]
+  }
+}

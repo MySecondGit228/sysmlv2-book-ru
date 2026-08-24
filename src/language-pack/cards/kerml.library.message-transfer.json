@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.library.message-transfer",
+  "title": "MessageTransfer",
+  "language": "KerML",
+  "category": [
+    "library"
+  ],
+  "summary": "The Transfer variant that carries a payload with no named source-output or target-input feature — the transfer underlying send/accept action semantics. It is disjoint from FlowTransfer.",
+  "keywords": [
+    "messagetransfer",
+    "library",
+    "kerml",
+    "message",
+    "send",
+    "accept",
+    "transfer",
+    "disjoint"
+  ],
+  "aliases": [
+    "MessageTransfer"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "9.2.7",
+      "anchor": "transfers",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "kerml.library.transfer",
+    "kerml.library.flow-transfer"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Kernel Libraries/Kernel Semantic Library/Transfers.kerml",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "fa40b483a7834d89f07aad0f6f57e79244adc2a58b4396c4734bddeb297d7c46",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

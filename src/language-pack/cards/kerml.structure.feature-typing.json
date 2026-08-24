@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.feature-typing",
+  "title": "Feature Typing",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A feature typing relates a feature to a type that classifies it — the relationship behind `x : T`. The same abstract-syntax relationship is realized by two divergent concrete syntaxes: KerML's `'typing' typedFeature (':'|'typed' 'by') FeatureType` versus SysML's `OwnedFeatureTyping | ConjugatedPortTyping` dispatcher.",
+  "keywords": [
+    "typing",
+    "typed",
+    "by",
+    "specialization",
+    ":",
+    "feature"
+  ],
+  "aliases": [
+    "FeatureTyping"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "FeatureTyping"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.3.7",
+      "anchor": "featuretyping",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": "specialization"
+            },
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "Identification"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "typing"
+      },
+      {
+        "op": "assignment",
+        "feature": "typedFeature",
+        "operator": "=",
+        "item": {
+          "op": "cross-ref",
+          "name": "Feature"
+        }
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "keyword",
+            "value": ":"
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "keyword",
+                "value": "typed"
+              },
+              {
+                "op": "keyword",
+                "value": "by"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "rule-ref",
+        "name": "FeatureType"
+      },
+      {
+        "op": "rule-ref",
+        "name": "RelationshipBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "Identification",
+    "Feature",
+    "FeatureType",
+    "RelationshipBody"
+  ],
+  "semantic_types": [
+    "FeatureTyping"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.feature-typing.positive.typed-feature"
+    ],
+    "negative": [
+      "kerml.structure.feature-typing.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.structure.feature-typing"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "FeatureTyping",
+    "authority": "KerML",
+    "supertypes": [
+      "Specialization"
+    ],
+    "shacl_shape": "FeatureTypingShape",
+    "properties": [
+      {
+        "name": "owningFeature",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "type",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#FeatureTyping",
+      "references/sysmlv2/KerML-shapes.ttl#FeatureTypingShape"
+    ]
+  }
+}

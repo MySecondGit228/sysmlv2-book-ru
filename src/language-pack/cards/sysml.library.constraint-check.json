@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.library.constraint-check",
+  "title": "Constraint Check",
+  "language": "SysML",
+  "category": [
+    "library"
+  ],
+  "summary": "The abstract library base of all constraint definitions (a specialization of the Kernel BooleanEvaluation predicate). A ConstraintCheck evaluates to a Boolean; asserted and negated constraint checks partition it into the true/false evaluation subsets.",
+  "keywords": [
+    "constraintcheck",
+    "library",
+    "sysml",
+    "constraint",
+    "check",
+    "boolean",
+    "evaluation",
+    "asserted",
+    "negated"
+  ],
+  "aliases": [
+    "ConstraintCheck"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.20",
+      "anchor": "constraints",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "kerml.library.boolean-evaluation",
+    "sysml.library.requirement-check",
+    "sysml.requirements.constraint-definition"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Systems Library/Constraints.sysml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "84dd65984abd0c35c37b75ef5766bfa63c836aa75a1c75a9d3eb5f4230fa8fdd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

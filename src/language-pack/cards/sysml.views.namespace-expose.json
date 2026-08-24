@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.views.namespace-expose",
+  "title": "Namespace Expose",
+  "language": "SysML",
+  "category": [
+    "views"
+  ],
+  "summary": "A namespace expose imports every member of a namespace into a view, so the whole namespace is available to be rendered. It is written with expose and a namespace path ending in ::*.",
+  "keywords": [
+    "expose",
+    "namespace",
+    "view"
+  ],
+  "aliases": [
+    "NamespaceExpose"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "NamespaceExpose"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.26.4",
+      "anchor": "namespaceexpose",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "ExposePrefix"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "rule-ref",
+            "name": "ImportedNamespace"
+          },
+          {
+            "op": "assignment",
+            "feature": "ownedRelatedElement",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "FilterPackage"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "ExposePrefix",
+    "ImportedNamespace",
+    "FilterPackage"
+  ],
+  "semantic_types": [
+    "NamespaceExpose"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.views.namespace-expose.positive.expose-all"
+    ],
+    "negative": [
+      "sysml.views.namespace-expose.negative.malformed-path"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "NamespaceExpose",
+    "authority": "SysML",
+    "supertypes": [
+      "Expose",
+      "NamespaceImport"
+    ],
+    "shacl_shape": "NamespaceExposeShape",
+    "properties": [
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#NamespaceExpose",
+      "references/sysmlv2/SysML-shapes.ttl#NamespaceExposeShape"
+    ]
+  }
+}

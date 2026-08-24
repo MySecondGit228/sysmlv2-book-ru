@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.state-subaction-generic-lowering",
+  "title": "state effect / state action / trigger subactions do not lower to distinct kinds",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "A state effect behavior, a state action usage and a transition trigger action parse cleanly but lower to a generic ActionUsage / AcceptActionUsage rather than their distinct EffectBehaviorUsage / StateActionUsage / TriggerAction kinds — the state-subaction and trigger roles are not modelled as distinct usages. An implementation limitation, not a language restriction; the concepts exist in the grammar.",
+  "keywords": [
+    "effect-behavior-usage",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "EffectBehaviorUsage"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.state-subaction-generic-lowering"
+  ],
+  "related_cards": [
+    "sysml.behavior.exhibit-state",
+    "sysml.behavior.accept-node"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

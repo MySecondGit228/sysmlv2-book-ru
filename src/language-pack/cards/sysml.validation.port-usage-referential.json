@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.port-usage-referential",
+  "title": "Port Usage Referential",
+  "language": "SysML",
+  "category": [
+    "connection",
+    "validation"
+  ],
+  "summary": "A port's non-port nested/owned usages must be referential (non-composite).",
+  "keywords": [
+    "port",
+    "usage",
+    "referential",
+    "flows ports",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "port-usage-referential"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3",
+      "anchor": "abstract-syntax",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "port-usage-referential"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/flows-ports.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "1d72cb48bfc4d461d91176f3a4e472674502533b142056df1e78c71bc10ef4c0",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

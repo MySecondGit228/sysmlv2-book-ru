@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.case-has-subject-and-objective",
+  "title": "Case Has Subject And Objective",
+  "language": "SysML",
+  "category": [
+    "cases",
+    "validation"
+  ],
+  "summary": "A case has ≤1 subject (first input) and ≤1 objective.",
+  "keywords": [
+    "case",
+    "has",
+    "subject",
+    "and",
+    "objective",
+    "verification analysis cases",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "case-has-subject-and-objective"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.22.2",
+      "anchor": "casedefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "case-has-subject-and-objective"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/verification-analysis-cases.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "f66db86f40ab58038ea4ad26e1759c00710dca6fa47075424f5c799498d19675",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -31,3 +31,17 @@
   - [I. Modeling Review Checklists](appendix-i-review-checklists.md)
   - [J. Occurrences, Time Slices, and Snapshots](appendix-j-occurrences-and-time.md)
 
+- [Language Reference](language-reference/index.md)
+  - [Behavior](language-reference/behavior.md)
+  - [Cases](language-reference/cases.md)
+  - [Connections](language-reference/connection.md)
+  - [Expressions](language-reference/expression.md)
+  - [Implementation Notes](language-reference/implementation.md)
+  - [Standard Library](language-reference/library.md)
+  - [Metadata](language-reference/metadata.md)
+  - [Requirements](language-reference/requirements.md)
+  - [State Machines](language-reference/state-machine.md)
+  - [Structure](language-reference/structure.md)
+  - [Validation Rules](language-reference/validation.md)
+  - [Views](language-reference/views.md)
+

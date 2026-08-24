@@ -84,35 +84,35 @@
       "21eed73b-bd3e-4958-bb9b-6d90437b74ec": {
         "col": 4,
         "end": 1024,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/package-structure.sysml",
+        "file": "package-structure.sysml",
         "line": 30,
         "start": 854
       },
       "6d1980f2-b5d4-4fa1-91b7-74215f0c0780": {
         "col": 0,
         "end": 1181,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/package-structure.sysml",
+        "file": "package-structure.sysml",
         "line": 4,
         "start": 121
       },
       "afec8200-6674-4d25-9c41-63995b3c4fb8": {
         "col": 4,
         "end": 848,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/package-structure.sysml",
+        "file": "package-structure.sysml",
         "line": 23,
         "start": 690
       },
       "b21d970c-6034-4a25-8425-829053921ed1": {
         "col": 4,
         "end": 684,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/package-structure.sysml",
+        "file": "package-structure.sysml",
         "line": 15,
         "start": 460
       },
       "b3e88532-9c74-4630-883d-679c5d3956a4": {
         "col": 4,
         "end": 1179,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/package-structure.sysml",
+        "file": "package-structure.sysml",
         "line": 38,
         "start": 1091
       }

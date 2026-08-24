@@ -227,21 +227,21 @@
       "152ce30e-6fda-48e1-9311-c1b873a1c467": {
         "col": 8,
         "end": 817,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/connections.sysml",
+        "file": "connections.sysml",
         "line": 22,
         "start": 761
       },
       "6542d42e-83aa-446b-b803-c0df24b1d862": {
         "col": 8,
         "end": 752,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/connections.sysml",
+        "file": "connections.sysml",
         "line": 21,
         "start": 687
       },
       "d3b207c8-401c-460e-bcee-2f59ef4c7a97": {
         "col": 4,
         "end": 1438,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/connections.sysml",
+        "file": "connections.sysml",
         "line": 19,
         "start": 574
       }

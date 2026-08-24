@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.state-action-usage",
+  "title": "State Action Usage",
+  "language": "SysML",
+  "category": [
+    "behavior"
+  ],
+  "summary": "A state subaction (an `entry`, `do`, or `exit` action of a state) is modeled as an ActionUsage owned by the state through a StateSubactionMembership that carries the subaction kind (the grammar rule `StateActionUsage` returns ActionUsage). It lowers to an ActionUsage owned via a StateSubactionMembership — there is no distinct StateActionUsage metaclass.",
+  "keywords": [
+    "entry",
+    "do",
+    "exit",
+    "state",
+    "subaction",
+    ";",
+    "action",
+    "usage"
+  ],
+  "aliases": [
+    "StateActionUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "StateActionUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.18.4",
+      "anchor": "statesubactionmembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "rule-ref",
+            "name": "EmptyActionUsage"
+          },
+          {
+            "op": "keyword",
+            "value": ";"
+          }
+        ]
+      },
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "rule-ref",
+            "name": "PerformedActionUsage"
+          },
+          {
+            "op": "rule-ref",
+            "name": "ActionBody"
+          }
+        ]
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "EmptyActionUsage",
+    "PerformedActionUsage",
+    "ActionBody"
+  ],
+  "semantic_types": [
+    "ActionUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.state-action-usage.positive.entry-do-exit"
+    ],
+    "negative": [
+      "sysml.behavior.state-action-usage.negative.duplicate-entry"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "validated",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

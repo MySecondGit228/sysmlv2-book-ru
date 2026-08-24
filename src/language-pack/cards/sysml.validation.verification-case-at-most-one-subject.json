@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.verification-case-at-most-one-subject",
+  "title": "Verification Case At Most One Subject",
+  "language": "SysML",
+  "category": [
+    "validation"
+  ],
+  "summary": "A verification case can have at most one subject",
+  "keywords": [
+    "verification",
+    "case",
+    "at",
+    "most",
+    "one",
+    "subject",
+    "verificationcasedefinition",
+    "verificationcaseusage",
+    "s135",
+    "s136",
+    "validation"
+  ],
+  "aliases": [
+    "S135",
+    "S136"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.24.3",
+      "anchor": "verificationcasedefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "VerificationCaseDefinition",
+    "VerificationCaseUsage"
+  ],
+  "validation_rules": [
+    "S135",
+    "S136"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.cases.verification-case",
+    "sysml.cases.verification-case-definition"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

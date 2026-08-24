@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.views.membership-expose",
+  "title": "Membership Expose",
+  "language": "SysML",
+  "category": [
+    "views"
+  ],
+  "summary": "A membership expose imports a single named member of a namespace into a view. It is written with expose and a qualified name naming that one member.",
+  "keywords": [
+    "expose",
+    "member",
+    "view",
+    "membership"
+  ],
+  "aliases": [
+    "MembershipExpose"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "MembershipExpose"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.26.3",
+      "anchor": "membershipexpose",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "ExposePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ImportedMembership"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "ExposePrefix",
+    "ImportedMembership"
+  ],
+  "semantic_types": [
+    "MembershipExpose"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.views.membership-expose.positive.expose-member"
+    ],
+    "negative": [
+      "sysml.views.membership-expose.negative.malformed-path"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "MembershipExpose",
+    "authority": "SysML",
+    "supertypes": [
+      "Expose",
+      "MembershipImport"
+    ],
+    "shacl_shape": "MembershipExposeShape",
+    "properties": [
+      {
+        "name": "importedMembership",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#MembershipExpose",
+      "references/sysmlv2/SysML-shapes.ttl#MembershipExposeShape"
+    ]
+  }
+}

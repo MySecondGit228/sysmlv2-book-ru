@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.namespace",
+  "title": "Namespace",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A namespace owns named members and defines the scope in which those names are visible and resolvable. Packages are the usual concrete namespaces a modeller writes; membership establishes the owned names.",
+  "keywords": [
+    "package",
+    "member",
+    "scope",
+    "namespace"
+  ],
+  "aliases": [
+    "Namespace"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Namespace"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.2.4.5",
+      "anchor": "namespace",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "PrefixMetadataMember"
+          }
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "NamespaceDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "NamespaceBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "PrefixMetadataMember",
+    "NamespaceDeclaration",
+    "NamespaceBody"
+  ],
+  "semantic_types": [
+    "Namespace",
+    "Package"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.namespace.positive.basic"
+    ],
+    "negative": [
+      "kerml.structure.namespace.negative.duplicate-member"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "validated",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Namespace",
+    "authority": "KerML",
+    "supertypes": [
+      "Element"
+    ],
+    "shacl_shape": "NamespaceShape",
+    "properties": [
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Namespace",
+      "references/sysmlv2/KerML-shapes.ttl#NamespaceShape"
+    ]
+  }
+}

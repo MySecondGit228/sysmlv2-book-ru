@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.views.viewpoint-usage",
+  "title": "Viewpoint Usage",
+  "language": "SysML",
+  "category": [
+    "views"
+  ],
+  "summary": "A viewpoint usage is a typed occurrence of a viewpoint, typed by a viewpoint definition. It applies the viewpoint's concerns to the view that owns it.",
+  "keywords": [
+    "viewpoint",
+    "usage",
+    "stakeholder"
+  ],
+  "aliases": [
+    "ViewpointUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "ViewpointUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.26.9",
+      "anchor": "viewpointusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ViewpointUsageKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ConstraintUsageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "RequirementBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "ViewpointUsageKeyword",
+    "ConstraintUsageDeclaration",
+    "RequirementBody"
+  ],
+  "semantic_types": [
+    "ViewpointUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.views.viewpoint-usage.positive.typed"
+    ],
+    "negative": [
+      "sysml.views.viewpoint-usage.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ViewpointUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "RequirementUsage"
+    ],
+    "shacl_shape": "ViewpointUsageShape",
+    "properties": [
+      {
+        "name": "actorParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "assumedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "framedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "reqId",
+        "multiplicity": "0..1",
+        "kind": "any"
+      },
+      {
+        "name": "requiredConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "stakeholderParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "subjectParameter",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "text",
+        "multiplicity": "0..*",
+        "kind": "any"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      },
+      {
+        "name": "viewpointStakeholder",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#ViewpointUsage",
+      "references/sysmlv2/SysML-shapes.ttl#ViewpointUsageShape"
+    ]
+  }
+}

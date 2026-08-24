@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.association-structure",
+  "title": "Association Structure",
+  "language": "KerML",
+  "category": [
+    "structure",
+    "connection"
+  ],
+  "summary": "An association structure is both an association and a structure: a link that itself carries structural features, so the link between things is a structured object in its own right.",
+  "keywords": [
+    "assoc",
+    "struct",
+    "association",
+    "structure"
+  ],
+  "aliases": [
+    "AssociationStructure"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "AssociationStructure"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "7.4.5.3",
+      "anchor": "association-structures",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "TypePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "assoc"
+      },
+      {
+        "op": "keyword",
+        "value": "struct"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ClassifierDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "TypeBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "TypePrefix",
+    "ClassifierDeclaration",
+    "TypeBody"
+  ],
+  "semantic_types": [
+    "AssociationStructure"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.association-structure.positive.ends"
+    ],
+    "negative": [
+      "kerml.structure.association-structure.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "AssociationStructure",
+    "authority": "KerML",
+    "supertypes": [
+      "Association",
+      "Structure"
+    ],
+    "shacl_shape": "AssociationStructureShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#AssociationStructure",
+      "references/sysmlv2/KerML-shapes.ttl#AssociationStructureShape"
+    ]
+  }
+}

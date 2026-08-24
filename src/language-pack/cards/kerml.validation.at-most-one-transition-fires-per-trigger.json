@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.at-most-one-transition-fires-per-trigger",
+  "title": "At Most One Transition Fires Per Trigger",
+  "language": "KerML",
+  "category": [
+    "state-machine",
+    "validation"
+  ],
+  "summary": "At most one outgoing transition fires per trigger (via `accepted[0..1]` + `isDispatch`).",
+  "keywords": [
+    "at",
+    "most",
+    "one",
+    "transition",
+    "fires",
+    "per",
+    "trigger",
+    "state machines",
+    "obligation",
+    "validation",
+    "kerml"
+  ],
+  "aliases": [
+    "at-most-one-transition-fires-per-trigger"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "9.2.11.1",
+      "anchor": "state-performances-overview",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "at-most-one-transition-fires-per-trigger"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/state-machines.md",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "47dad1e7e70f52e1c20dac77ade380a5055e3bbfe78dc03f1eb25a8ee53c7ab0",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

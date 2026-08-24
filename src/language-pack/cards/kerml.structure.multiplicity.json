@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.multiplicity",
+  "title": "Multiplicity",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A multiplicity bounds how many instances a feature may have, written as a range in square brackets. Bounds are a lower and an optional upper limit.",
+  "keywords": [
+    "multiplicity",
+    "bound",
+    "cardinality"
+  ],
+  "aliases": [
+    "Multiplicity"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Multiplicity"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.1.9",
+      "anchor": "multiplicity",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "MultiplicitySubset"
+      },
+      {
+        "op": "rule-ref",
+        "name": "MultiplicityRange"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "MultiplicitySubset",
+    "MultiplicityRange"
+  ],
+  "semantic_types": [
+    "Multiplicity",
+    "MultiplicityRange"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.multiplicity.positive.bounded"
+    ],
+    "negative": [
+      "kerml.structure.multiplicity.negative.malformed-bound"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Multiplicity",
+    "authority": "KerML",
+    "supertypes": [
+      "Feature"
+    ],
+    "shacl_shape": "MultiplicityShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Multiplicity",
+      "references/sysmlv2/KerML-shapes.ttl#MultiplicityShape"
+    ]
+  }
+}

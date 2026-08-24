@@ -216,21 +216,21 @@
       "9e89524a-6bbc-498c-9153-4c98a621c03e": {
         "col": 0,
         "end": 4863,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/states.sysml",
+        "file": "states.sysml",
         "line": 170,
         "start": 4075
       },
       "d13f5bca-d38e-4b03-bae8-d5870855b043": {
         "col": 4,
         "end": 4429,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/states.sysml",
+        "file": "states.sysml",
         "line": 178,
         "start": 4335
       },
       "d8f00749-2d35-4f04-b4e1-f74cdf30ac34": {
         "col": 4,
         "end": 4545,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/states.sysml",
+        "file": "states.sysml",
         "line": 182,
         "start": 4435
       }

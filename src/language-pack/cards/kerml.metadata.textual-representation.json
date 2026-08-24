@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.metadata.textual-representation",
+  "title": "Textual Representation",
+  "language": "KerML",
+  "category": [
+    "metadata"
+  ],
+  "summary": "A textual representation (`rep <name> language \"L\" /* body */`, or the unnamed `language \"L\" /* body */`) is an AnnotatingElement whose comment body represents its owning element in a named language. It lowers to a distinct TextualRepresentation carrying the `language` string and the `body` text; the grammar admits it inside constraint/requirement bodies.",
+  "keywords": [
+    "rep",
+    "language",
+    "representation",
+    "textual"
+  ],
+  "aliases": [
+    "TextualRepresentation"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "TextualRepresentation"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.2.3.6",
+      "anchor": "textualrepresentation",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": "rep"
+            },
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "Identification"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "language"
+      },
+      {
+        "op": "assignment",
+        "feature": "language",
+        "operator": "=",
+        "item": {
+          "op": "terminal-ref",
+          "name": "STRING_VALUE"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "body",
+        "operator": "=",
+        "item": {
+          "op": "terminal-ref",
+          "name": "REGULAR_COMMENT"
+        }
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "Identification"
+  ],
+  "semantic_types": [
+    "TextualRepresentation"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.metadata.textual-representation.positive.named-rep"
+    ],
+    "negative": [
+      "kerml.metadata.textual-representation.negative.missing-language-keyword"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "TextualRepresentation",
+    "authority": "KerML",
+    "supertypes": [
+      "AnnotatingElement"
+    ],
+    "shacl_shape": "TextualRepresentationShape",
+    "properties": [
+      {
+        "name": "annotatedElement",
+        "multiplicity": "1..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "body",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#TextualRepresentation",
+      "references/sysmlv2/KerML-shapes.ttl#TextualRepresentationShape"
+    ]
+  }
+}

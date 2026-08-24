@@ -367,98 +367,98 @@
       "3ee8d702-6ad3-4524-ade6-156b0a1f5273": {
         "col": 1,
         "end": 1001,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 35,
         "start": 981
       },
       "4c6e7d68-933d-460c-9a96-a98e1c12920c": {
         "col": 0,
         "end": 1102,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 39,
         "start": 1058
       },
       "60699718-1024-4c27-9257-4c064c5799f8": {
         "col": 0,
         "end": 515,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 17,
         "start": 506
       },
       "7bb01148-6b74-44ef-893e-097808c3c45b": {
         "col": 10,
         "end": 534,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 17,
         "start": 516
       },
       "8f587896-0276-4fd0-b668-7f109524e989": {
         "col": 0,
         "end": 342,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 11,
         "start": 318
       },
       "ab3943b9-66d2-4dbd-9064-6e804b472db9": {
         "col": 0,
         "end": 288,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 9,
         "start": 263
       },
       "b0b4dc0a-eb32-41ef-bd12-ff0dbd0f1852": {
         "col": 0,
         "end": 344,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 8,
         "start": 234
       },
       "b3d300eb-5638-4487-8a31-244773e25554": {
         "col": 0,
         "end": 456,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 16,
         "start": 431
       },
       "c1a88d1d-000b-4764-ab82-97c893240729": {
         "col": 0,
         "end": 559,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 15,
         "start": 395
       },
       "c9aaa1a9-6de6-476e-ae77-501da07be414": {
         "col": 0,
         "end": 1104,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 26,
         "start": 706
       },
       "d5dff5de-6340-47ee-9e0d-ea1452783a66": {
         "col": 0,
         "end": 1106,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 4,
         "start": 127
       },
       "d87348a5-87a1-49a4-91b9-8975b75b79b8": {
         "col": 0,
         "end": 317,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 10,
         "start": 289
       },
       "f5aef49b-59cf-40f6-8a10-4006bc79c722": {
         "col": 4,
         "end": 1013,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 36,
         "start": 1008
       },
       "f5aef49b-59d0-40f6-8a10-4006bb79c722": {
         "col": 4,
         "end": 1040,
-        "file": "file:///home/ricky/personal_repos/sysml-rs/the-book/examples/coffee-machine/metadata.sysml",
+        "file": "metadata.sysml",
         "line": 37,
         "start": 1032
       }
