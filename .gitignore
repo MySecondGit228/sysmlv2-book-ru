@@ -1,0 +1,16 @@
+_book/
+
+# Internal working notes. Kept out of the published book deliberately:
+# these are planning/agent artefacts, not reader-facing content.
+AGENT_BRIEF.md
+STYLE_GUIDE.md
+BOOK_GAP_ANALYSIS.md
+BOOK_LANGUAGE_FEATURE_GAPS.md
+BOOK_WRITING_WAVE_REPORT.md
+UPDATE_PROJECT/
+
+# Local agent/editor state, never part of the book.
+.claude/
+
+# Publish tooling scratch, never part of the book.
+publish-msg.txt

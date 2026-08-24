@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "viewType": "ActionFlowView",
+  "fingerprint": "0291be67-5edc-44a9-9b68-9b6d476f3041_final,0291be67-5edc-44a9-9b68-9b6d476f3041_initial,32bd8b5b-c473-403a-a798-46c9c41a1800,3c09afe1-0181-4d81-968b-f8ab4820189a,4503a992-b682-473f-8aa1-2f3ccc6716fd,4d35b921-3ac2-4f8f-9356-c852e11ea75e,7348dd79-a0f9-4a47-8095-63cc505ad0de_final,7348dd79-a0f9-4a47-8095-63cc505ad0de_initial,736b58d4-a2cb-44ea-96d1-61e5b2874907,82bfc97e-b24d-4a1c-a9db-a0a7b8093f81,84808fac-23e9-4283-8722-4418dda63eb8_final,84808fac-23e9-4283-8722-4418dda63eb8_initial,8f57039d-9125-4dcb-8bcd-586a9a8f657c,8ffc6d03-75e8-476f-afe2-5a1e2a09a040,912f23a1-8dac-4f8b-814a-efe93fd521cb,98cda5c0-9884-4fc5-ac51-53dc4ff0e9e5,9e2a40b4-86a6-4567-ab6e-3db973cedca0_final,9e2a40b4-86a6-4567-ab6e-3db973cedca0_initial,bbab9b90-64bc-4bd2-a353-0d1b5a1be938_final,bbab9b90-64bc-4bd2-a353-0d1b5a1be938_initial,container-BrewCycle,container-CleanCycle,container-DispenseCoffee,container-ExtractDrip,container-ExtractEspresso,container-GrindBeans,container-HeatWater,d18a8d34-5b62-4776-85cb-0cae247eb726_final,d18a8d34-5b62-4776-85cb-0cae247eb726_initial,d4c91820-5a4f-4d11-9c9b-8e0a612a251e,da91fe70-4bfd-4c7f-b7b2-6ef43600de0b_final,da91fe70-4bfd-4c7f-b7b2-6ef43600de0b_initial,f8c03de1-81a0-4986-b6ba-b2e8709a6ac8",
+  "positions": {
+    "f8c03de1-81a0-4986-b6ba-b2e8709a6ac8": {
+      "x": 152.14373824065876,
+      "y": 141.45798422650597
+    },
+    "d4c91820-5a4f-4d11-9c9b-8e0a612a251e": {
+      "x": 206.60614681013516,
+      "y": 614.3545591101963
+    },
+    "0291be67-5edc-44a9-9b68-9b6d476f3041_final": {
+      "x": 224.47857501373545,
+      "y": 678.2553607280212
+    },
+    "8f57039d-9125-4dcb-8bcd-586a9a8f657c": {
+      "x": 202.1736150946267,
+      "y": 393.03552105158616
+    },
+    "container-BrewCycle": {
+      "x": -28.327107015575095,
+      "y": 386.03241146316094
+    }
+  }
+}

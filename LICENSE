@@ -1,0 +1,28 @@
+The SysML v2 Book is licensed in two parts, because it contains two different
+kinds of work.
+
+  * The prose -- the chapters, the appendices, the diagrams and the
+    explanatory text -- is licensed under the Creative Commons Attribution
+    4.0 International licence. See LICENSE-CC-BY-4.0, or
+    <https://creativecommons.org/licenses/by/4.0/>.
+
+    You may share and adapt it, including commercially, so long as you give
+    appropriate credit.
+
+  * The code samples -- the SysML v2 model snippets in the chapters, and
+    everything under examples/ -- are dual-licensed under EITHER the Apache
+    License, Version 2.0 (LICENSE-APACHE) or the MIT licence (LICENSE-MIT),
+    at your option.
+
+    This is the same arrangement the sysml-rs tool uses, and it is deliberate:
+    a reader who copies a sample out of this book into their own model should
+    not inherit an attribution obligation on their engineering work.
+
+This file is a pointer, not a licence. It does not add to, restrict, or
+override any of the three licences, and it does not replace them: the
+operative texts are LICENSE-CC-BY-4.0, LICENSE-APACHE and LICENSE-MIT. Where
+this summary and those texts differ, those texts govern.
+
+Unless you state otherwise, any contribution you intentionally submit for
+inclusion in this work is licensed on the same terms, with no additional
+conditions.

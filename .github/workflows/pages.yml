@@ -1,0 +1,69 @@
+name: Deploy the book to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the build job only reads the repo. The deploy job gets the
+# two scopes the Pages deploy action requires, and nothing else.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # configure-pages needs pages: write to turn Pages on for the first time.
+    # Without enablement the very first run fails with "Get Pages site failed"
+    # until somebody enables Pages by hand.
+    permissions:
+      contents: read
+      pages: write
+    env:
+      # book.toml declares [preprocessor.tabs], so mdbook-tabs must be present
+      # or the build fails rather than silently dropping the tab blocks.
+      MDBOOK_VERSION: '0.5.2'
+      MDBOOK_TABS_VERSION: '0.3.4'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Cache cargo-installed binaries
+        uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
+        with:
+          path: ~/.cargo/bin
+          key: mdbook-${{ env.MDBOOK_VERSION }}-tabs-${{ env.MDBOOK_TABS_VERSION }}
+
+      - name: Install mdBook and the tabs preprocessor
+        run: |
+          set -euo pipefail
+          command -v mdbook      || cargo install mdbook      --version "${MDBOOK_VERSION}" --locked
+          command -v mdbook-tabs || cargo install mdbook-tabs --version "${MDBOOK_TABS_VERSION}" --locked
+
+      - name: Build
+        # create-missing = false in book.toml, so a broken SUMMARY.md entry
+        # fails here instead of quietly producing a stub page.
+        run: mdbook build
+
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

@@ -1,0 +1,21 @@
+# Book embed fixtures -> declared views (consumed by the fixture-baking step).
+# Format: fixture-stem <TAB> view-qualified-name <TAB> variants
+#   variants: comma-separated list of the fixture files each stem needs;
+#   "collapsed" = <stem>.json, "expanded" = <stem>-expanded.json,
+#   derived from the viewer/embed.html iframe srcs in src/*.md.
+# Views live in examples/coffee-machine/book-views.sysml, except
+# Views::brewSequence which is the pre-existing pedagogical view.
+definitions-general	BookViews::definitionsOverview	collapsed,expanded
+package-structure-browser	BookViews::packageTree	expanded
+ports-and-interfaces-general	BookViews::portsOverview	expanded
+connections-interconnection	BookViews::connectionOverview	expanded
+brew-cycle-flow	Views::brewSequence	collapsed
+actions-general	BookViews::actionsOverview	expanded
+actions-action	BookViews::actionFlows	expanded
+states-state	BookViews::lifecycleStates	collapsed,expanded
+calculations-general	BookViews::calculationsOverview	expanded
+requirements-requirements	BookViews::requirementsTrace	expanded
+requirements-grid	BookViews::requirementsGrid	expanded
+typing-and-specialization-general	BookViews::specializationOverview	expanded
+views-browser	BookViews::viewsTree	expanded
+metadata-general	BookViews::metadataOverview	expanded

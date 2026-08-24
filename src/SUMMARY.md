@@ -1,0 +1,33 @@
+# Summary
+
+- [The SysML v2 Book](title.md)
+
+- [1. Why Textual SysML v2](ch01-why-textual-sysml.md)
+- [2. Build Your First Model](ch02-first-model.md)
+- [3. Definitions and Usages](ch03-definitions-and-usages.md)
+- [4. Packages and Imports](ch04-packages-and-imports.md)
+- [5. Structure](ch05-structure.md)
+- [6. Connections and Interfaces](ch06-connections-and-interfaces.md)
+- [7. Actions](ch07-actions.md)
+- [8. States](ch08-states.md)
+- [9. Expressions and Constraints](ch09-expressions-and-constraints.md)
+- [10. Requirements and Verification](ch10-requirements-and-verification.md)
+- [11. Your Complete System Model](ch11-complete-system.md)
+- [12. Specialization and Redefinition](ch12-specialization-and-redefinition.md)
+- [13. Metadata and Views](ch13-metadata-and-views.md)
+- [14. Libraries](ch14-libraries.md)
+- [15. Projects and Workspaces](ch15-projects-and-workspaces.md)
+- [16. Running Your Model](ch16-running-your-model.md)
+
+- [Appendices]()
+  - [A. Syntax Quick Reference](appendix-a-syntax-reference.md)
+  - [B. Migration from SysML v1](appendix-b-migration.md)
+  - [C. The Systems Modeling API](appendix-c-api.md)
+  - [D. Tooling Notes (sysml-rs)](appendix-d-tooling-notes.md)
+  - [E. Physics-aware Simulation Reference](appendix-e-physics-reference.md)
+  - [F. Diagnostic Codes](appendix-f-diagnostic-codes.md)
+  - [G. Relationship & Element Kinds Reference](appendix-g-relationship-kinds.md)
+  - [H. Lexical Reference](appendix-h-lexical-reference.md)
+  - [I. Modeling Review Checklists](appendix-i-review-checklists.md)
+  - [J. Occurrences, Time Slices, and Snapshots](appendix-j-occurrences-and-time.md)
+

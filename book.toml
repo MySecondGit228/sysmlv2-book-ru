@@ -1,0 +1,22 @@
+[book]
+title = "The SysML v2 Book"
+authors = ["sysml-rs contributors"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "_book"
+create-missing = false
+
+[preprocessor.tabs]
+
+[output.html]
+smart-punctuation = true
+# Served as a GitHub Pages project page, so the site lives under a subpath.
+# Without this, the generated 404 page points at "/" and sends a lost reader to
+# the account root instead of back into the book.
+site-url = "/sysmlv2-book/"
+git-repository-url = "https://github.com/RickyMillar/sysmlv2-book"
+edit-url-template = "https://github.com/RickyMillar/sysmlv2-book/edit/main/{path}"
+additional-js = ["sysml-highlight.js", "theme/tabs.js"]
+additional-css = ["src/css/book-diagrams.css", "theme/tabs.css"]

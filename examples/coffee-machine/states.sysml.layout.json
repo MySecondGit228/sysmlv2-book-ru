@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "viewType": "StateTransitionView",
+  "fingerprint": "22e6cfe5-9434-48c2-9f85-43353d0ed814,2cf976c7-5771-463b-ba32-a94544e3d55f,2cf976c7-5771-463b-ba32-a94544e3d55f/initial,51289079-1eaa-40fe-ba8d-f379d8fb4c0c,6ebe2dbb-f02c-495b-b099-5084b0e1d736,7972397d-9d49-4ad5-9515-84862eeed163,7ee2d7d6-9f8a-4aa3-9311-6166a47efb7c,8258451e-a48e-4eb3-81eb-8e8ced153dc3,8258451e-a48e-4eb3-81eb-8e8ced153dc3/initial,a958fbc8-e4d0-48f2-b110-8274cc62580e,ba426466-b93c-42ac-8064-c1068999b070,cee63aa4-d5ba-432e-bcde-ca1b1b4bfe8a,e997027b-dec1-47f2-b98d-ff5682aee13e,e997027b-dec1-47f2-b98d-ff5682aee13e/initial,f5463078-6bcb-4e79-b4c0-87a42176c22a",
+  "positions": {
+    "2cf976c7-5771-463b-ba32-a94544e3d55f": {
+      "x": -60.737327185546555,
+      "y": -32.142857140665484
+    },
+    "8258451e-a48e-4eb3-81eb-8e8ced153dc3": {
+      "x": 215.56436251997894,
+      "y": 548
+    },
+    "e997027b-dec1-47f2-b98d-ff5682aee13e": {
+      "x": 23.774193547892207,
+      "y": 19.046082949096657
+    }
+  }
+}
