@@ -1,124 +1,14 @@
 # Appendix E. Physics-aware Simulation Reference
 
-This appendix is a reference catalogue for the physics-aware simulation surface that sits underneath sysml-rs's runtime. The book proper teaches the SysML v2 language; this appendix tells you which language constructs the runtime treats as physical, what it does with them, and where the spec ends and sysml-rs's runtime begins.
+This appendix is the reference for modelling *continuous and hybrid behaviour* in SysML v2: which language constructs carry physical meaning, what the standard library defines for them, and where the spec ends and a particular runtime begins. The solver machinery that executes these models -- integrators, differential-algebraic assembly, numerical mechanics -- is product territory and lives in the sysml-rs portal's [runtime documentation](https://rickymillar.github.io/sysml-rs/use/runtime/); this appendix keeps the language story.
 
-> **Scope tags.** Each section is tagged **[SPEC]**, **[EXTENSION]**, or **[TOOLING]** so you can tell the spec story from the sysml-rs story at a glance. The headline rule: the *modelling pattern* (specialise `GetDerivative`, classify ports as `ISQ::*`, write conservation as `assert constraint`) is spec language. The *runtime mechanism* that turns that pattern into a numerically integrated trajectory (bond-graph synthesis, DAE assembly, BDF/RK45 selection) is a sysml-rs extension.
+> **Scope tags.** Each section is tagged **[SPEC]** or **[EXTENSION]** so you can tell the spec story from the sysml-rs story at a glance. The headline rule: the *modelling pattern* (specialise `GetDerivative`, type ports with `ISQ::*` quantities, write conservation as `assert constraint`) is spec language. The *runtime mechanism* that turns the pattern into a numerically integrated trajectory is a sysml-rs extension, and other SysML v2 implementations may execute the same model differently or not at all.
 
 ---
 
-## E.1 Bond-graph role classification -- [EXTENSION]
+## E.1 The state-space representation pattern -- [SPEC]
 
-When a model imports a port type from `ISQ::*`, sysml-rs's static analysis classifies the port's role in a bond graph by examining its dimension vector. The 12 roles are:
-
-| Role             | Plays the part of                              | Dimension formula |
-|------------------|------------------------------------------------|-------------------|
-| `Effort`         | Across-variable (voltage, pressure, force)     | `e`               |
-| `Flow`           | Through-variable (current, flow rate, velocity)| `f`               |
-| `Displacement`   | Time integral of flow                          | `f · t`           |
-| `Momentum`       | Time integral of effort                        | `e · t`           |
-| `Resistance`     | `e / f` constitutive ratio                     | `e / f`           |
-| `Conductance`    | `f / e` constitutive ratio                     | `f / e`           |
-| `Capacitance`    | `q / e` storage of displacement under effort   | `f · t / e`       |
-| `Inductance`     | `p / f` storage of momentum under flow         | `e · t / f`       |
-| `Power`          | `e · f`                                        | `e · f`           |
-| `Energy`         | Time integral of power                         | `e · f · t`       |
-| `EffortRate`     | `de/dt`                                        | `e / t`           |
-| `FlowRate`       | `df/dt`                                        | `f / t`           |
-
-The classifier is in `crates/lang/sysml-core/src/physics/domain.rs` (`BondGraphRole::dimension_formula`); a port whose declared type matches one of these formulas (within a domain's `(effort, flow)` reference pair) is assigned that role automatically. Authors do not author roles; they author types, and the runtime classifies.
-
-> **Spec note.** The bond-graph formalism is not part of the SysML v2 spec. It is a numerical-modelling abstraction sysml-rs applies on top of `ISQ::*`-typed ports to synthesize conservation laws (E.4) and pick a DAE structure (E.5). Other SysML v2 implementations may not bond-classify at all.
-
-## E.2 Physics domain registry -- [EXTENSION]
-
-A *domain* is a `(effort, flow)` pair of ISQ types plus a conservation rule. sysml-rs ships seven builtin domains:
-
-| Domain      | Effort                       | Flow                       | Conservation     |
-|-------------|------------------------------|----------------------------|------------------|
-| Electrical  | `ElectricPotential` (V)      | `ElectricCurrent` (A)      | KCL at junctions |
-| Thermal     | `ThermodynamicTemperature` (K) | `HeatFlowRate` (W)       | Energy balance   |
-| Hydraulic   | `Pressure` (Pa)              | `VolumeFlowRate` (m³/s)    | Mass continuity  |
-| MechTrans   | `Force` (N)                  | `Velocity` (m/s)           | Newton's 3rd     |
-| MechRot     | `Torque` (N·m)               | `AngularVelocity` (rad/s)  | Newton's 3rd     |
-| Chemical    | `ChemicalPotential` (J/mol)  | `MolarFlowRate` (mol/s)    | Mole balance     |
-| Luminous    | `Luminance` (cd/m²)          | `LuminousFlux` (lm)        | Radiometric balance |
-
-Magnetic and acoustic domains are partially landed; the registry source of truth lives in `BUILTIN_DOMAINS` (`sysml-core/src/physics/domain.rs`). Adding a domain is a config change, not a code change.
-
-## E.4 Conservation constraint generation -- [EXTENSION]
-
-Once every port carries a bond-graph role and every connection joins a compatible `(effort, flow)` pair, the static-analysis pass walks the connection graph and synthesizes constraints at each *junction*:
-
-- **0-junction (effort-equality, flow-summing-to-zero)** -- the standard KCL pattern. Implemented and load-bearing. The synthesized obligations are `EffortEqualityConstraint` (every port at the junction sees the same effort) and `ConservationConstraint` (the algebraic sum of flow into the junction is zero).
-- **1-junction (flow-equality, effort-summing-to-zero)** -- the dual KVL pattern. Partially landed.
-
-The author writes `connect a.in to b.out;` in SysML; the runtime emits the conservation obligations behind the scenes. There is no `assert constraint` in the model that says "current in equals current out" -- the runtime *adds* that assertion when it sees the topology. The public surface of this analysis lives in `physics/constraints.rs` and `physics/connection.rs`; the synthesized constraints flow into the same evaluator that ordinary `assert constraint` blocks use, so a violated KCL produces a Fail verdict like any other constraint.
-
-## E.5 DAE solver and bond-graph state-space -- [EXTENSION]
-
-A bond graph with conservation constraints is a *differential-algebraic equation* (DAE), not just an ODE: there are state derivatives *and* algebraic constraints that hold instantaneously. sysml-rs implements:
-
-- **`BondGraphDae`** -- assembles the DAE residual `F(x, x', t) = 0` from the synthesized conservation constraints, the bond-graph storage elements (capacitors, inductors), and the constitutive relations of the resistive elements.
-- **`StateVectorMap`** -- names every component of the state vector by ISQ-typed variable so a tick's `x` is human-readable.
-- **`StateSpaceMatrices`** -- for linear systems, extracts `(A, B, C, D)` for inspection or analysis.
-- **`EnergyBalance`** -- per-tick stored / dissipated / sourced energy reported by `BondGraphDae::compute_energy_balance` for sanity checking; a closed system with no sources should track `dE/dt ≈ -dissipated`.
-- **diffsol BDF backend** -- the stiff-DAE integrator. Index-1 DAEs (typical bond-graph output) work directly; higher-index DAEs must be reduced first, which the bond-graph form usually accomplishes by construction.
-
-The decision to build on the diffsol solver crate rather than write a solver from scratch is recorded in the sysml-rs architecture decision records.
-
-## E.6 ODE solvers: RK4, RK45, zero-crossing -- [EXTENSION]
-
-When the model has no algebraic conservation constraints -- pure ODE form -- the runtime drops the DAE machinery and uses one of three explicit integrators:
-
-- **`builtin:ode-rk4`** -- fixed-step classical Runge-Kutta. Cheap, stable for non-stiff systems.
-- **`builtin:ode-rk45`** -- adaptive Runge-Kutta-Fehlberg. Auto step-size control; the default for smooth non-stiff dynamics.
-- **`builtin:ode-bdf`** -- the diffsol BDF path from E.5, reused for stiff pure-ODE problems.
-
-The runtime auto-selects between them via `detect_stiffness` at session start. You do not author the choice; you author the ODE (Chapter 16 §16.B), and the solver follows. Manual selection is available via `@ToolExecution { toolName = "builtin:ode-rk45" }` on the action def, which becomes spec-faithful selection metadata.
-
-**Zero-crossing detection** (`ode_events.rs`) sits on top of every solver. When a transition guard mentions a state variable -- `accept when temp >= 100.0` -- the runtime watches that variable and locates the crossing instant by bisection within the integration step, then fires the transition with sub-tick precision. This is what makes a thermostat trip cleanly at 100 °C and a bouncing ball bounce at exactly *y = 0*.
-
-## E.7 Hybrid automata: states meet ODEs -- [EXTENSION]
-
-A *hybrid automaton* is a state machine whose states each select a different ODE right-hand side. Coffee-machine boilers, bouncing balls, valves, and clutches are all hybrid: continuous evolution governed by an ODE, with discrete jumps at threshold crossings.
-
-In sysml-rs, the recipe is:
-
-1. Write a state machine with named states (`Heating`, `Idle`, `Falling`, `Rising`).
-2. Write one `calc def :> GetDerivative` per state, named after the state.
-3. Write transitions whose guards mention state variables (`accept when temp >= 100.0`).
-4. The `HybridExecutor` (`sysml-runtime/src/hybrid.rs`) co-locates the SM with the ODE: at each step it asks "which state am I in?", picks the matching derivative calc, integrates, and watches every guard for a zero crossing.
-
-**Dynamic topology** (`ConnectionGraph::disable_edge` / `enable_edge`, `physics/connection.rs:400-451`) extends this: a state can also disconnect or reconnect a connection, modelling breakers, valves, relays, and clutches that physically remove or restore bonds in the bond graph at run time. **GatedExpression** is the corresponding construct on the calc-side: a flow through a gated bond is multiplied by `0.0` or `1.0` depending on a state-machine condition.
-
-Worked snippet (the bouncing ball, condensed from `examples/bouncing-ball/`):
-
-```sysml
-state def BallMode {
-    state Falling;
-    state Rising;
-    transition first Falling accept when y <= 0.0 and v < 0.0 then Rising;
-    transition first Rising accept when v <= 0.0 then Falling;
-}
-
-calc def FallingRhs :> GetDerivative {
-    in t : Real; in y : Real; in v : Real;
-    return dy_dt = v;
-    return dv_dt = -9.81;
-}
-
-calc def RisingRhs :> GetDerivative {
-    in t : Real; in y : Real; in v : Real;
-    return dy_dt = v;
-    return dv_dt = -9.81;   // Rising and Falling share gravity; reset of v is in the transition.
-}
-```
-
-The transition's *effect* (not shown) reverses `v` with a coefficient of restitution. The SM picks `FallingRhs` while `Falling`, `RisingRhs` while `Rising`; the zero-crossing detector locates the floor contact instant; the transition fires; the new state's RHS is integrated.
-
-## E.8 Spec-standard SSR pipeline -- [SPEC] primary, [EXTENSION] for auto-detection
-
-The **State-Space Representation (SSR)** pattern is how SysML v2 models continuous and hybrid dynamics. There are three modelling moves; all three are pure spec:
+The **State-Space Representation (SSR)** pattern is how SysML v2 models continuous dynamics. There are three modelling moves; all three are pure spec:
 
 ```sysml
 calc def HeaterRhs :> GetDerivative {
@@ -146,50 +36,77 @@ action def BrewerDynamics :> ContinuousStateSpaceDynamics {
 }
 ```
 
-`GetDerivative`, `GetOutput`, and `ContinuousStateSpaceDynamics` are spec-defined patterns from the standard library's `StateSpaceRepresentation` package, so that is the package to import when you specialise them. (`AnalysisTooling`, mentioned below, is a different package: it defines only the `ToolExecution` and `ToolVariable` metadata.) The author specialises them; the runtime auto-detects the specialisation and wires the integrator. A spec-faithful SysML v2 model can be picked up by *any* conformant runtime.
+`GetDerivative`, `GetOutput`, and `ContinuousStateSpaceDynamics` are defined in the standard library's `StateSpaceRepresentation` domain package, so that is the package to import when you specialise them. (`AnalysisTooling` is a different domain package: it defines the `ToolExecution` and `ToolVariable` metadata, including the `toolName` attribute a model can use to request a particular analysis tool.) The author specialises the patterns; a runtime detects the specialisation and wires the integration. A spec-faithful SSR model can be picked up by *any* conformant runtime.
 
-> **What's gone.** Earlier sysml-rs material used metadata annotations (`@ToolVariable { derivative = "..." }`, `@ToolExecution { signal = "..." }`) to declare ODE structure. The non-spec `derivative` and `signal` fields have been removed. The remaining `@ToolExecution { toolName = "builtin:ode-rk45" }` is the spec-standard solver-selection field and is kept. Old models carrying the removed fields should be rewritten using the SSR pattern shown above.
+> **A note on what's gone.** Earlier sysml-rs material used non-spec metadata fields (`@ToolVariable { derivative = "..." }`, `@ToolExecution { signal = "..." }`) to declare ODE structure. Those fields have been removed. `@ToolExecution { toolName = ... }` remains, because `toolName` is the spec-defined attribute from `AnalysisTooling`; sysml-rs reads it as solver-selection metadata. Old models carrying the removed fields should be rewritten using the SSR pattern above.
 
-The auto-detection step -- "this calc specialises `GetDerivative`, therefore wire it as the right-hand side of the integrator for the state variable bound to its `temp` parameter" -- is the sysml-rs runtime's interpretation of how the SSR pattern should execute. The pattern is spec; the wiring is sysml-rs.
+## E.2 Hybrid models: states with continuous behaviour -- [SPEC] pattern, [EXTENSION] execution
 
-## E.9 Occurrence and Life -- [SPEC]
+A *hybrid* model is a state machine whose states each select different continuous dynamics -- boilers, bouncing balls, valves, and clutches all evolve continuously and jump discretely at thresholds. The modelling recipe is spec language end to end:
 
-The spec's Occurrence model gives every behaviour-bearing element a *life*: a span of time during which it is active. The runtime types are:
+1. Write a state machine with named states (`Heating`, `Idle`, `Falling`, `Rising`).
+2. Write one `calc def :> GetDerivative` per state.
+3. Write transitions whose triggers mention the continuously-varying values (`accept when temp >= 100.0`).
 
-- **`Life`** -- the temporal extent of an occurrence. Every behaviour-bearing usage has a `Life`; it begins when the behaviour starts and ends when it finishes.
-- **`Snapshot`** -- a value of a state variable at a specific moment within a `Life`.
-- **`OccurrenceInstance`** -- a runtime instance of an `Occurrence` declaration; a state machine in `Heating` has one `OccurrenceInstance` per entry into that state.
-- **`OccurrenceRegistry`** -- the runtime registry that tracks `Life`s and emits temporal-relation predicates.
-- **`HappensDuring` / `HappensBefore`** -- temporal relations between `Life`s, queryable from the runtime.
+Worked snippet (the bouncing ball, condensed from the workspace's `examples/bouncing-ball/`):
 
-Source: `crates/lang/sysml-core/src/occurrence.rs`. Standard-library entry points: `Occurrences.kerml`, `OccurrenceFunctions.kerml`.
+```sysml
+state def BallMode {
+    state Falling;
+    state Rising;
+    transition first Falling accept when y <= 0.0 and v < 0.0 then Rising;
+    transition first Rising accept when v <= 0.0 then Falling;
+}
 
-> **Why this matters for simulation.** A causal trace (Chapter 16 §16.D) is at the bottom a `HappensBefore` walk over `OccurrenceInstance`s. A verdict timeline is a `Life`-indexed projection of a constraint's `Snapshot`s. The Occurrence model is the lifecycle layer everything else hangs off of.
+calc def FallingRhs :> GetDerivative {
+    in t : Real; in y : Real; in v : Real;
+    return dy_dt = v;
+    return dv_dt = -9.81;
+}
 
-## E.10 Spatial frames -- [SPEC]
+calc def RisingRhs :> GetDerivative {
+    in t : Real; in y : Real; in v : Real;
+    return dy_dt = v;
+    return dv_dt = -9.81;   // Rising and Falling share gravity; reset of v is in the transition.
+}
+```
 
-The spec's spatial-frame surface lives in `SpatialFrames.kerml` and supplies a typed coordinate-transformation algebra:
+The transition's *effect* (not shown) reverses `v` with a coefficient of restitution. What executes this -- integrating the active state's derivative, watching every trigger, switching dynamics when a transition fires -- is the runtime's job, not the model's. How sysml-rs's runtime does it, and the simplifications it makes, are documented on the [runtime page](https://rickymillar.github.io/sysml-rs/use/runtime/).
 
-- **`CoordinateTransformation`** -- a typed transformation between two frames; composable.
-- **`FrameRegistry`** -- runtime registry of declared frames.
-- **Spatial functions (14)** -- `PositionOf`, `CurrentPositionOf`, `transform`, `CoordinateFrame`, `BaseFrame`, `RelativeTo`, and the rest.
+## E.3 Change triggers and threshold crossings -- [SPEC] concept, [EXTENSION] precision
 
-Source: `crates/lang/sysml-core/src/spatial.rs`.
+`accept when temp >= 100.0` is spec syntax: a change trigger that fires when its condition becomes true. When the condition mentions a continuously-varying value, a runtime has to decide *when* it became true -- and the honest answer usually falls between two integration steps. sysml-rs locates the crossing within the step and fires the transition there, rather than a step late; that is why a thermostat trips cleanly at 100 °C and a bouncing ball bounces at *y = 0* instead of slightly below the floor.
 
-A model that imports `SpatialFrames::*` can declare poses, attach them to parts, and ask the runtime "where is part X right now in frame F?". The simulation runtime evaluates the transformation chain on demand. Spatial frames are particularly load-bearing for multi-body mechanical systems and any model that needs to switch between body-fixed and inertial coordinates.
+Authoring habits that make threshold behaviour clean under any runtime:
 
-## E.11 Performance / Evaluation model -- [SPEC]
+- Express thresholds as direct comparisons on a state variable (`temp >= 100.0`), not as derived expressions.
+- Avoid pairs of transitions that would both fire on the same crossing -- pick one canonical guard.
+- For signals that chatter near a threshold, model an explicit hysteresis margin (`temp >= 100.0` to enter, `temp <= 95.0` to leave).
 
-`Performances.kerml` defines the spec's performance/evaluation surface -- the abstract "did this part do its job?" layer above raw state. Eight `Evaluation` subtypes ship in the standard library:
+## E.4 Occurrences and Life -- [SPEC]
 
-- `StatePerformance`, `TransitionPerformance`, `ActionPerformance`, `ConnectionPerformance`, `FlowPerformance`, `OccurrencePerformance`, `RequirementPerformance`, `VerificationPerformance`.
+The spec's Occurrence model (`Occurrences.kerml` in the Kernel Semantic Library) gives every happening a temporal identity. A `Life` is the complete temporal extent of an occurrence; an occurrence's `snapshots` are its instantaneous time slices; and the library defines temporal relations between occurrences -- `HappensBefore` (one occurrence completes before another begins) and `HappensDuring` (one occurrence's extent lies within another's).
 
-Plus the navigation helpers `allSubstatePerformances`, `allSubtransitionPerformances` for tree-walking a SM's performance record.
+This is the lifecycle layer everything dynamic hangs off. A simulation trajectory is an occurrence unfolding; a verdict stream is a time-indexed reading of snapshots; "did the pump start before the valve opened?" is a `HappensBefore` question. [Chapter 16 §16.A](ch16-running-your-model.md) develops the run-as-occurrence framing; [Appendix J](appendix-j-occurrences-and-time.md) covers the occurrence vocabulary in depth.
 
-Source: `crates/lang/sysml-core/src/occurrence.rs`, since a performance is a kind of occurrence. Standard-library entry points: `Performances.kerml`, `FeatureReferencingPerformances.kerml`, `StatePerformances.kerml`.
+## E.5 Spatial frames -- [SPEC]
 
-The Evaluation surface is what verification cases project onto: `verify_with_simulation` (Chapter 10) walks a `RequirementPerformance` against the timeline, and the four-valued verdict (Pass / Fail / Inconclusive / Error) is the eventual rollup of per-tick `Evaluation` instances.
+`SpatialFrames.kerml` (Kernel Semantic Library) supplies the spec's spatial surface. A `SpatialFrame` is a three-dimensional body that provides a spatial extent for positions to be measured against, and the library defines functions such as `PositionOf` (the position of a point relative to a frame at a given time) and `CurrentPositionOf` (the same, against a clock's current time).
+
+A model that imports `SpatialFrames::*` can declare frames, place occurrences within them, and ask "where is X, in frame F, at time t?" as a model-level query. Spatial frames matter most for multi-body mechanical systems and any model that must switch between body-fixed and inertial coordinates.
+
+## E.6 Performances and Evaluation -- [SPEC]
+
+`Performances.kerml` (Kernel Semantic Library) defines a `Performance` as an execution of a behaviour -- itself a kind of occurrence, so everything in E.4 applies to it. An `Evaluation` is the performance of a function: the act of computing a result, as an occurrence with its own temporal extent, with `BooleanEvaluation` as the predicate case. `StatePerformances.kerml` adds `StatePerformance` and `StateTransitionPerformance` -- a state being occupied, a transition being taken -- plus helpers such as `allSubstatePerformances` for walking a nested state machine's performance record.
+
+This is the layer verification ultimately reads: when a verification case runs against a simulation ([Chapter 10](ch10-requirements-and-verification.md)), the constraint checks it performs over the trajectory are, in the library's terms, boolean evaluations over performances.
+
+## E.7 What sysml-rs's runtime adds -- [EXTENSION]
+
+> **sysml-rs extends the spec here.** When a model types its ports and attributes with `ISQ::*` quantities ([Chapter 14](ch14-libraries.md)), sysml-rs classifies each port's physical role -- effort, flow, displacement, momentum, and friends -- from the type's dimensions, and synthesizes the corresponding conservation obligations at connection junctions. Nobody writes "current in equals current out"; the runtime adds that obligation when it sees the topology, and a violated balance surfaces as an ordinary Fail verdict. On top of that, the runtime selects a numerical integrator automatically (fixed-step and adaptive Runge-Kutta methods, and a stiff-system method), honouring `@ToolExecution { toolName = ... }` when a model requests one explicitly.
+>
+> None of this is spec, and sysml-rs's physics is deliberately simplified -- it executes idealised models for insight, and is labelled as such; it is not a calibrated physics engine. The mechanism, its limits, and the confirmed defects are documented on the portal: [The runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [Known limitations](https://rickymillar.github.io/sysml-rs/reference/known-limitations/).
 
 ---
 
-> **Tooling cross-references.** PH001-PH006 diagnostics (the "did you mean ISQ type?" family with quick-fix code action) are tabulated in [Appendix F](appendix-f-diagnostic-codes.md) under the PH prefix. The worked physics examples in `examples/` (bouncing-ball, coulomb-friction, damped-oscillator, dc-motor, digital-filter, espresso-pump-hybrid, espresso-production-cell, oscillator-tuning-study, physics-diagnostics-demo, radiation-cooling, three-phase-ac, valve-gating, zero-crossing-event) are catalogued in [Appendix D §Fixtures](appendix-d-tooling-notes.md). Solver wiring details (RK4 vs RK45 vs BDF auto-selection) live in [Appendix D §Solver auto-selection](appendix-d-tooling-notes.md).
+> **Tooling cross-references.** The physics diagnostic family (PH codes, including the "did you mean ISQ type?" quick-fix) is described in [Appendix F](appendix-f-diagnostic-codes.md). Runnable physics examples -- bouncing-ball, damped-oscillator, dc-motor, the espresso fixtures, and the rest -- are catalogued on the portal's [Examples page](https://rickymillar.github.io/sysml-rs/use/examples/).

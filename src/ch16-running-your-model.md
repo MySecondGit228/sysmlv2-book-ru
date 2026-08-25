@@ -6,7 +6,7 @@ This chapter is about the other half. A SysML v2 model can also *run*. The same 
 
 This is not a separate language. There is no "simulation SysML" to learn. The constructs you already know describe the dynamic behaviour. What this chapter teaches is how to *read your own model* once it starts running, and the handful of authoring patterns that make a model run cleanly.
 
-> **A note on scope.** The *concepts* here are language: the run-as-occurrence framing, the state-space pattern, binding override, and the verdict stream are things any SysML v2 author should understand. The *mechanics* -- which solver picks up your ODE, what the equations workbench looks like, how a causal trace is encoded -- are sysml-rs's runtime, and they live in [Appendix D](appendix-d-tooling-notes.md), along with the full command-line reference. Blockquotes in this chapter mark the boundary.
+> **A note on scope.** The *concepts* here are language: the run-as-occurrence framing, the state-space pattern, binding override, and the verdict stream are things any SysML v2 author should understand. The *mechanics* -- which solver picks up your ODE, what the tool's run surface looks like, how a trace is encoded, which commands to type -- are sysml-rs's runtime, and their canonical documentation is the sysml-rs portal: [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/). Blockquotes in this chapter mark the boundary.
 
 ## 16.A What It Means for a SysML v2 Model to Run
 
@@ -29,9 +29,9 @@ That sentence is the whole abstraction. A run is an occurrence. A tick is a snap
 
 Authors coming from static tools blur the two. They edit the model when they want to change one run; they talk about *the* answer when there are many. Hold the distinction and three later patterns become obvious: overriding a binding (§16.C) changes the run, not the model; verification (§16.D) checks a run; a Monte Carlo sweep is N runs over one model.
 
-### A run you can watch
+### A run you can read
 
-Here is a discrete run, end to end. The model is `examples/coffee-machine/orchestration.sysml`, whose `GrinderController` is a three-state machine whose states write to shared attributes on entry:
+Here is a discrete run, end to end. The model is a three-state machine whose states write to shared attributes on entry -- nothing in it is written for simulation; `entry; then idle;`, `accept startGrind`, and `entry action` are the Chapter 8 constructs:
 
 ```sysml
 state def GrinderController {
@@ -59,37 +59,11 @@ state def GrinderController {
 }
 ```
 
-Drive it with a sequence of events and ask for a trace:
-
-```bash
-sysml simulate GrinderController examples/coffee-machine/orchestration.sysml \
-    --events startGrind,doseReached,clearDose --trace
-```
-
-```text
-State Machine: GrinderController | Initial: idle
-
-  Available: startGrind (-> grinding)
-  idle -[startGrind]-> grinding
-    entry: grinderRunning = 1; grindWeight = 0
-  Available: doseReached (-> dosed)
-  grinding -[doseReached]-> dosed
-    entry: grinderRunning = 0; grindWeight = 18.5
-  Available: clearDose (-> idle)
-  dosed -[clearDose]-> idle
-    entry: grinderRunning = 0
-  Available: startGrind (-> grinding)
-```
-
-Read it as a run rather than as a diagram. `Initial: idle` is the `entry; then idle;` succession resolved. Each `Available:` line is the set of transitions enabled *from the state the run is currently in* -- not from the state definition, from the run. And the indented lines are the run's observable content: `grindWeight` was 0 at one tick and 18.5 at the next. That pair of numbers exists nowhere in the model. It belongs to this run.
-
-Nothing in that model was written for simulation. `entry; then idle;`, `accept startGrind`, `entry action` are the Chapter 8 constructs. The run is a reading of them.
+Drive a run of it with the event sequence `startGrind`, `doseReached`, `clearDose` and read what comes back as a run rather than as a diagram. The run starts in `idle` -- that is the `entry; then idle;` succession resolved. At each point, the set of *available* transitions is the set enabled *from the state the run is currently in* -- not from the state definition, from the run. `startGrind` moves it to `grinding`, whose entry action sets `grinderRunning` to 1 and `grindWeight` to 0; `doseReached` moves it to `dosed`, where `grindWeight` becomes 18.5; `clearDose` returns it to `idle`. That pair of numbers -- `grindWeight` was 0 at one tick and 18.5 at the next -- exists nowhere in the model. It belongs to this run. The run is a *reading* of the Chapter 8 declarations.
 
 Whatever tool you use, a run offers roughly four operations, and everything later in this chapter is built on them: **step** it forward one tick; **run** it until a horizon, a guard, or you stop it; **reset** it, returning time to *t=0* and every observable to its declared initial value; and **fork** it, so two runs share a past and diverge from here.
 
-> **sysml-rs extends the spec here.** The specification defines the *elements* of a model and their semantics. It does not prescribe a run loop or a session abstraction, and it defines no command-line interface. Step, run, reset and fork are sysml-rs's session API; `sysml simulate` is sysml-rs's command. Another conformant tool will do these things under other names, or not run models at all. The command surface is in [Appendix D §Running a model from the command line](appendix-d-tooling-notes.md).
-
-> **A tool gap worth knowing.** `sysml simulate` sometimes resolves the wrong state -- both for the `entry; then <state>;` initial state and for a transition's target. The run above is correct, and so is `BoilerController` in the same file; `MachinePowerStates` in `examples/coffee-machine/states.sysml` is not, reporting `Initial: warmingUp` where the model says `off`. The outcome is stable for a given file but is *not* a property of the model: two files that differ only in whitespace and comments resolve differently, and the model parses clean either way, so no diagnostic warns you. Until it is fixed, read a printed trajectory against the model rather than trusting it.
+> **sysml-rs extends the spec here.** The specification defines the *elements* of a model and their semantics. It does not prescribe a run loop or a session abstraction, and it defines no command-line interface. Step, run, reset and fork are sysml-rs's session API; another conformant tool will do these things under other names, or not run models at all. How to start, drive, and inspect a run in sysml-rs is documented on the portal: [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/).
 
 ## 16.B ODE-Bearing Models -- The Language Story
 
@@ -110,7 +84,7 @@ part def <Thing> {
 }
 ```
 
-Here is that shape as a real, running file -- `examples/zero-crossing-event/ZeroCrossingEvent.sysml`, a vessel heated at a constant rate past boiling:
+Here is that shape as a real, running file -- a vessel heated at a constant rate past boiling:
 
 ```sysml
 private import StateSpaceRepresentation::*;
@@ -150,7 +124,7 @@ All four come from `StateSpaceRepresentation`, a standard library package, and t
 
 `ZeroCrossingEventDef` is also from that package. Clause 9.4.4.2 explains why it exists: solvers, "especially variable-step ones, need to identify such points for precise integration", and an implementation "may notify zero-crossings with these event occurrences". Declaring one says *this run has a boundary the integrator should locate*, not *fire this callback*.
 
-> **Tool note: name your return variable after the state.** sysml-rs matches a derivative to the state variable it integrates by name -- the return variable name must contain the full state name. `examples/espresso-pump-hybrid` documents the consequence in its own source: it renamed a state from `strokeRate` to `velocity` because `stroke` is a substring of `strokeRate` and the match became ambiguous. So write `return dwaterTempdt` for `waterTemp`. Pick state names where none is a substring of another.
+> **Tool note: name your return variable after the state.** sysml-rs matches a derivative to the state variable it integrates by name, so write `return dwaterTempdt` for `waterTemp`, and pick state names where none is a substring of another. The matching rule and its edge cases are documented on the portal under [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/).
 
 ### The coffee-machine boiler
 
@@ -195,14 +169,7 @@ package BoilerHybrid {
 }
 ```
 
-You can read the derivative's value at any state by hand, which is the cheapest way to sanity-check a right-hand side before running anything:
-
-```bash
-sysml eval '(1500.0 - 4.5 * (22.0 - 20.0)) / 1500.0'   # 0.994  -- cold, near full rate
-sysml eval '(1500.0 - 4.5 * (92.0 - 20.0)) / 1500.0'   # 0.784  -- at temperature, losses biting
-```
-
-The derivative falls as the water warms, which is what a first-order thermal lag should do. That check costs nothing and catches sign errors and misplaced parentheses.
+You can read the derivative's value at any state by hand, which is the cheapest way to sanity-check a right-hand side before running anything. Cold, at 22 degrees, `(1500.0 - 4.5 * (22.0 - 20.0)) / 1500.0` is 0.994 -- near full rate. At temperature, 92 degrees, `(1500.0 - 4.5 * (92.0 - 20.0)) / 1500.0` is 0.784 -- losses biting. The derivative falls as the water warms, which is what a first-order thermal lag should do. That check costs nothing and catches sign errors and misplaced parentheses, and any expression evaluator will do it -- yours, or the one described in the portal's [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/).
 
 ### When the ODE depends on a state machine
 
@@ -235,7 +202,7 @@ state def BoilerMode {
 
 Two constructs are doing the work. The `in attribute` declarations are how the state machine names the continuous values it depends on; they are bound to the part's state variables of the same name when the model is assembled. And `accept when <expression>` is a **change trigger**: the transition fires when the expression becomes true, rather than on a received event. A change trigger over a state variable is exactly the zero crossing that `ZeroCrossingEventDef` announces.
 
-`examples/espresso-pump-hybrid` is the same pattern at full size and is worth reading once. Its `PumpCycle` state machine names the continuous values it needs -- `stroke`, `velocity`, `exposure`, `exposureTrip` -- as `in attribute`s, and every cycle transition is a located crossing of one of them:
+The same pattern scales. A full-size hybrid model -- a reciprocating pump, say -- gives its cycle state machine `in attribute`s for each continuous value it needs (`stroke`, `velocity`, `exposure`), and every cycle transition is a located crossing of one of them:
 
 ```sysml
 transition compress_to_discharge
@@ -244,13 +211,13 @@ transition compress_to_discharge
     then discharge;
 ```
 
-Its `PumpFieldDynamics` supplies five `:> GetDerivative` calcs -- one per state variable -- and three `:> GetOutput` calcs for the shared algebraic chain. The distribution of labour is the general one: **derivatives say how the state moves, outputs say what it means, guards say when the regime changes.**
+Its dynamics envelope supplies one `:> GetDerivative` calc per state variable and a handful of `:> GetOutput` calcs for the shared algebraic chain. The distribution of labour is the general one: **derivatives say how the state moves, outputs say what it means, guards say when the regime changes.**
 
-> **sysml-rs extends the spec here.** Given a `calc def :> GetDerivative` inside an `action def :> ContinuousStateSpaceDynamics`, sysml-rs auto-detects the ODE and picks an integrator; when a change trigger mentions a state variable it locates the crossing with sub-tick precision rather than at the next discrete step. Neither is authored. See [Appendix D §Solver auto-selection](appendix-d-tooling-notes.md). Note that continuous runs are driven through the service and IDE, not from `sysml simulate`, which handles state machines only.
+> **sysml-rs extends the spec here.** Given a `calc def :> GetDerivative` inside an `action def :> ContinuousStateSpaceDynamics`, sysml-rs auto-detects the ODE and picks an integrator; when a change trigger mentions a state variable it locates the crossing with sub-tick precision rather than at the next discrete step. Neither is authored. Solver selection and how continuous runs are driven are documented on the portal under [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/).
 
 > **A note on what's gone.** Older sysml-rs material and example models declared ODEs with `@ToolVariable { derivative = "..." }` and `@ToolExecution { toolName = "builtin:ode-rk45" }`. All of that is removed. Those two metadata definitions are real -- they are the whole content of the standard library's `AnalysisTooling` package, and they mean "dispatch this action to an external tool" -- but they are not how you write an ODE. If you find a model that still uses them for one, rewrite it with the state-space pattern above: `AnalysisTooling` makes a model tool-specific, `StateSpaceRepresentation` does not.
 
-## 16.C The Equations Workbench: The Language Framing
+## 16.C One Model, Many Runs: Overriding a Binding
 
 You have a boiler model. Someone asks: *what if the water came in at 110 degrees, could that happen?* You would like to answer without editing the file, because editing means committing to a value, re-checking everything, and telling everyone who depended on the old one.
 
@@ -263,35 +230,7 @@ same model + binding B2  ->  run 2  ->  answer 2
 
 The language framing is already familiar. Every `calc def` is an equation. Every `in` binding is an input substitution. Every `:>>` redefinition is a substitution you wrote into the source. What is new at run time is only that the substitution does not require editing the source.
 
-With the boiler model from §16.B, this is one run at declared values:
-
-```bash
-sysml check boiler.sysml
-```
-
-```text
-[PASS] HeaterRated: heaterPower > 0.0 and heaterPower <= 2000.0
-[PASS] TempInRange: waterTemp >= 0.0 and waterTemp <= 105.0
-[PASS] PositiveThermalMass: thermalMass > 0.0
-
-3/3 constraints passed, 0 failed
-```
-
-And this is the *same file*, one binding overridden:
-
-```bash
-sysml check boiler.sysml --set waterTemp=110.0
-```
-
-```text
-[PASS] HeaterRated: heaterPower > 0.0 and heaterPower <= 2000.0
-[FAIL] TempInRange: waterTemp >= 0.0 and waterTemp <= 105.0
-[PASS] PositiveThermalMass: thermalMass > 0.0
-
-2/3 constraints passed, 1 failed
-```
-
-Two answers, one model, nothing edited. That is the whole idea, and it scales in three directions you may already use:
+With the boiler model from §16.B, a run at declared values satisfies all three constraints: `HeaterRated`, `PositiveThermalMass`, and `TempInRange` all pass. Re-evaluate the *same file* with the single binding `waterTemp = 110.0` overridden, and `TempInRange` -- `waterTemp >= 0.0 and waterTemp <= 105.0` -- fails while the other two still pass. Two answers, one model, nothing edited. That is the whole idea, and it scales in three directions you may already use:
 
 - **What-if analysis** overrides one binding and re-evaluates interactively.
 - **Trade studies** sweep a binding across a range and re-evaluate at each point.
@@ -299,9 +238,9 @@ Two answers, one model, nothing edited. That is the whole idea, and it scales in
 
 All three are one override repeated. Think of every calc as an equation, every binding as an input, and every override as a substitution, and it does not matter whether the override comes from a UI knob, an API call, or a sweep script.
 
-> **sysml-rs extends the spec here.** The equations workbench is the interactive surface for this: it lists the model's equations, typesets them, exposes their bindings as editable fields, and re-evaluates on change. Overrides from the workbench and from a sweep script go through the same path, so they agree. See [Appendix D §Equations workbench](appendix-d-tooling-notes.md).
+> **sysml-rs extends the spec here.** The override mechanism -- a flag on the constraint checker, an interactive equations workbench that lists the model's equations and exposes their bindings as editable fields, and the sweep APIs -- is tooling, and all of its entry points go through the same path, so they agree. See the portal's [runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/) pages.
 
-## 16.D Sensing What Happened -- Verdicts, Traces, and Breakpoints
+## 16.D Sensing What Happened -- Verdicts and Traces
 
 The run finished. The boiler heated, the mode flipped, a constraint changed verdict. The question that matters is rarely "what was the value at tick 35" but "*why*".
 
@@ -309,7 +248,7 @@ The run finished. The boiler heated, the mode flipped, a constraint changed verd
 
 Chapter 9 introduced `assert constraint`, which produces a verdict at evaluation time. Chapter 10 aggregated verdicts into verification outcomes. Both treated a verdict as a discrete artifact: you evaluated, you got an answer.
 
-In a run it is not discrete. A constraint over a state variable is re-decided as the run advances, so one constraint becomes a *stream* of verdicts, each carrying the operand values that were live when it fired. The `[FAIL] TempInRange` above is one sample from that stream: the sample where `waterTemp` was 110.0.
+In a run it is not discrete. A constraint over a state variable is re-decided as the run advances, so one constraint becomes a *stream* of verdicts, each carrying the operand values that were live when it fired. The `TempInRange` failure in §16.C is one sample from that stream: the sample where `waterTemp` was 110.0.
 
 The verdict is four-valued, not two. The specification's `VerdictKind` (clause 9.2.17.2.2) enumerates exactly `pass`, `fail`, `inconclusive` and `error`, and **inconclusive is not failure**: it means the constraint could not be decided. That happens whenever an operand has no value, which is common mid-authoring:
 
@@ -322,30 +261,9 @@ constraint def PumpPressureOk {
 }
 ```
 
-```text
-[PASS] ReadyTempSane: readyTemp <= 100.0
-[SKIP] PumpPressureOk: pumpPressure >= 9.0
+Evaluate these and the honest reading is "one passed, none failed, one inconclusive": `ReadyTempSane` passes, and `PumpPressureOk` cannot be decided because `pumpPressure` names nothing. A tool that scored the second as a failure would send you hunting for a physics bug that is really a missing declaration; one that scored it as a pass would be lying. When you consume verdicts programmatically, insist on the four-valued kind, not a boolean.
 
-1/2 constraints passed, 0 failed, 1 inconclusive
-```
-
-`1/2 passed, 0 failed, 1 inconclusive` is the honest reading. A tool that scored that as a failure would send you hunting for a physics bug that is really a missing declaration; one that scored it as a pass would be lying. When you consume verdicts programmatically, the four-valued kind is on the wire:
-
-```text
-{
-  "constraints": 3,
-  "results": [
-    { "description": "HeaterRated",         "satisfied": true,
-      "inconclusive": false, "verdict": "Pass" },
-    { "description": "TempInRange",         "satisfied": false,
-      "inconclusive": false, "verdict": "Fail" },
-    { "description": "PositiveThermalMass", "satisfied": true,
-      "inconclusive": false, "verdict": "Pass" }
-  ]
-}
-```
-
-> **sysml-rs extends the spec here.** That an asserted constraint yields a four-valued verdict is spec (Chapter 10). *How often* it is evaluated is not. sysml-rs re-evaluates every asserted constraint on every tick of a run, because constraints are cheap and a dense verdict stream makes a better trace; another tool might evaluate once at the end, or only when asked.
+> **sysml-rs extends the spec here.** That an asserted constraint yields a four-valued verdict is spec (Chapter 10). *How often* it is evaluated is not. sysml-rs re-evaluates every asserted constraint on every tick of a run, because constraints are cheap and a dense verdict stream makes a better trace; another tool might evaluate once at the end, or only when asked. The verdict wire format and the verification commands are on the portal under [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/).
 
 ### From a verdict to a verification case
 
@@ -370,43 +288,13 @@ verification def BrewTempCase {
 }
 ```
 
-Run against the declared initial condition, the boiler has not heated yet, so the requirement does not hold:
-
-```text
-verification case: BrewTempCase
-verdict: fail
-
-  [ERR ] brewTempCheck: failed: constraint[0]
-
-0/1 requirements passed
-error: verdict: fail
-```
-
-Override the binding, as in §16.C, and the same case passes:
-
-```bash
-sysml verify BrewTempCase verification.sysml --set waterTemp=95.0
-```
-
-```text
-verification case: BrewTempCase
-verdict: pass
-
-  [ERR ] brewTempCheck: all constraints satisfied
-
-1/1 requirements passed
-error: verdict: pass
-```
-
-Note that `waterTemp` in `atTemperature` is a free name resolved from the run, not a feature of the requirement. That is what makes the same requirement reusable across runs -- and it is why an un-run model reports `CN002: constraint 'atTemperature': variable 'waterTemp' has no value -- result is inconclusive` rather than a verdict. Inconclusive, again, is the right answer there.
-
-> **A tool gap worth knowing.** `sysml verify` prefixes every per-requirement line with `[ERR ]` regardless of the verdict, and exits with a failure status even on `verdict: pass`. The `verdict:` line and the counts are correct; the prefix and the exit code are not. Read the verdict, not the label, and do not gate CI on that exit code yet.
+Run against the declared initial condition, the boiler has not heated yet, so `BrewTempCase` fails. Override the binding to `waterTemp = 95.0`, as in §16.C, and the same case passes. Note that `waterTemp` in `atTemperature` is a free name resolved from the run, not a feature of the requirement. That is what makes the same requirement reusable across runs -- and it is why an *un-run* model reports the constraint as inconclusive (`waterTemp` has no value yet) rather than issuing a verdict. Inconclusive, again, is the right answer there.
 
 ### Causal trace
 
 Every value change in a run has a cause. A constraint flipped because a state variable crossed a threshold; the variable crossed because the integrator stepped a derivative; the derivative was non-zero because a transition switched the active regime; the transition fired because a change trigger became true. Those are causal links, and a runtime can record them and walk them backwards.
 
-A useful cause is often a *non-*event. `orchestration.sysml` guards its brew transition on a value another subsystem writes:
+A useful cause is often a *non-*event. Guard a brew transition on a value another subsystem writes:
 
 ```sysml
 transition standby_to_brewing
@@ -416,16 +304,16 @@ transition standby_to_brewing
     then brewing;
 ```
 
-Drive `BrewController` with `startBrew` on its own and it does not move: `machineReady` is still 0, because nothing has run the boiler. "The brew did not start because `machineReady` was 0" is the answer you want, and it is only available because the guard names a shared attribute rather than testing an anonymous expression.
+Drive the brew controller with `startBrew` on its own and it does not move: `machineReady` is still 0, because nothing has run the boiler. "The brew did not start because `machineReady` was 0" is the answer you want, and it is only available because the guard names a shared attribute rather than testing an anonymous expression.
 
-Which is the whole language-level lesson: **the trace is only as good as the identifiers in your model.** A trace that says "`heating_to_idle` fired because `waterTemp` reached `readyTemp`" is readable; "`t_3` changed `attr_17`" is not, and no tooling can repair it. The cost of skipping a name is visible immediately -- `orchestration.sysml` writes its constraints in the anonymous nested form, `constraint { boilerTemp < 100 }`, and the verdicts come back with nothing in the name column:
+Which is the whole language-level lesson: **the trace is only as good as the identifiers in your model.** A trace that says "`heating_to_idle` fired because `waterTemp` reached `readyTemp`" is readable; "`t_3` changed `attr_17`" is not, and no tooling can repair it. The cost of skipping a name is visible immediately. Write your constraints in the anonymous nested form, `constraint { boilerTemp < 100 }`, and the verdicts come back with nothing in the name column:
 
 ```text
 [PASS] : machineReady > 0
 [FAIL] : waterPressure >= 8 and waterPressure <= 10
 ```
 
-Ten constraints, ten blank labels, three failures you now have to locate by reading expressions. Name your transitions, name your constraints, name the return variable of every calc. The espresso pump model names all eight of its calcs and all nine of its transitions, and that is not decoration.
+Ten constraints, ten blank labels, three failures you now have to locate by reading expressions. Name your transitions, name your constraints, name the return variable of every calc. That is not decoration.
 
 ### Breakpoints
 
@@ -439,7 +327,7 @@ A breakpoint stops a run at an event so you can look at it. The events worth sto
 
 You do not author breakpoints inside the model; they are decorations on a run, set from outside, and another tool reading the same model will not see them. So the authoring work that makes breakpoints useful is the work that makes traces useful: clear state names, named transitions, named constraints.
 
-> **sysml-rs extends the spec here.** The causal recorder, its query shape, and the breakpoint variants are runtime features, not specification. See [Appendix D §Causal trace](appendix-d-tooling-notes.md) and [§Breakpoints](appendix-d-tooling-notes.md).
+> **sysml-rs extends the spec here.** The causal recorder, its query shape, and the breakpoint variants are runtime features, not specification. They are documented on the portal under [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/).
 
 ## How These Patterns Compose
 
@@ -450,18 +338,10 @@ The four sections stand alone but interlock:
 - A run emits **a verdict stream** (§16.D), and **a causal trace** walks back from any verdict to its cause.
 - A **verification case** (Chapter 10) rolls the stream into one answer about a requirement.
 
-The boiler exercises all four. `WaterTempDerivative` evolves `waterTemp`; `BoilerMode` selects whether the heater is driving it; `--set heaterPower=...` answers "what if the element were bigger"; `TempInRange` says whether the water stayed safe; `BrewTempCase` says whether the requirement held. You did not learn a new language for any of it -- you wrote `out attribute`, `state`, `calc def ... :> GetDerivative`, `accept when`, and `constraint def`. The same declarations that were a static description in earlier chapters are a running system here. The runtime only reads them.
+The boiler exercises all four. `WaterTempDerivative` evolves `waterTemp`; `BoilerMode` selects whether the heater is driving it; overriding `heaterPower` answers "what if the element were bigger"; `TempInRange` says whether the water stayed safe; `BrewTempCase` says whether the requirement held. You did not learn a new language for any of it -- you wrote `out attribute`, `state`, `calc def ... :> GetDerivative`, `accept when`, and `constraint def`. The same declarations that were a static description in earlier chapters are a running system here. The runtime only reads them.
 
-## Tooling cross-references
+## Where the Mechanics Live
 
-The mechanics behind every blockquote in this chapter live in [Appendix D](appendix-d-tooling-notes.md):
-
-- §Running a model from the command line -- the full `sysml` command surface.
-- §Solver auto-selection -- integrator choice, stiffness detection, zero-crossing thresholds.
-- §Equations workbench -- the UI for binding overrides.
-- §Causal trace -- the query shape for a backwards walk.
-- §Breakpoints -- the breakpoint variants.
-- §Live overlays -- what a diagram looks like during a run.
-- §Verify tools -- the verification invocations and the rollup.
+> **sysml-rs tooling -- documented on the portal.** Everything behind the blockquotes in this chapter -- sessions and the run loop, solver auto-selection, binding overrides and sweeps, the verdict wire format, causal-trace queries, breakpoints, and the command surface that drives them -- is product documentation, and its canonical home is the sysml-rs portal: [the runtime](https://rickymillar.github.io/sysml-rs/use/runtime/) and [CLI workflows](https://rickymillar.github.io/sysml-rs/use/cli-workflows/).
 
 If you are writing a model you intend to run, you should not need to reach for those. Occurrence and snapshot, state variable and state, derivative and output, binding and override, verdict stream and trace -- that vocabulary is enough.

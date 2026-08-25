@@ -21,6 +21,12 @@ where a claim is load-bearing so you can check it for yourself. Where something
 is a particular tool's behaviour rather than the language's, it says so -- usually
 in a note like this one -- so you can skip it and still learn the language.
 
+This book is the language half of a documentation pair. Its companion, the
+[sysml-rs documentation portal](https://rickymillar.github.io/sysml-rs/),
+documents the sysml-rs tool itself -- installation, projects and dependencies,
+the CLI, execution, editors, and integrations. Tool-specific notes in these
+chapters link there rather than duplicating it.
+
 Every code sample is checked against a real parser rather than written from
 memory.
 
