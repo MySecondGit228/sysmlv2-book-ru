@@ -9,6 +9,11 @@ control, review it in a pull request, and check it with a tool. This book
 teaches that notation from the first `part def` to a complete, executable
 system model.
 
+The book is the language half of a documentation pair: the
+[sysml-rs documentation portal](https://rickymillar.github.io/sysml-rs/)
+documents the sysml-rs tool itself, and also serves this book under its
+[Learn section](https://rickymillar.github.io/sysml-rs/learn/).
+
 **Status: pre-1.0 and incomplete.** Chapters are being verified against the
 specification and revised. Expect gaps and rough edges, and please report
 anything that is wrong.

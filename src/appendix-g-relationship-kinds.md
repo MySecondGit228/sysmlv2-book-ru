@@ -2,7 +2,7 @@
 
 [Appendix A](appendix-a-syntax-reference.md) answers "how do I write this?". This appendix answers a different question: "what *is* this, and does it actually exist?"
 
-Every construct you write in SysML v2 produces one or more elements in an underlying metamodel -- a fixed set of classes with fixed names and fixed inheritance. When you write `part engine : Engine;` you create a `PartUsage` whose typing is a `FeatureTyping`; when you write `:>` you create a `Specialization` or a `Subsetting` depending on context. Tool APIs, model interchange files, diagnostic messages, and the specification itself all speak in these class names, so sooner or later you will meet one and need to know what it is.
+Every construct you write in SysML v2 produces one or more elements in an underlying metamodel -- a fixed set of classes with fixed names and fixed inheritance. When you write `part engine : Engine;` you create a `PartUsage` whose typing is a `FeatureTyping`; when you write `:>` you create a `Subclassification` or a `Subsetting` depending on context. Tool APIs, model interchange files, diagnostic messages, and the specification itself all speak in these class names, so sooner or later you will meet one and need to know what it is.
 
 The tables below are that dictionary. Read them in this direction:
 
@@ -49,7 +49,7 @@ CROSSES     = '=>'  | 'crosses'
 REDEFINES   = ':>>' | 'redefines'
 ```
 
-Two of these deserve a note. First, `:>` is genuinely ambiguous in the *source* -- it means `Specialization` on a definition and `Subsetting` on a feature -- so the metamodel class you get depends on what you attached it to, not on the token. Second, in SysML the long form of `:` is `defined by`, not `typed by`; `typed by` is the KerML spelling of the same terminal and `typed` is not a SysML keyword at all.
+Two of these deserve a note. First, `:>` is genuinely ambiguous in the *source* -- it creates a `Subclassification` on a definition and a `Subsetting` on a feature -- so the metamodel class you get depends on what you attached it to, not on the token. Second, in SysML the long form of `:` is `defined by`, not `typed by`; `typed by` is the KerML spelling of the same terminal and `typed` is not a SysML keyword at all.
 
 `CrossSubsetting` is the newest member of the family and is not covered elsewhere in this book. It lets a binary connection definition declare that each end must be one of the values of a feature reached through the *other* end, which keeps the two sides of the connection coordinated:
 
@@ -196,7 +196,7 @@ Message : FlowUsage =
 Two further things exist under the same name, which is what makes it such reliable bait:
 
 - `Flows::Message`, an `abstract flow def` in the shipped Systems library, described there as "the base type of all FlowUsages". `Flows::Flow` specializes it directly, and `Flows::SuccessionFlow` specializes `Flows::Flow` in turn. This is a *library type*, not a metaclass.
-- `Transfers::MessageTransfer`, a KerML library `interaction`, declared `disjoint from` `FlowTransfer`. Also a library element.
+- `Transfers::MessageTransfer`, a KerML library `interaction`, which `FlowTransfer` is declared `disjoint from`. Also a library element.
 
 So the way to think about `message` is as one of the three kind keywords for a flow usage, alongside `flow` and `succession flow` (clause 7.16.2). A message differs from a streaming flow in what it identifies at its ends: a flow names an `out` feature of the source and an `in` feature of the target, whereas a message names the source and target *events* between which a transfer may happen. The `{ isAbstract = true }` in the production above is why a message is always abstract whether or not you write `abstract`.
 

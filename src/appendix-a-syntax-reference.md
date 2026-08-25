@@ -12,15 +12,18 @@ Every relationship in SysML v2 is written as a punctuation token after a name. T
 
 | Token | Long form | Meaning |
 |---|---|---|
-| `:` | `typed by` | Type a feature: names the classifier the feature conforms to |
+| `:` | `defined by` | Type a feature: names the classifier the feature conforms to |
 | `:>` | `specializes` / `subsets` | Specialize a type or subset a feature |
 | `:>>` | `redefines` | Redefine (override) an inherited feature |
 | `::>` | `references` | Reference-subsetting: a non-owning reference to another feature |
-| `~` | `conjugates` | Conjugate a port type (flips `in`/`out` directions) |
+| `=>` | `crosses` | Cross-subsetting: coordinates the two ends of a binary connection definition |
+| `~` | *(none)* | Conjugated port typing: `port p : ~P` types a port by the conjugate of `P` (flips `in`/`out`) |
 | `=` | *(feature value)* | Bind a feature value (default or fixed) |
 | `:=` | *(initial value)* | Set an initial value that may change at runtime |
 | `default =` | *(default value)* | Set a default value that specializations may override |
 | `default :=` | *(default initial)* | Set a default initial value |
+
+The long forms are the SysML spellings. KerML spells `:` as `typed by` and has a general `conjugates` keyword on type declarations; neither is a SysML keyword. [Appendix G](appendix-g-relationship-kinds.md) lists the full symbol/keyword pairs with the metamodel class each one creates.
 
 ### Examples
 
@@ -80,7 +83,7 @@ item events : LogEvent [*];
 
 ## Feature Modifiers
 
-These keywords prefix a feature declaration to add properties. They appear before the feature keyword.
+These keywords add properties to a feature declaration. Most are prefixes that appear before the feature keyword; `ordered` and `nonunique` are the exception -- they follow the multiplicity.
 
 | Modifier | Meaning |
 |---|---|
@@ -90,11 +93,11 @@ These keywords prefix a feature declaration to add properties. They appear befor
 | `inout` | Bidirectional (for action parameters) |
 | `ref` | Non-owning reference usage (does not own the referenced element) |
 | `derived` | Value computed from other features; not directly settable |
-| `readonly` | Value can be set at initialization but not changed afterwards |
-| `ordered` | Sequence order of feature values is significant |
-| `nonunique` | Duplicate values are permitted |
-| `var` | Variable (for KerML-level features) |
-| `const` | Constant; value is fixed and cannot change |
+| `constant` | Value stays the same for the entire existence of the featuring instance (KerML files spell it `const`) |
+| `variation` | Marks a definition or usage as a variation point whose `variant` members are the allowed choices |
+| `ordered` | Sequence order of feature values is significant (written after the multiplicity) |
+| `nonunique` | Duplicate values are permitted (written after the multiplicity) |
+| `var` | Value may vary over time (KerML files only) |
 | `end` | Marks a connector end feature |
 
 ```sysml
@@ -107,8 +110,8 @@ in attribute targetPressure : Real;
 // Derived attribute computed from sub-parts
 derived attribute totalMass : Real;
 
-// Ordered list of brew steps
-ordered ref action brewSteps : BrewStep [*];
+// Ordered list of brew steps (`ordered` follows the multiplicity)
+ref action brewSteps : BrewStep [*] ordered;
 ```
 
 ---
@@ -121,7 +124,7 @@ Visibility controls whether a member is accessible outside its owning namespace.
 |---|---|
 | `public` | Accessible everywhere (default for package members) |
 | `private` | Accessible only within the owning namespace |
-| `protected` | Accessible within the namespace and its specializations |
+| `protected` | Inherited by specializations of the owning definition or usage, but not visible outside; on other namespaces (e.g. package members) it is equivalent to `private` |
 
 ```sysml
 package CoffeeMachineDomain {
@@ -250,8 +253,8 @@ part grinder : Grinder :> components;
 // Redefinition (override an inherited feature with a new name or type)
 part espressoGrinder :>> grinder;
 
-// Conjugation (flip port directions)
-port def WaterInPort ~ WaterOutPort;
+// Conjugation (type a port by the conjugate of a port definition)
+port waterReturn : ~WaterPort;
 ```
 
 *Grammar: `KerML.xtext` lines 332-626*
@@ -480,7 +483,7 @@ action <name> : <ActionType>;
 // Perform (reference an action that already exists elsewhere)
 perform action <name> : <ActionType>;
 
-// Inline control nodes
+// Succession (ordering between two steps)
 first <actionName>
 then <nextAction>;
 ```
@@ -492,7 +495,8 @@ action def BrewCycle {
     action grind : GrindBeans;
     action heat  : HeatWater;
     action extract : Extract;
-    first grind then heat then extract;
+    first grind then heat;
+    first heat then extract;
 }
 action brewCycle : BrewCycle;
 ```
@@ -982,7 +986,7 @@ metadata def <Name> {
 // Using the metadata keyword explicitly
 metadata <name> : <MetadataType> about <element>;
 
-// Prefix annotation (shorthand, appears before the annotated element)
+// Prefix form: a user-defined keyword before the declaration it annotates
 #<MetadataType>
 <annotated element>
 ```
@@ -993,8 +997,11 @@ metadata def ReviewStatus {
     attribute approved : Boolean;
 }
 
-@ReviewStatus { reviewer = "Alice"; approved = true; }
-part def CoffeeMachine { ... }
+part def CoffeeMachine {
+    // Without an `about` clause, a metadata usage annotates its
+    // containing element -- so this attaches to CoffeeMachine
+    @ReviewStatus { reviewer = "Alice"; approved = true; }
+}
 ```
 
 *Grammar: `SysML.xtext` lines 115-177*
@@ -1049,8 +1056,8 @@ brewer.waterTemp
 // Feature chaining: navigate through a chain
 machine.brewer.waterTemp
 
-// Sequence literal
-[a, b, c]
+// Sequence expression (parenthesized, comma-separated)
+(a, b, c)
 
 // Range (also usable in expressions)
 1..10
@@ -1122,9 +1129,9 @@ Every major construct family in SysML v2 follows this paired pattern:
 | `item def` | `item` | Flowing thing |
 | `part def` | `part` | Physical/logical component |
 | `port def` | `port` | Interaction point |
-| `connection def` | `connect` | Link between ends |
+| `connection def` | `connection` | Link between ends |
 | `interface def` | `interface` | Typed port-to-port link |
-| `allocation def` | `allocate` | Logical-to-physical mapping |
+| `allocation def` | `allocation` | Logical-to-physical mapping |
 | `flow def` | `flow` | Item transfer |
 | `action def` | `action` | Unit of behavior |
 | `state def` | `state` | State machine state |
@@ -1139,7 +1146,9 @@ Every major construct family in SysML v2 follows this paired pattern:
 | `viewpoint def` | `viewpoint` | Stakeholder concern framing |
 | `view def` | `view` | Projected model content |
 | `rendering def` | `rendering` | Display format |
-| `metadata def` | `@<Name>` | Model annotation |
+| `metadata def` | `metadata` or `@` | Model annotation |
+
+`connect <a> to <b>` is not the connection usage keyword -- it is the clause that introduces the ends, and stands alone only as the short form of an unnamed connection. The same pattern holds for `allocate` (usage keyword `allocation`) and `bind` (usage keyword `binding`). See [Appendix G](appendix-g-relationship-kinds.md) for the metamodel class behind each pair.
 
 ---
 
