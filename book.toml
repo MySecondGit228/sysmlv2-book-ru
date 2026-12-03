@@ -12,6 +12,7 @@ create-missing = false
 
 [output.html]
 smart-punctuation = true
+no-section-label = true
 # Served as a GitHub Pages project page under /sysmlv2-book-ru/en/
 site-url = "/sysmlv2-book-ru/en/"
 git-repository-url = "https://github.com/MySecondGit228/sysmlv2-book-ru"
