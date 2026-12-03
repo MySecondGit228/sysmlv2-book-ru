@@ -11,6 +11,7 @@
 | Title | `src/title.md` | `src-ru/title.md` | Verified | |
 | 1 | `src/ch01-why-textual-sysml.md` | `src-ru/ch01-pochemu-textovyy-sysml-v2.md` | Verified | |
 | 2 | `src/ch02-first-model.md` | `src-ru/ch02-pervaya-model.md` | Verified | |
+| 3 | `src/ch03-definitions-and-usages.md` | `src-ru/ch03-definitions-i-usages.md` | Verified | |
 | 3 | `src/ch03-definitions-and-usages.md` | `src-ru/ch03-definitions-and-usages.md` | Not started | |
 | 4 | `src/ch04-packages-and-imports.md` | `src-ru/ch04-packages-and-imports.md` | Not started | |
 | 5 | `src/ch05-structure.md` | `src-ru/ch05-structure.md` | Not started | |
