@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The SysML v2 Book — EN / RU Edition</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #1a1a2e;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 720px;
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a0a0b0;
+            margin-bottom: 3rem;
+        }
+        .lang-cards {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .lang-card {
+            display: block;
+            text-decoration: none;
+            background: #16213e;
+            border: 2px solid #0f3460;
+            border-radius: 12px;
+            padding: 2rem 3rem;
+            min-width: 220px;
+            transition: all 0.2s ease;
+            color: #e0e0e0;
+        }
+        .lang-card:hover {
+            border-color: #e94560;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(233, 69, 96, 0.15);
+        }
+        .lang-card .lang-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .lang-card .lang-desc {
+            font-size: 0.95rem;
+            color: #8888a0;
+        }
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #666680;
+        }
+        .footer a {
+            color: #8888a0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The SysML v2 Book</h1>
+        <p class="subtitle">A practical guide to textual SysML v2 — двуязычное издание</p>
+
+        <div class="lang-cards">
+            <a href="en/" class="lang-card">
+                <div class="lang-name">English</div>
+                <div class="lang-desc">Original edition</div>
+            </a>
+            <a href="ru/" class="lang-card">
+                <div class="lang-name">Русский</div>
+                <div class="lang-desc">Перевод на русский язык</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Based on <a href="https://rickymillar.github.io/sysmlv2-book/" target="_blank" rel="noopener">The SysML v2 Book</a>
+            by sysml-rs contributors.
+            Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY-4.0</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

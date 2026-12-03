@@ -79,20 +79,20 @@ preprocessor:
 cargo install mdbook mdbook-tabs
 
 # Build English edition
-mdbook build             # output in _book/
+mdbook build             # output in docs/en/
 
 # Build Russian edition
 cp book.toml book.toml.en.bak
 cp book-ru.toml book.toml
 mdbook build
 cp book.toml.en.bak book.toml
-rm book.toml.en.bak      # output in _book/ru/
+rm book.toml.en.bak      # output in docs/ru/
 
 # Or build both at once:
 ./tools/build-all.sh
 
 # Preview
-mdbook serve             # English at http://localhost:3000
+mdbook serve -d docs/en  # English at http://localhost:3000
 ```
 
 `create-missing` is off in both configurations, so a table-of-contents entry

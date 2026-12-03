@@ -5,18 +5,16 @@ language = "en"
 src = "src"
 
 [build]
-build-dir = "_book"
+build-dir = "docs/en"
 create-missing = false
 
 [preprocessor.tabs]
 
 [output.html]
 smart-punctuation = true
-# Served as a GitHub Pages project page, so the site lives under a subpath.
-# Without this, the generated 404 page points at "/" and sends a lost reader to
-# the account root instead of back into the book.
-site-url = "/sysmlv2-book/"
-git-repository-url = "https://github.com/RickyMillar/sysmlv2-book"
-edit-url-template = "https://github.com/RickyMillar/sysmlv2-book/edit/main/{path}"
-additional-js = ["sysml-highlight.js", "theme/tabs.js"]
+# Served as a GitHub Pages project page under /sysmlv2-book-ru/en/
+site-url = "/sysmlv2-book-ru/en/"
+git-repository-url = "https://github.com/MySecondGit228/sysmlv2-book-ru"
+edit-url-template = "https://github.com/MySecondGit228/sysmlv2-book-ru/edit/localization/ru/{path}"
+additional-js = ["sysml-highlight.js", "theme/tabs.js", "theme/lang-switch.js"]
 additional-css = ["src/css/book-diagrams.css", "theme/tabs.css"]

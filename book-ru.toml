@@ -5,14 +5,14 @@ language = "ru"
 src = "src-ru"
 
 [build]
-build-dir = "_book/ru"
+build-dir = "docs/ru"
 create-missing = false
 
 [preprocessor.tabs]
 
 [output.html]
 smart-punctuation = true
-site-url = "/sysmlv2-book-ru/"
+site-url = "/sysmlv2-book-ru/ru/"
 git-repository-url = "https://github.com/MySecondGit228/sysmlv2-book-ru"
 edit-url-template = "https://github.com/MySecondGit228/sysmlv2-book-ru/edit/localization/ru/{path}"
 additional-js = ["sysml-highlight.js", "theme/tabs.js", "theme/lang-switch.js"]

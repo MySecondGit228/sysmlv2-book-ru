@@ -2,11 +2,9 @@ name: Deploy the bilingual book to GitHub Pages
 
 on:
   push:
-    branches: [main, localization/ru]
+    branches: [localization/ru]
   workflow_dispatch:
 
-# Least privilege: the build job only reads the repo. The deploy job gets the
-# two scopes the Pages deploy action requires, and nothing else.
 permissions:
   contents: read
 
@@ -17,14 +15,15 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
     env:
       MDBOOK_VERSION: '0.5.2'
       MDBOOK_TABS_VERSION: '0.3.4'
+      GIT_USER_NAME: 'github-actions[bot]'
+      GIT_USER_EMAIL: 'github-actions[bot]@users.noreply.github.com'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: 'false'
 
       - name: Cache cargo-installed binaries
         uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
@@ -41,31 +40,46 @@ jobs:
       - name: Build both editions
         run: |
           set -euo pipefail
-          # Build English edition
+          # Build English edition (outputs to docs/en/)
           mdbook build
-          # Build Russian edition (workaround: mdBook 0.5.x lacks --config)
+          # Build Russian edition (outputs to docs/ru/)
+          # Workaround: mdBook 0.5.x lacks --config flag
           cp book.toml book.toml.en.bak
           cp book-ru.toml book.toml
           mdbook build
           cp book.toml.en.bak book.toml
           rm book.toml.en.bak
+          # Copy root index.html for language selection
+          cp tools/deploy-index.html docs/index.html
+          # Create .nojekyll in each edition
+          touch docs/.nojekyll
+          cp docs/.nojekyll docs/en/.nojekyll
+          cp docs/.nojekyll docs/ru/.nojekyll
 
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
-        with:
-          path: _book
+      - name: Deploy to gh-pages branch
+        run: |
+          set -euo pipefail
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+          # Clone the gh-pages branch (fresh clone to avoid conflicts)
+          git clone --branch gh-pages --single-branch \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            _gh-pages-build
+          cd _gh-pages-build
+
+          # Remove old content
+          rm -rf *
+          rm -rf .*  2>/dev/null || true
+
+          # Copy new docs from the parent (where build happened)
+          cp -r ../docs/* .
+          cp ../docs/.nojekyll .
+
+          # Configure git and commit
+          git config user.name "$GIT_USER_NAME"
+          git config user.email "$GIT_USER_EMAIL"
+          git add -A
+          git commit -m "Deploy book to GitHub Pages" || true
+          git push origin gh-pages --force
+
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

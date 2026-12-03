@@ -3,11 +3,11 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$SCRIPT_DIR"
+cd "$SCRIPT_DIR/.."
 
 echo "=== Building English edition ==="
 mdbook build
-echo "English book built to _book/"
+echo "English book built to docs/en/"
 
 echo ""
 echo "=== Building Russian edition ==="
@@ -19,9 +19,15 @@ mdbook build
 # Restore the original
 cp book.toml.en.bak book.toml
 rm book.toml.en.bak
-echo "Russian book built to _book/ru/"
+echo "Russian book built to docs/ru/"
+
+echo ""
+echo "=== Copying root index.html ==="
+cp tools/deploy-index.html docs/index.html
+echo "Root index.html placed at docs/index.html"
 
 echo ""
 echo "=== Build complete ==="
-echo "English: _book/"
-echo "Russian: _book/ru/"
+echo "English: docs/en/"
+echo "Russian: docs/ru/"
+echo "Root:    docs/index.html"
