@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.flow-connection",
+  "title": "Flow Connection",
+  "language": "SysML",
+  "category": [
+    "structure",
+    "connection"
+  ],
+  "summary": "A flow connection transfers items from a source port or feature to a compatible target across a connection. Endpoints must be reachable and their item types compatible.",
+  "keywords": [
+    "flow",
+    "connection",
+    "transfer"
+  ],
+  "aliases": [
+    "FlowUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "FlowUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.16.3",
+      "anchor": "flowusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "FlowKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "FlowDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "FlowKeyword",
+    "FlowDeclaration",
+    "DefinitionBody"
+  ],
+  "semantic_types": [
+    "FlowUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.flow-connection.positive.port-to-port"
+    ],
+    "negative": [
+      "sysml.structure.flow-connection.negative.flow-at-package-level"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "validated",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.expression.or-operator",
+  "title": "Or Operator",
+  "language": "Expressions",
+  "category": [
+    "expression"
+  ],
+  "summary": "The or operator groups expression operands with precedence level 4 of 16 (higher binds tighter); it is left-associative. Symbols: |.",
+  "keywords": [
+    "|",
+    "or",
+    "operator",
+    "expression"
+  ],
+  "aliases": [
+    "OrOperator"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "expressions",
+      "name": "OrOperator"
+    }
+  ],
+  "normative_clauses": [],
+  "normalized_grammar": {
+    "op": "keyword",
+    "value": "|"
+  },
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.expressions.xtext/src/org/omg/kerml/expressions/xtext/KerMLExpressions.xtext"
+    ],
+    "source_hashes": [
+      "322cf9f30f701186b9eb0fe849d3cab1680424d5605ed8e4e961f6649201afcb"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

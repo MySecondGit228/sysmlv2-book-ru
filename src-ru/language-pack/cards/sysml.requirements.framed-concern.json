@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.requirements.framed-concern",
+  "title": "Framed Concern",
+  "language": "SysML",
+  "category": [
+    "requirements"
+  ],
+  "summary": "A framed concern brings a concern into a requirement as something the requirement addresses — it frames the concern within the requirement's scope. It is written with the frame keyword and lowers to a framed-concern membership carrying the concern usage.",
+  "keywords": [
+    "frame",
+    "concern",
+    "addresses",
+    "framed"
+  ],
+  "aliases": [
+    "FramedConcernUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "FramedConcernUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.21.5",
+      "anchor": "framedconcernmembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "assignment",
+            "feature": "ownedRelationship",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "OwnedReferenceSubsetting"
+            }
+          },
+          {
+            "op": "zero-or-more",
+            "item": {
+              "op": "rule-ref",
+              "name": "FeatureSpecialization"
+            }
+          },
+          {
+            "op": "rule-ref",
+            "name": "RequirementBody"
+          }
+        ]
+      },
+      {
+        "op": "sequence",
+        "items": [
+          {
+            "op": "choice",
+            "items": [
+              {
+                "op": "sequence",
+                "items": [
+                  {
+                    "op": "zero-or-more",
+                    "item": {
+                      "op": "rule-ref",
+                      "name": "UsageExtensionKeyword"
+                    }
+                  },
+                  {
+                    "op": "rule-ref",
+                    "name": "ConcernUsageKeyword"
+                  }
+                ]
+              },
+              {
+                "op": "one-or-more",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "UsageExtensionKeyword"
+                }
+              }
+            ]
+          },
+          {
+            "op": "rule-ref",
+            "name": "ConstraintUsageDeclaration"
+          },
+          {
+            "op": "rule-ref",
+            "name": "CalculationBody"
+          }
+        ]
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OwnedReferenceSubsetting",
+    "FeatureSpecialization",
+    "RequirementBody",
+    "UsageExtensionKeyword",
+    "ConcernUsageKeyword",
+    "ConstraintUsageDeclaration",
+    "CalculationBody"
+  ],
+  "semantic_types": [
+    "FramedConcernMembership"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.requirements.framed-concern.positive.frame"
+    ],
+    "negative": [
+      "sysml.requirements.framed-concern.negative.malformed-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "FramedConcernMembership",
+    "authority": "SysML",
+    "supertypes": [
+      "RequirementConstraintMembership"
+    ],
+    "shacl_shape": "FramedConcernMembershipShape",
+    "properties": [
+      {
+        "name": "kind",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#FramedConcernMembership",
+      "references/sysmlv2/SysML-shapes.ttl#FramedConcernMembershipShape"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.redefinition",
+  "title": "Redefinition",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A redefinition relates a feature to an inherited feature it replaces, so the redefining feature stands in for the original in its context — the `redefines` (or `:>>`) relationship. It is a specialized subsetting that also hides the redefined feature.",
+  "keywords": [
+    "redefinition",
+    "redefines",
+    "inherit",
+    "specialization",
+    ":>>"
+  ],
+  "aliases": [
+    "Redefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Redefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.3.8",
+      "anchor": "redefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": "specialization"
+            },
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "Identification"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "redefinition"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "assignment",
+            "feature": "redefiningFeature",
+            "operator": "=",
+            "item": {
+              "op": "cross-ref",
+              "name": "Feature"
+            }
+          },
+          {
+            "op": "assignment",
+            "feature": "ownedRelatedElement",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "OwnedFeatureChain"
+            }
+          }
+        ]
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "keyword",
+            "value": ":>>"
+          },
+          {
+            "op": "keyword",
+            "value": "redefines"
+          }
+        ]
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "assignment",
+            "feature": "redefinedFeature",
+            "operator": "=",
+            "item": {
+              "op": "cross-ref",
+              "name": "Feature"
+            }
+          },
+          {
+            "op": "assignment",
+            "feature": "ownedRelatedElement",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "OwnedFeatureChain"
+            }
+          }
+        ]
+      },
+      {
+        "op": "rule-ref",
+        "name": "RelationshipBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "Identification",
+    "Feature",
+    "OwnedFeatureChain",
+    "RelationshipBody"
+  ],
+  "semantic_types": [
+    "Redefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.redefinition.positive.redefines"
+    ],
+    "negative": [
+      "kerml.structure.redefinition.negative.unresolved-redefined"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Redefinition",
+    "authority": "KerML",
+    "supertypes": [
+      "Subsetting"
+    ],
+    "shacl_shape": "RedefinitionShape",
+    "properties": [
+      {
+        "name": "owningFeature",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Redefinition",
+      "references/sysmlv2/KerML-shapes.ttl#RedefinitionShape"
+    ]
+  }
+}

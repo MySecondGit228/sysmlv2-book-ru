@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.calculation-usage",
+  "title": "Calculation Usage",
+  "language": "SysML",
+  "category": [
+    "behavior",
+    "expression"
+  ],
+  "summary": "A calculation usage is a typed occurrence of a calculation within a model. It is typed by a calculation definition and binds its inputs to produce a result.",
+  "keywords": [
+    "calc",
+    "calculation",
+    "usage"
+  ],
+  "aliases": [
+    "CalculationUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "CalculationUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.19.3",
+      "anchor": "calculationusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "CalculationUsageKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ActionUsageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "CalculationBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "CalculationUsageKeyword",
+    "ActionUsageDeclaration",
+    "CalculationBody"
+  ],
+  "semantic_types": [
+    "CalculationUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.calculation-usage.positive.typed"
+    ],
+    "negative": [
+      "sysml.behavior.calculation-usage.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "CalculationUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "ActionUsage",
+      "Expression"
+    ],
+    "shacl_shape": "CalculationUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#CalculationUsage",
+      "references/sysmlv2/SysML-shapes.ttl#CalculationUsageShape"
+    ]
+  }
+}

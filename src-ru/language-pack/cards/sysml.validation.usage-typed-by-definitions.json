@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.usage-typed-by-definitions",
+  "title": "Usage Typed By Definitions",
+  "language": "SysML",
+  "category": [
+    "validation"
+  ],
+  "summary": "A usage must be typed by definitions",
+  "keywords": [
+    "usage",
+    "typed",
+    "by",
+    "definitions",
+    "s010",
+    "validation"
+  ],
+  "aliases": [
+    "S010"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.6.4",
+      "anchor": "usage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "Usage"
+  ],
+  "validation_rules": [
+    "S010"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Usage",
+    "authority": "SysML",
+    "supertypes": [
+      "Feature"
+    ],
+    "shacl_shape": "UsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#Usage",
+      "references/sysmlv2/SysML-shapes.ttl#UsageShape"
+    ]
+  }
+}

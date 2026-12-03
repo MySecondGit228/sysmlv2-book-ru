@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.behavior.behavior",
+  "title": "Behavior",
+  "language": "KerML",
+  "category": [
+    "behavior"
+  ],
+  "summary": "A behavior is a classifier of things that happen over time — a specification of how a system acts. It is the KerML base of SysML action definitions and its steps order the occurrences it coordinates.",
+  "keywords": [
+    "behavior",
+    "step",
+    "occurrence"
+  ],
+  "aliases": [
+    "Behavior"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Behavior"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "7.4.7",
+      "anchor": "behaviors",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "TypePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "behavior"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ClassifierDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "TypeBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "TypePrefix",
+    "ClassifierDeclaration",
+    "TypeBody"
+  ],
+  "semantic_types": [
+    "Behavior"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.behavior.behavior.positive.basic"
+    ],
+    "negative": [
+      "kerml.behavior.behavior.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Behavior",
+    "authority": "KerML",
+    "supertypes": [
+      "Class"
+    ],
+    "shacl_shape": "BehaviorShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Behavior",
+      "references/sysmlv2/KerML-shapes.ttl#BehaviorShape"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.happens-just-before-no-intervening",
+  "title": "Happens Just Before No Intervening",
+  "language": "KerML",
+  "category": [
+    "behavior",
+    "validation"
+  ],
+  "summary": "`HappensJustBefore`: no occurrence can exist in the gap between earlier and later.",
+  "keywords": [
+    "happens",
+    "just",
+    "before",
+    "no",
+    "intervening",
+    "occurrences clocks",
+    "obligation",
+    "validation",
+    "kerml"
+  ],
+  "aliases": [
+    "happens-just-before-no-intervening"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "9.2.4.2",
+      "anchor": "elements",
+      "resolution": "ancestor"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "happens-just-before-no-intervening"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/occurrences-clocks.md",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "6e11cff0e0fb0353893ed410ef03594566c3bdab2378ddd367534f0a443334a9",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.succession-two-ends",
+  "title": "Succession Two Ends",
+  "language": "KerML",
+  "category": [
+    "validation"
+  ],
+  "summary": "A succession must have exactly two end features",
+  "keywords": [
+    "succession",
+    "two",
+    "ends",
+    "s105",
+    "validation"
+  ],
+  "aliases": [
+    "S105"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.5.4",
+      "anchor": "succession",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "Succession"
+  ],
+  "validation_rules": [
+    "S105"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Succession",
+    "authority": "KerML",
+    "supertypes": [
+      "Connector"
+    ],
+    "shacl_shape": "SuccessionShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "targetFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Succession",
+      "references/sysmlv2/KerML-shapes.ttl#SuccessionShape"
+    ]
+  }
+}

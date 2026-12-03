@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.expression.invocation",
+  "title": "Invocation Expression",
+  "language": "Expressions",
+  "category": [
+    "expression"
+  ],
+  "summary": "An invocation expression applies a function or calculation to argument expressions, binding each argument to a parameter and producing a result. Arguments may be positional.",
+  "keywords": [
+    "invocation",
+    "argument",
+    "calc",
+    "expression"
+  ],
+  "aliases": [
+    "InvocationExpression"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "expressions",
+      "name": "InvocationExpression"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.8.8",
+      "anchor": "invocationexpression",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "InstantiatedTypeMember"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "ArgumentList"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "InstantiatedTypeMember",
+    "ArgumentList"
+  ],
+  "semantic_types": [
+    "InvocationExpression"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.expression.invocation.positive.positional-args"
+    ],
+    "negative": [
+      "kerml.expression.invocation.negative.malformed-arguments"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.expressions.xtext/src/org/omg/kerml/expressions/xtext/KerMLExpressions.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "322cf9f30f701186b9eb0fe849d3cab1680424d5605ed8e4e961f6649201afcb",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "InvocationExpression",
+    "authority": "KerML",
+    "supertypes": [
+      "InstantiationExpression"
+    ],
+    "shacl_shape": "InvocationExpressionShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#InvocationExpression",
+      "references/sysmlv2/KerML-shapes.ttl#InvocationExpressionShape"
+    ]
+  }
+}

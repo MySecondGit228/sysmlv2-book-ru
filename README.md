@@ -1,27 +1,19 @@
-# The SysML v2 Book
+# The SysML v2 Book — EN / RU Edition
 
-A practical, example-first guide to **textual SysML v2**, in the spirit of
-[The Rust Programming Language](https://doc.rust-lang.org/book/).
+A bilingual English–Russian edition of **The SysML v2 Book** — a practical
+guide to the textual syntax of SysML v2, based on the OMG specification.
 
-SysML v2 has a textual notation, and it is the part of the language most
-approachable to anyone who already writes code: you can put a model in version
-control, review it in a pull request, and check it with a tool. This book
-teaches that notation from the first `part def` to a complete, executable
-system model.
-
-The book is the language half of a documentation pair: the
-[sysml-rs documentation portal](https://rickymillar.github.io/sysml-rs/)
-documents the sysml-rs tool itself, and also serves this book under its
-[Learn section](https://rickymillar.github.io/sysml-rs/learn/).
-
-**Status: pre-1.0 and incomplete.** Chapters are being verified against the
-specification and revised. Expect gaps and rough edges, and please report
-anything that is wrong.
+> **Original project:** [The SysML v2 Book](https://rickymillar.github.io/sysmlv2-book/)
+> by sysml-rs contributors.
+> **Original repository:** <https://github.com/RickyMillar/sysmlv2-book>
+>
+> This is an independent bilingual edition. The Russian translation is an
+> editorial interpretation and is not affiliated with or endorsed by OMG.
 
 ## What is in here
 
-Sixteen chapters that build one model incrementally -- a smart coffee machine,
-with a grinder, a brewer, a water tank and a control panel -- from definitions
+Sixteen chapters that build one model incrementally — a smart coffee machine,
+with a grinder, a brewer, a water tank and a control panel — from definitions
 and usages through structure, connections, actions, states, expressions and
 constraints, requirements and verification, up to running the model.
 
@@ -31,23 +23,25 @@ simulation reference, diagnostic codes, a relationship and element kind
 reference, a lexical reference, modeling review checklists, and a guide to
 occurrences, time slices, and snapshots.
 
-After the appendices, a generated **Language Reference** section
-(`src/language-reference/`) indexes every SysML v2 / KerML language concept
-with its normative clause citations, examples, and measured tool support, and
-the underlying machine-readable card JSON ships with the built book under
-`language-pack/` for tools and agents. Both are rendered from the sysml-rs
-language pack by `./tools/render-language-pack.sh`.
+## Language versions
 
-`src/SUMMARY.md` is the table of contents and the single source of truth for
-what is in the book.
+| Version | URL | Description |
+|---|---|---|
+| English | `/en/` | Original edition |
+| Русский | `/ru/` | Professional Russian translation |
+
+The root page (`/`) provides language selection. Each version has its own
+table of contents, navigation, and search. A language switcher button
+(EN / RU) is available on every page and navigates to the corresponding
+chapter in the other language.
 
 ## The specification is the authority
 
 The book teaches the language as the OMG SysML v2 and KerML specifications
 define it, and cites clauses where a claim is load-bearing so you can check it.
 Where it describes something a *tool* does rather than something the *language*
-says, that is called out separately -- usually in a blockquote -- so you can
-skip it and still learn the language.
+says, that is called out separately — usually in a blockquote — so you can skip
+it and still learn the language.
 
 Examples are checked with a maintainer-run tool rather than written from
 memory. `tools/check-code-blocks.py` extracts every `sysml` code block in the
@@ -66,12 +60,15 @@ check runs on a maintainer's machine before publishing.
 
 ## Repository layout
 
-- `src/` -- chapter sources. `src/SUMMARY.md` is the table of contents
+- `src/` -- English chapter sources. `src/SUMMARY.md` is the table of contents
+- `src-ru/` -- Russian chapter sources. `src-ru/SUMMARY.md` is the Russian TOC
 - `src/viewer/` -- committed standalone renderer bundle and baked ViewModel fixtures
 - `examples/` -- three runnable example projects, 28 model files. The running
   coffee machine is `examples/coffee-machine/` (15 files)
 - `tools/` -- the code-sample checker and diagram-baking scripts
-- `book.toml` -- mdBook configuration
+- `book.toml` -- English mdBook configuration
+- `book-ru.toml` -- Russian mdBook configuration
+- `theme/` -- shared theme files (tabs, language switcher)
 
 ## Building
 
@@ -80,12 +77,27 @@ preprocessor:
 
 ```bash
 cargo install mdbook mdbook-tabs
-mdbook build     # output in _book/
-mdbook serve     # preview at http://localhost:3000
+
+# Build English edition
+mdbook build             # output in _book/
+
+# Build Russian edition
+cp book.toml book.toml.en.bak
+cp book-ru.toml book.toml
+mdbook build
+cp book.toml.en.bak book.toml
+rm book.toml.en.bak      # output in _book/ru/
+
+# Or build both at once:
+./tools/build-all.sh
+
+# Preview
+mdbook serve             # English at http://localhost:3000
 ```
 
-`create-missing` is off, so a table-of-contents entry pointing at a file that
-does not exist fails the build rather than quietly generating an empty page.
+`create-missing` is off in both configurations, so a table-of-contents entry
+pointing at a file that does not exist fails the build rather than quietly
+generating an empty page.
 
 ### Refreshing embedded diagrams
 
@@ -102,11 +114,46 @@ The script uses `sysml export viewmodel`, checks every baked JSON payload has
 the ViewModel schema, and writes the committed `src/viewer/` output. Set
 `SYSML_BIN=/path/to/sysml` to use a prebuilt CLI instead of `cargo run`.
 
+## Architecture: bilingual edition
+
+This repository maintains two independent mdBook builds from parallel source
+trees:
+
+- **English** (`src/`) — kept as close to upstream as possible. No editorial
+  changes, no silent fixes.
+- **Russian** (`src-ru/`) — professional translation following the project's
+  terminology policy.
+
+Both builds share:
+- `examples/` — SysML v2 model files (never translated)
+- `src/viewer/` — embedded diagram renderer and fixtures
+- `src/css/` — diagram styling
+- `theme/` — tabs preprocessor styles, language switcher script
+- `sysml-highlight.js` — SysML syntax highlighting
+
+The GitHub Actions workflow builds both editions and deploys them under
+`/en/` and `/ru/` subpaths.
+
+## Translating code blocks
+
+Code blocks (SysML v2 models) are **never translated**:
+
+- Keywords (`part def`, `item def`, `action`, `state`, etc.) stay in English
+- Identifiers (variable names, type names, package names) stay in English
+- Imports, expressions, commands, file paths stay in English
+- Comments inside code blocks stay in English by default
+
+Only the explanatory prose is translated. This ensures technical accuracy and
+allows readers to run the examples as-is.
+
 ## Contributing
 
 Corrections are the most useful contribution, particularly anywhere the book
 states something the specification does not support. If you are reporting a
 problem with an example, please include the output of `sysml check` on it.
+
+For translation contributions, see `TRANSLATION_PLAN.md` and
+`TRANSLATION_PROGRESS.md`.
 
 ## Licence
 
@@ -114,3 +161,26 @@ The prose is [CC-BY-4.0](LICENSE-CC-BY-4.0). The code samples and everything
 under `examples/` are `MIT OR Apache-2.0`, the same terms as the tool, so you
 can lift a snippet into your own model without inheriting an attribution
 obligation. See [LICENSE](LICENSE).
+
+The Russian translation inherits the CC-BY-4.0 licence for the translated
+prose, and the MIT OR Apache-2.0 licence for the code samples (unchanged from
+the original).
+
+## Synchronising with upstream
+
+The English source (`src/`) tracks the upstream commit
+`87d74b3` ("Correct the syntax and relationship-kind appendices against the
+specification"). To sync:
+
+1. Add the upstream remote if not already present:
+   ```bash
+   git remote add upstream https://github.com/RickyMillar/sysmlv2-book.git
+   ```
+2. Fetch and compare:
+   ```bash
+   git fetch upstream
+   git diff upstream/main -- src/
+   ```
+3. Update `src/` files as needed, then update
+   `TRANSLATION_PROGRESS.md` with the new base commit SHA.
+4. Mark affected Russian chapters as "Outdated" and translate updates.

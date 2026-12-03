@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.library.requirement-check",
+  "title": "Requirement Check",
+  "language": "SysML",
+  "category": [
+    "library"
+  ],
+  "summary": "The abstract library base of all requirement definitions (a specialization of RequirementConstraintCheck). It checks whether its subject satisfies the required constraints, given that all assumptions hold: its result is `allTrue(assumptions) implies allTrue(constraints)`.",
+  "keywords": [
+    "requirementcheck",
+    "library",
+    "sysml",
+    "requirement",
+    "check",
+    "assumptions",
+    "constraints",
+    "subject",
+    "satisfy"
+  ],
+  "aliases": [
+    "RequirementCheck"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.21",
+      "anchor": "requirements",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "assumption-false-required-vacuously-satisfied"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.case",
+    "sysml.library.constraint-check",
+    "sysml.requirements.requirement-definition"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Systems Library/Requirements.sysml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "c436a8fe2959b380ee3d8ae7c1c206311aa9c1215d13800b215f9952e1216632",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

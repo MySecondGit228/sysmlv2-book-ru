@@ -1,0 +1,2215 @@
+{
+  "frame": {
+    "bottom_left": null,
+    "bottom_right": null,
+    "name": "definitionsOverview",
+    "top_right": {
+      "text": "expose Definitions"
+    },
+    "type_name": "StandardViewDefinitions::GeneralView",
+    "view_kind": "General"
+  },
+  "interactions": {
+    "entries": {
+      "04647632-9f4d-4da9-8b81-ffa5076803b0": {
+        "type_definition": "a38731e4-d092-4911-9d1b-fd42101dece9"
+      },
+      "11402c82-707d-49e9-bb88-53b887ea0c7b": {
+        "type_definition": "8e329b1e-90dd-473a-a4e5-070e18df92d6"
+      },
+      "1a10d793-3853-43d4-ae28-917a6bfe5682": {
+        "type_definition": "3f796d7a-deb1-4e84-9e91-a3d1efc5620b"
+      },
+      "2ff4d3ea-b064-4273-a622-4898bbb90f66": {
+        "type_definition": "46329e20-e0bd-462e-8db4-e15f3ef39302"
+      },
+      "3d69e63c-99a4-4c85-b371-07decebb3c16": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "414a274a-b5d0-4a10-908b-4c96fec66b0d": {
+        "type_definition": "c769210e-cc89-4907-bf09-e7783369d8a9"
+      },
+      "66511b2c-abbf-4468-a581-2ea6db993be5": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "695c14da-bbbf-4fa6-925d-2dd8baa79e7d": {
+        "type_definition": "a38731e4-d092-4911-9d1b-fd42101dece9"
+      },
+      "70660304-b7b9-4c78-861b-78c6d2b67ed0": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "7141881e-0db5-4012-8edc-02c4360194d3": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "87e289bc-6b79-4883-8c2c-85ab4c2bd2e2": {
+        "type_definition": "a38731e4-d092-4911-9d1b-fd42101dece9"
+      },
+      "88789d33-e5ed-4873-aabe-f4edd1835dcd": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "88d9a89f-339d-4b72-b153-60c674674442": {
+        "type_definition": "2f60f473-10b8-40d1-a04b-0edfa1ab990c"
+      },
+      "92d1beb3-7a61-43fb-9d45-6f998bb926e3": {
+        "type_definition": "0c1cf029-04dc-42c3-804c-30abc6c58628"
+      },
+      "96d4bbb3-7a6a-4fce-8249-589c8bb50ab4": {
+        "type_definition": "482df42c-fddc-42c8-8c79-23afe1c6860c"
+      },
+      "acfd94e8-766a-40be-ac38-54c8bf75b82f": {
+        "type_definition": "186808f6-61bd-4bcd-ad33-28c4f2b63496"
+      },
+      "b0e59392-49b0-4fce-8d36-17d479c55f31": {
+        "type_definition": "542afb32-dfcb-4e03-8d5a-0ac122dd846f"
+      },
+      "bdd38fab-8599-49bc-8f31-65d7726e8900": {
+        "type_definition": "fe64ff2e-214f-43fb-962c-11caf3ae000f"
+      },
+      "c9236fe1-c422-41e8-a11b-93cd93cc42f8": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "cef5b485-5993-41d2-a72e-61cd8cf51c71": {
+        "type_definition": "46329e20-e0bd-462e-8db4-e15f3ef39302"
+      },
+      "e4c991ad-6553-43fa-8653-67d27daa15b0": {
+        "type_definition": "23290221-dbce-43d1-904d-27bddefc9419"
+      },
+      "f5f8f318-b815-4c1b-9c48-65b1cebc8a84": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "f93caeab-ec42-4e91-a444-e502d0ae045c": {
+        "type_definition": "a38731e4-d092-4911-9d1b-fd42101dece9"
+      },
+      "fd71f4ac-9e3c-4d0a-9fed-1b4b0d79a5fe": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "fd9cf3b9-f61a-4bb3-9688-c2522b4f9edb": {
+        "type_definition": "2f60f473-10b8-40d1-a04b-0edfa1ab990c"
+      }
+    }
+  },
+  "non_graph": null,
+  "scene": {
+    "buttons": [],
+    "edges": [
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "c4b2d1a9-c021-4975-89d4-1c6d1aa00b82",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "bdd38fab-8599-49bc-8f31-65d7726e8900",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "fe64ff2e-214f-43fb-962c-11caf3ae000f",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "ec8eb9ea-5715-4151-8608-4edc1e63ee6a",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "186808f6-61bd-4bcd-ad33-28c4f2b63496",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "3f796d7a-deb1-4e84-9e91-a3d1efc5620b",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b54e23dd-112c-4514-b6ed-66c8b7d50286",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "70660304-b7b9-4c78-861b-78c6d2b67ed0",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "078bcea6-ff85-44d4-94ce-1cb64a314e47",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "186808f6-61bd-4bcd-ad33-28c4f2b63496",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "2f60f473-10b8-40d1-a04b-0edfa1ab990c",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "44bec2d2-ee0c-4666-a2a6-fe0b364fe20a",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "96d4bbb3-7a6a-4fce-8249-589c8bb50ab4",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "482df42c-fddc-42c8-8c79-23afe1c6860c",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b5842c1f-9587-415b-a816-cc376a11d85a",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "482df42c-fddc-42c8-8c79-23afe1c6860c",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "2f60f473-10b8-40d1-a04b-0edfa1ab990c",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "ab34e210-5204-489b-b9cd-df78586cbbe6",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "11402c82-707d-49e9-bb88-53b887ea0c7b",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "8e329b1e-90dd-473a-a4e5-070e18df92d6",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b394a8ef-dc1f-410f-a1dd-004768cbfa53",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "186808f6-61bd-4bcd-ad33-28c4f2b63496",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "46329e20-e0bd-462e-8db4-e15f3ef39302",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b19e4e8d-b44f-44e4-8ce6-87c32a73915f",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "8e329b1e-90dd-473a-a4e5-070e18df92d6",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "e1e2bd9f-cf18-44b2-8e02-993e2e288516",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "0c1cf029-04dc-42c3-804c-30abc6c58628",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "46329e20-e0bd-462e-8db4-e15f3ef39302",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "4ed1d4aa-5e22-400c-bb13-90dbbacb3960",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "66511b2c-abbf-4468-a581-2ea6db993be5",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "536f6eb4-5ceb-4aa5-a147-17a35778aa5d",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "f5f8f318-b815-4c1b-9c48-65b1cebc8a84",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "eebd95f3-3a6b-4fee-a25e-caafb3fa3c8f",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "88789d33-e5ed-4873-aabe-f4edd1835dcd",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "129cf2d6-2b75-4b56-a290-b24d13b19123",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "b0e59392-49b0-4fce-8d36-17d479c55f31",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "542afb32-dfcb-4e03-8d5a-0ac122dd846f",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "40b3c3d2-ee13-42b7-859a-e90c3653d635",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "92d1beb3-7a61-43fb-9d45-6f998bb926e3",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "0c1cf029-04dc-42c3-804c-30abc6c58628",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b2cbf8ec-1701-42c2-ae8c-e149e422c106",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "e4c991ad-6553-43fa-8653-67d27daa15b0",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "23290221-dbce-43d1-904d-27bddefc9419",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "eb7fc26d-3eca-4118-9ba9-e0ac71671a56",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "acfd94e8-766a-40be-ac38-54c8bf75b82f",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "186808f6-61bd-4bcd-ad33-28c4f2b63496",
+        "target_port_id": null
+      }
+    ],
+    "nodes": [
+      {
+        "buttons": [
+          {
+            "button_type": "Expand",
+            "position": null,
+            "size": null
+          }
+        ],
+        "children": [
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "46329e20-e0bd-462e-8db4-e15f3ef39302",
+              "element_kind": "AttributeDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Temperature",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«attribute def»",
+              "tags": [],
+              "tooltip": "«attribute def» Temperature\nhierarchy: DataValue",
+              "visual_kind": "Attribute"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "3f796d7a-deb1-4e84-9e91-a3d1efc5620b",
+              "element_kind": "AttributeDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Pressure",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«attribute def»",
+              "tags": [],
+              "tooltip": "«attribute def» Pressure\nhierarchy: DataValue",
+              "visual_kind": "Attribute"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "2f60f473-10b8-40d1-a04b-0edfa1ab990c",
+              "element_kind": "AttributeDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Mass",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«attribute def»",
+              "tags": [],
+              "tooltip": "«attribute def» Mass\nhierarchy: DataValue",
+              "visual_kind": "Attribute"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "2476677b-f2bc-4b84-8a9c-88a7f6d191ec",
+              "element_kind": "AttributeDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Duration",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«attribute def»",
+              "tags": [],
+              "tooltip": "«attribute def» Duration\nhierarchy: DataValue",
+              "visual_kind": "Attribute"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "3a600dbc-d368-48ce-806d-3ed48a8a155a",
+              "element_kind": "ItemDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Water",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«item def»",
+              "tags": [],
+              "tooltip": "«item def» Water\nhierarchy: Item",
+              "visual_kind": "Item"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "6728185d-2702-4b3d-b324-47c9c4d66036",
+              "element_kind": "ItemDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "CoffeeBeans",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«item def»",
+              "tags": [],
+              "tooltip": "«item def» CoffeeBeans\nhierarchy: Item",
+              "visual_kind": "Item"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "8e399a19-431b-4936-bfea-3901efa1622e",
+              "element_kind": "ItemDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "GroundCoffee",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«item def»",
+              "tags": [],
+              "tooltip": "«item def» GroundCoffee\nhierarchy: Item",
+              "visual_kind": "Item"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "8e3f8012-431b-4936-84ea-070f16a1620b",
+              "element_kind": "ItemDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "BrewedCoffee",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«item def»",
+              "tags": [],
+              "tooltip": "«item def» BrewedCoffee\nhierarchy: Item",
+              "visual_kind": "Item"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "0b4f01b1-d368-48ce-8470-0dd8a78a156e",
+              "element_kind": "ItemDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Steam",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«item def»",
+              "tags": [],
+              "tooltip": "«item def» Steam\nhierarchy: Item",
+              "visual_kind": "Item"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "a1c6b8ea-6844-4cca-b53a-23c3f753be04/doc/0",
+                    "source": "Owned",
+                    "text": "/* A smart coffee machine with grinder, brewer,"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "a1c6b8ea-6844-4cca-b53a-23c3f753be04/doc/1",
+                    "source": "Owned",
+                    "text": "   and steam wand. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "bdd38fab-8599-49bc-8f31-65d7726e8900",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "grinder",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» grinder\ntype: Grinder\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "acfd94e8-766a-40be-ac38-54c8bf75b82f",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewer",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» brewer\ntype: Brewer\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "96d4bbb3-7a6a-4fce-8249-589c8bb50ab4",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "waterTank",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» waterTank\ntype: WaterTank\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "92d1beb3-7a61-43fb-9d45-6f998bb926e3",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "steamWand",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» steamWand\ntype: SteamWand\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "11402c82-707d-49e9-bb88-53b887ea0c7b",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "controlPanel",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» controlPanel\ntype: ControlPanel\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "e4c991ad-6553-43fa-8653-67d27daa15b0",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "cupSensor",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» cupSensor\ntype: CupSensor\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "b0e59392-49b0-4fce-8d36-17d479c55f31",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "dripTray",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» dripTray\ntype: DripTray\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "414a274a-b5d0-4a10-908b-4c96fec66b0d",
+                    "source": "Owned",
+                    "text": "serialNumber : String"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "61437566-fb94-4c38-b2b2-96d93fc367f8",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "CoffeeMachine",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» CoffeeMachine\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "fa76f89e-746d-430b-8dc8-11413a12cdbf/doc/0",
+                    "source": "Owned",
+                    "text": "/* Grinds coffee beans to a target coarseness. */"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "c9236fe1-c422-41e8-a11b-93cd93cc42f8",
+                    "source": "Owned",
+                    "text": "grindSize : Real"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "fd71f4ac-9e3c-4d0a-9fed-1b4b0d79a5fe",
+                    "source": "Owned",
+                    "text": "motorSpeed : Real"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "fe64ff2e-214f-43fb-962c-11caf3ae000f",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Grinder",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» Grinder\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "ea8bc0c3-5b75-4b44-8bcf-e36956a7e462/doc/0",
+                    "source": "Owned",
+                    "text": "/* Heats water and forces it through coffee"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "ea8bc0c3-5b75-4b44-8bcf-e36956a7e462/doc/1",
+                    "source": "Owned",
+                    "text": "   grounds. */"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "cef5b485-5993-41d2-a72e-61cd8cf51c71",
+                    "source": "Owned",
+                    "text": "waterTemp : Temperature"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "1a10d793-3853-43d4-ae28-917a6bfe5682",
+                    "source": "Owned",
+                    "text": "brewPressure : Pressure"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "88d9a89f-339d-4b72-b153-60c674674442",
+                    "source": "Owned",
+                    "text": "capacity : Mass"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "186808f6-61bd-4bcd-ad33-28c4f2b63496",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "Brewer",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» Brewer\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "3d69e63c-99a4-4c85-b371-07decebb3c16",
+                    "source": "Owned",
+                    "text": "currentLevel : Real"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "fd9cf3b9-f61a-4bb3-9688-c2522b4f9edb",
+                    "source": "Owned",
+                    "text": "maxCapacity : Mass"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "482df42c-fddc-42c8-8c79-23afe1c6860c",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "WaterTank",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» WaterTank\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "2ff4d3ea-b064-4273-a622-4898bbb90f66",
+                    "source": "Owned",
+                    "text": "steamTemp : Temperature"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "f93caeab-ec42-4e91-a444-e502d0ae045c",
+                    "source": "Owned",
+                    "text": "isActive : Boolean"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "0c1cf029-04dc-42c3-804c-30abc6c58628",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "SteamWand",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» SteamWand\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "7141881e-0db5-4012-8edc-02c4360194d3",
+                    "source": "Owned",
+                    "text": "selectedDrink : DrinkType"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "04647632-9f4d-4da9-8b81-ffa5076803b0",
+                    "source": "Owned",
+                    "text": "isReady : Boolean"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "8e329b1e-90dd-473a-a4e5-070e18df92d6",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "ControlPanel",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» ControlPanel\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "695c14da-bbbf-4fa6-925d-2dd8baa79e7d",
+                    "source": "Owned",
+                    "text": "cupDetected : Boolean"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "23290221-dbce-43d1-904d-27bddefc9419",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "CupSensor",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» CupSensor\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "87e289bc-6b79-4883-8c2c-85ab4c2bd2e2",
+                    "source": "Owned",
+                    "text": "isFull : Boolean"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "542afb32-dfcb-4e03-8d5a-0ac122dd846f",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "DripTray",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» DripTray\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Compartment": {
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Enums",
+                          "element_id": "7d75795e-beae-433e-84d5-aa243a026b16/literals/0",
+                          "source": "Owned",
+                          "text": "espresso"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Enums",
+                          "element_id": "7d75795e-beae-433e-84d5-aa243a026b16/literals/1",
+                          "source": "Owned",
+                          "text": "americano"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Enums",
+                          "element_id": "7d75795e-beae-433e-84d5-aa243a026b16/literals/2",
+                          "source": "Owned",
+                          "text": "cappuccino"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Enums",
+                          "element_id": "7d75795e-beae-433e-84d5-aa243a026b16/literals/3",
+                          "source": "Owned",
+                          "text": "latte"
+                        }
+                      }
+                    ],
+                    "kind": "Enums"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "66511b2c-abbf-4468-a581-2ea6db993be5",
+                    "element_kind": "EnumerationUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "espresso",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«enum»",
+                    "tags": [],
+                    "tooltip": "«enum» espresso\ntype: DrinkType",
+                    "visual_kind": "Enumeration"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "70660304-b7b9-4c78-861b-78c6d2b67ed0",
+                    "element_kind": "EnumerationUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "americano",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«enum»",
+                    "tags": [],
+                    "tooltip": "«enum» americano\ntype: DrinkType",
+                    "visual_kind": "Enumeration"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "88789d33-e5ed-4873-aabe-f4edd1835dcd",
+                    "element_kind": "EnumerationUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "cappuccino",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«enum»",
+                    "tags": [],
+                    "tooltip": "«enum» cappuccino\ntype: DrinkType",
+                    "visual_kind": "Enumeration"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "f5f8f318-b815-4c1b-9c48-65b1cebc8a84",
+                    "element_kind": "EnumerationUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "latte",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«enum»",
+                    "tags": [],
+                    "tooltip": "«enum» latte\ntype: DrinkType",
+                    "visual_kind": "Enumeration"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "7d75795e-beae-433e-84d5-aa243a026b16",
+              "element_kind": "EnumerationDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "DrinkType",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«enum def»",
+              "tags": [],
+              "tooltip": "«enum def» DrinkType",
+              "visual_kind": "Enumeration"
+            }
+          }
+        ],
+        "diagnostic_severity": null,
+        "element_id": "53287667-92b8-4878-90a1-98315305ab3b",
+        "element_kind": "Package",
+        "expanded": true,
+        "header_style": "Normal",
+        "layout": "Free",
+        "name": "Definitions",
+        "node_kind": "Neutral",
+        "ports": [],
+        "position": null,
+        "sequence_layout": null,
+        "size": null,
+        "solver_status": null,
+        "stereotype": "«package»",
+        "tags": [],
+        "tooltip": "«package» Definitions",
+        "visual_kind": "Package"
+      }
+    ],
+    "view_type": "General"
+  },
+  "text_map": {
+    "spans": {
+      "04647632-9f4d-4da9-8b81-ffa5076803b0": {
+        "col": 8,
+        "end": 1849,
+        "file": "definitions.sysml",
+        "line": 63,
+        "start": 1821
+      },
+      "078bcea6-ff85-44d4-94ce-1cb64a314e47": {
+        "col": 29,
+        "end": 1489,
+        "file": "definitions.sysml",
+        "line": 48,
+        "start": 1485
+      },
+      "0b4f01b1-d368-48ce-8470-0dd8a78a156e": {
+        "col": 4,
+        "end": 630,
+        "file": "definitions.sysml",
+        "line": 19,
+        "start": 615
+      },
+      "0c1cf029-04dc-42c3-804c-30abc6c58628": {
+        "col": 4,
+        "end": 1738,
+        "file": "definitions.sysml",
+        "line": 56,
+        "start": 1631
+      },
+      "11402c82-707d-49e9-bb88-53b887ea0c7b": {
+        "col": 8,
+        "end": 964,
+        "file": "definitions.sysml",
+        "line": 29,
+        "start": 931
+      },
+      "129cf2d6-2b75-4b56-a290-b24d13b19123": {
+        "col": 24,
+        "end": 1033,
+        "file": "definitions.sysml",
+        "line": 31,
+        "start": 1025
+      },
+      "186808f6-61bd-4bcd-ad33-28c4f2b63496": {
+        "col": 4,
+        "end": 1496,
+        "file": "definitions.sysml",
+        "line": 43,
+        "start": 1283
+      },
+      "1a10d793-3853-43d4-ae28-917a6bfe5682": {
+        "col": 8,
+        "end": 1455,
+        "file": "definitions.sysml",
+        "line": 47,
+        "start": 1421
+      },
+      "23290221-dbce-43d1-904d-27bddefc9419": {
+        "col": 4,
+        "end": 1928,
+        "file": "definitions.sysml",
+        "line": 66,
+        "start": 1861
+      },
+      "2476677b-f2bc-4b84-8a9c-88a7f6d191ec": {
+        "col": 4,
+        "end": 445,
+        "file": "definitions.sysml",
+        "line": 12,
+        "start": 400
+      },
+      "2f60f473-10b8-40d1-a04b-0edfa1ab990c": {
+        "col": 4,
+        "end": 395,
+        "file": "definitions.sysml",
+        "line": 11,
+        "start": 358
+      },
+      "2ff4d3ea-b064-4273-a622-4898bbb90f66": {
+        "col": 8,
+        "end": 1694,
+        "file": "definitions.sysml",
+        "line": 57,
+        "start": 1660
+      },
+      "3a600dbc-d368-48ce-806d-3ed48a8a155a": {
+        "col": 4,
+        "end": 530,
+        "file": "definitions.sysml",
+        "line": 15,
+        "start": 515
+      },
+      "3d69e63c-99a4-4c85-b371-07decebb3c16": {
+        "col": 8,
+        "end": 1561,
+        "file": "definitions.sysml",
+        "line": 52,
+        "start": 1531
+      },
+      "3f796d7a-deb1-4e84-9e91-a3d1efc5620b": {
+        "col": 4,
+        "end": 353,
+        "file": "definitions.sysml",
+        "line": 10,
+        "start": 308
+      },
+      "40b3c3d2-ee13-42b7-859a-e90c3653d635": {
+        "col": 25,
+        "end": 921,
+        "file": "definitions.sysml",
+        "line": 28,
+        "start": 912
+      },
+      "414a274a-b5d0-4a10-908b-4c96fec66b0d": {
+        "col": 8,
+        "end": 1076,
+        "file": "definitions.sysml",
+        "line": 33,
+        "start": 1044
+      },
+      "44bec2d2-ee0c-4666-a2a6-fe0b364fe20a": {
+        "col": 25,
+        "end": 885,
+        "file": "definitions.sysml",
+        "line": 27,
+        "start": 876
+      },
+      "46329e20-e0bd-462e-8db4-e15f3ef39302": {
+        "col": 4,
+        "end": 303,
+        "file": "definitions.sysml",
+        "line": 9,
+        "start": 252
+      },
+      "482df42c-fddc-42c8-8c79-23afe1c6860c": {
+        "col": 4,
+        "end": 1625,
+        "file": "definitions.sysml",
+        "line": 51,
+        "start": 1502
+      },
+      "4ed1d4aa-5e22-400c-bb13-90dbbacb3960": {
+        "col": 8,
+        "end": 2078,
+        "file": "definitions.sysml",
+        "line": 76,
+        "start": 2069
+      },
+      "53287667-92b8-4878-90a1-98315305ab3b": {
+        "col": 0,
+        "end": 2140,
+        "file": "definitions.sysml",
+        "line": 4,
+        "start": 124
+      },
+      "536f6eb4-5ceb-4aa5-a147-17a35778aa5d": {
+        "col": 8,
+        "end": 2132,
+        "file": "definitions.sysml",
+        "line": 79,
+        "start": 2126
+      },
+      "542afb32-dfcb-4e03-8d5a-0ac122dd846f": {
+        "col": 4,
+        "end": 1995,
+        "file": "definitions.sysml",
+        "line": 70,
+        "start": 1934
+      },
+      "61437566-fb94-4c38-b2b2-96d93fc367f8": {
+        "col": 4,
+        "end": 1082,
+        "file": "definitions.sysml",
+        "line": 22,
+        "start": 684
+      },
+      "66511b2c-abbf-4468-a581-2ea6db993be5": {
+        "col": 8,
+        "end": 2078,
+        "file": "definitions.sysml",
+        "line": 76,
+        "start": 2069
+      },
+      "6728185d-2702-4b3d-b324-47c9c4d66036": {
+        "col": 4,
+        "end": 556,
+        "file": "definitions.sysml",
+        "line": 16,
+        "start": 535
+      },
+      "695c14da-bbbf-4fa6-925d-2dd8baa79e7d": {
+        "col": 8,
+        "end": 1922,
+        "file": "definitions.sysml",
+        "line": 67,
+        "start": 1890
+      },
+      "70660304-b7b9-4c78-861b-78c6d2b67ed0": {
+        "col": 8,
+        "end": 2097,
+        "file": "definitions.sysml",
+        "line": 77,
+        "start": 2087
+      },
+      "7141881e-0db5-4012-8edc-02c4360194d3": {
+        "col": 8,
+        "end": 1812,
+        "file": "definitions.sysml",
+        "line": 62,
+        "start": 1776
+      },
+      "7d75795e-beae-433e-84d5-aa243a026b16": {
+        "col": 4,
+        "end": 2138,
+        "file": "definitions.sysml",
+        "line": 75,
+        "start": 2040
+      },
+      "87e289bc-6b79-4883-8c2c-85ab4c2bd2e2": {
+        "col": 8,
+        "end": 1989,
+        "file": "definitions.sysml",
+        "line": 71,
+        "start": 1962
+      },
+      "88789d33-e5ed-4873-aabe-f4edd1835dcd": {
+        "col": 8,
+        "end": 2117,
+        "file": "definitions.sysml",
+        "line": 78,
+        "start": 2106
+      },
+      "88d9a89f-339d-4b72-b153-60c674674442": {
+        "col": 8,
+        "end": 1490,
+        "file": "definitions.sysml",
+        "line": 48,
+        "start": 1464
+      },
+      "8e329b1e-90dd-473a-a4e5-070e18df92d6": {
+        "col": 4,
+        "end": 1855,
+        "file": "definitions.sysml",
+        "line": 61,
+        "start": 1744
+      },
+      "8e399a19-431b-4936-bfea-3901efa1622e": {
+        "col": 4,
+        "end": 583,
+        "file": "definitions.sysml",
+        "line": 17,
+        "start": 561
+      },
+      "8e3f8012-431b-4936-84ea-070f16a1620b": {
+        "col": 4,
+        "end": 610,
+        "file": "definitions.sysml",
+        "line": 18,
+        "start": 588
+      },
+      "92d1beb3-7a61-43fb-9d45-6f998bb926e3": {
+        "col": 8,
+        "end": 922,
+        "file": "definitions.sysml",
+        "line": 28,
+        "start": 895
+      },
+      "96d4bbb3-7a6a-4fce-8249-589c8bb50ab4": {
+        "col": 8,
+        "end": 886,
+        "file": "definitions.sysml",
+        "line": 27,
+        "start": 859
+      },
+      "ab34e210-5204-489b-b9cd-df78586cbbe6": {
+        "col": 28,
+        "end": 963,
+        "file": "definitions.sysml",
+        "line": 29,
+        "start": 951
+      },
+      "acfd94e8-766a-40be-ac38-54c8bf75b82f": {
+        "col": 8,
+        "end": 850,
+        "file": "definitions.sysml",
+        "line": 26,
+        "start": 829
+      },
+      "b0e59392-49b0-4fce-8d36-17d479c55f31": {
+        "col": 8,
+        "end": 1034,
+        "file": "definitions.sysml",
+        "line": 31,
+        "start": 1009
+      },
+      "b19e4e8d-b44f-44e4-8ce6-87c32a73915f": {
+        "col": 34,
+        "end": 1811,
+        "file": "definitions.sysml",
+        "line": 62,
+        "start": 1802
+      },
+      "b2cbf8ec-1701-42c2-ae8c-e149e422c106": {
+        "col": 25,
+        "end": 999,
+        "file": "definitions.sysml",
+        "line": 30,
+        "start": 990
+      },
+      "b394a8ef-dc1f-410f-a1dd-004768cbfa53": {
+        "col": 30,
+        "end": 1411,
+        "file": "definitions.sysml",
+        "line": 46,
+        "start": 1400
+      },
+      "b54e23dd-112c-4514-b6ed-66c8b7d50286": {
+        "col": 8,
+        "end": 2097,
+        "file": "definitions.sysml",
+        "line": 77,
+        "start": 2087
+      },
+      "b5842c1f-9587-415b-a816-cc376a11d85a": {
+        "col": 32,
+        "end": 1618,
+        "file": "definitions.sysml",
+        "line": 53,
+        "start": 1614
+      },
+      "bdd38fab-8599-49bc-8f31-65d7726e8900": {
+        "col": 8,
+        "end": 820,
+        "file": "definitions.sysml",
+        "line": 25,
+        "start": 797
+      },
+      "c4b2d1a9-c021-4975-89d4-1c6d1aa00b82": {
+        "col": 23,
+        "end": 819,
+        "file": "definitions.sysml",
+        "line": 25,
+        "start": 812
+      },
+      "c9236fe1-c422-41e8-a11b-93cd93cc42f8": {
+        "col": 8,
+        "end": 1205,
+        "file": "definitions.sysml",
+        "line": 39,
+        "start": 1178
+      },
+      "cef5b485-5993-41d2-a72e-61cd8cf51c71": {
+        "col": 8,
+        "end": 1412,
+        "file": "definitions.sysml",
+        "line": 46,
+        "start": 1378
+      },
+      "e1e2bd9f-cf18-44b2-8e02-993e2e288516": {
+        "col": 30,
+        "end": 1693,
+        "file": "definitions.sysml",
+        "line": 57,
+        "start": 1682
+      },
+      "e4c991ad-6553-43fa-8653-67d27daa15b0": {
+        "col": 8,
+        "end": 1000,
+        "file": "definitions.sysml",
+        "line": 30,
+        "start": 973
+      },
+      "eb7fc26d-3eca-4118-9ba9-e0ac71671a56": {
+        "col": 22,
+        "end": 849,
+        "file": "definitions.sysml",
+        "line": 26,
+        "start": 843
+      },
+      "ec8eb9ea-5715-4151-8608-4edc1e63ee6a": {
+        "col": 33,
+        "end": 1454,
+        "file": "definitions.sysml",
+        "line": 47,
+        "start": 1446
+      },
+      "eebd95f3-3a6b-4fee-a25e-caafb3fa3c8f": {
+        "col": 8,
+        "end": 2117,
+        "file": "definitions.sysml",
+        "line": 78,
+        "start": 2106
+      },
+      "f5f8f318-b815-4c1b-9c48-65b1cebc8a84": {
+        "col": 8,
+        "end": 2132,
+        "file": "definitions.sysml",
+        "line": 79,
+        "start": 2126
+      },
+      "f93caeab-ec42-4e91-a444-e502d0ae045c": {
+        "col": 8,
+        "end": 1732,
+        "file": "definitions.sysml",
+        "line": 58,
+        "start": 1703
+      },
+      "fd71f4ac-9e3c-4d0a-9fed-1b4b0d79a5fe": {
+        "col": 8,
+        "end": 1261,
+        "file": "definitions.sysml",
+        "line": 40,
+        "start": 1233
+      },
+      "fd9cf3b9-f61a-4bb3-9688-c2522b4f9edb": {
+        "col": 8,
+        "end": 1619,
+        "file": "definitions.sysml",
+        "line": 53,
+        "start": 1590
+      },
+      "fe64ff2e-214f-43fb-962c-11caf3ae000f": {
+        "col": 4,
+        "end": 1277,
+        "file": "definitions.sysml",
+        "line": 36,
+        "start": 1088
+      }
+    }
+  },
+  "tokens": {
+    "categories": {
+      "AcceptAction": "action",
+      "Action": "action",
+      "Actor": "node_fallback",
+      "Allocation": "allocation",
+      "AnalysisCase": "usecase",
+      "Attribute": "attribute",
+      "Calculation": "action",
+      "Comment": "comment",
+      "Concern": "requirement",
+      "Connection": "block",
+      "Constraint": "constraint",
+      "DecisionNode": "node_fallback",
+      "Enumeration": "enumeration",
+      "FinalNode": "node_fallback",
+      "Flow": "flow",
+      "ForkNode": "node_fallback",
+      "Generic": "node_fallback",
+      "InitialNode": "node_fallback",
+      "Interface": "interface",
+      "Item": "item",
+      "JoinNode": "node_fallback",
+      "Lifeline": "node_fallback",
+      "MergeNode": "node_fallback",
+      "Metadata": "metadata",
+      "Occurrence": "occurrence",
+      "Package": "package",
+      "Part": "block",
+      "Port": "node_fallback",
+      "Rendering": "block",
+      "Requirement": "requirement",
+      "SendAction": "action",
+      "SqProxy": "node_fallback",
+      "State": "state",
+      "TerminateNode": "node_fallback",
+      "UseCase": "usecase",
+      "VerificationCase": "requirement",
+      "View": "view",
+      "Viewpoint": "view"
+    },
+    "edge_styles": {
+      "allocate": {
+        "arrowhead": "Open",
+        "label": "«allocate»",
+        "line_style": "Dashed"
+      },
+      "annotation": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "assert": {
+        "arrowhead": "Open",
+        "label": "«assert»",
+        "line_style": "Dashed"
+      },
+      "assume": {
+        "arrowhead": "Open",
+        "label": "«assume»",
+        "line_style": "Dashed"
+      },
+      "binding": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "composition": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "connection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "dependency": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "derive": {
+        "arrowhead": "Open",
+        "label": "«deriveReqt»",
+        "line_style": "Dashed"
+      },
+      "eventOccurrence": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "exhibit": {
+        "arrowhead": "Open",
+        "label": "«exhibit»",
+        "line_style": "Dashed"
+      },
+      "expose": {
+        "arrowhead": "Open",
+        "label": "«expose»",
+        "line_style": "Dashed"
+      },
+      "featureMembership": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flowOnConnection": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "frame": {
+        "arrowhead": "Open",
+        "label": "«frame»",
+        "line_style": "Dashed"
+      },
+      "import": {
+        "arrowhead": "Open",
+        "label": "«import»",
+        "line_style": "Dashed"
+      },
+      "include": {
+        "arrowhead": "Open",
+        "label": "«include»",
+        "line_style": "Dashed"
+      },
+      "interfaceConnection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "membership": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "message": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "owning": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "parameterLink": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "perform": {
+        "arrowhead": "Open",
+        "label": "«perform»",
+        "line_style": "Dashed"
+      },
+      "portion": {
+        "arrowhead": "Open",
+        "label": "«portion»",
+        "line_style": "Dashed"
+      },
+      "redefine": {
+        "arrowhead": "Hollow",
+        "label": "«redefines»",
+        "line_style": "Solid"
+      },
+      "reference": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "refine": {
+        "arrowhead": "Open",
+        "label": "«refine»",
+        "line_style": "Dashed"
+      },
+      "require": {
+        "arrowhead": "Open",
+        "label": "«require»",
+        "line_style": "Dashed"
+      },
+      "satisfy": {
+        "arrowhead": "Open",
+        "label": "«satisfy»",
+        "line_style": "Solid"
+      },
+      "specialize": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "subsetting": {
+        "arrowhead": "Open",
+        "label": "«subsets»",
+        "line_style": "Dotted"
+      },
+      "succession": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "successionFlow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "trace": {
+        "arrowhead": "Open",
+        "label": "«trace»",
+        "line_style": "Dashed"
+      },
+      "transition": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "typeOf": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "verify": {
+        "arrowhead": "Open",
+        "label": "«verify»",
+        "line_style": "Solid"
+      }
+    },
+    "palette": {
+      "action": {
+        "fill": "oklch(29% 0.02 290)",
+        "header": "oklch(35% 0.05 290)",
+        "stroke": "oklch(62% 0.10 290)"
+      },
+      "actor_stroke": "oklch(80% 0.008 70)",
+      "allocation": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "attribute": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "bg": "oklch(24% 0.014 55)",
+      "block": {
+        "fill": "oklch(29% 0.02 250)",
+        "header": "oklch(35% 0.05 250)",
+        "stroke": "oklch(62% 0.10 250)"
+      },
+      "body_fill": "oklch(27% 0.012 55)",
+      "comment": {
+        "fill": "oklch(30% 0.012 60)",
+        "header": null,
+        "stroke": "oklch(55% 0.014 62)"
+      },
+      "compartment_text": "oklch(78% 0.014 70)",
+      "constraint": {
+        "fill": "oklch(30% 0.02 145)",
+        "header": "oklch(35% 0.05 145)",
+        "stroke": "oklch(62% 0.09 145)"
+      },
+      "control_fill": "oklch(85% 0.008 70)",
+      "control_stroke": "oklch(85% 0.008 70)",
+      "edge_label_bg": "oklch(24% 0.014 55 / 0.85)",
+      "enumeration": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "flow": {
+        "fill": "oklch(29% 0.02 315)",
+        "header": "oklch(35% 0.045 315)",
+        "stroke": "oklch(60% 0.07 315)"
+      },
+      "grid_major": "oklch(30% 0.014 55)",
+      "grid_minor": "oklch(27% 0.013 55)",
+      "interface": {
+        "fill": "oklch(29% 0.02 210)",
+        "header": "oklch(35% 0.045 210)",
+        "stroke": "oklch(62% 0.08 210)"
+      },
+      "item": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "lifeline_fill": "oklch(28% 0.012 230)",
+      "lifeline_stroke": "oklch(58% 0.06 230)",
+      "link": {
+        "connection": "oklch(55% 0.06 210)",
+        "dependency": "oklch(52% 0.014 60)",
+        "derive": "oklch(52% 0.06 340)",
+        "flow": "oklch(55% 0.06 315)",
+        "ownership": "oklch(52% 0.014 60)",
+        "req": "oklch(55% 0.07 340)",
+        "specialization": "oklch(52% 0.014 60)",
+        "succession": "oklch(52% 0.014 60)",
+        "typing": "oklch(52% 0.014 60)",
+        "verify": "oklch(55% 0.07 340)"
+      },
+      "metadata": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "muted": "oklch(66% 0.016 68)",
+      "node_fallback": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "occurrence": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "package": {
+        "fill": "oklch(28% 0.010 60)",
+        "header": "oklch(33% 0.010 60)",
+        "stroke": "oklch(50% 0.012 60)"
+      },
+      "port": {
+        "in_": "oklch(62% 0.09 155)",
+        "inout": "oklch(60% 0.07 210)",
+        "out": "oklch(64% 0.11 25)"
+      },
+      "requirement": {
+        "fill": "oklch(29% 0.02 340)",
+        "header": "oklch(35% 0.05 340)",
+        "stroke": "oklch(62% 0.10 340)"
+      },
+      "select": "oklch(75% 0.13 65)",
+      "sev": {
+        "error": "oklch(60% 0.15 25)",
+        "info": "oklch(58% 0.02 60)",
+        "warning": "oklch(68% 0.10 100)"
+      },
+      "sim": {
+        "active": "oklch(75% 0.14 65)",
+        "active_glow": "oklch(75% 0.14 65 / 0.35)",
+        "completed": "oklch(60% 0.11 150)",
+        "inactive_opacity": 0.45,
+        "transition": "oklch(70% 0.13 65)"
+      },
+      "state": {
+        "fill": "oklch(30% 0.02 185)",
+        "header": "oklch(35% 0.05 185)",
+        "stroke": "oklch(62% 0.09 185)"
+      },
+      "text": "oklch(95.5% 0.008 75)",
+      "usecase": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "verdict": {
+        "error": "oklch(33% 0.012 55)",
+        "fail": "oklch(52% 0.16 25)",
+        "inconclusive": "oklch(55% 0.014 60)",
+        "pass": "oklch(55% 0.10 150)"
+      },
+      "view": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      }
+    },
+    "shapes": {
+      "AcceptAction": "HourglassPentagon",
+      "Action": "RoundedRect",
+      "Actor": "Rect",
+      "Allocation": "Rect",
+      "AnalysisCase": "Rect",
+      "Attribute": "Rect",
+      "Calculation": "RoundedRect",
+      "Comment": "NoteRect",
+      "Concern": "Rect",
+      "Connection": "Rect",
+      "Constraint": "RoundedRect",
+      "DecisionNode": "Diamond",
+      "Enumeration": "Rect",
+      "FinalNode": "BullseyeCircle",
+      "Flow": "Rect",
+      "ForkNode": "HBar",
+      "Generic": "Rect",
+      "InitialNode": "FilledCircle",
+      "Interface": "Rect",
+      "Item": "Rect",
+      "JoinNode": "HBar",
+      "Lifeline": "Rect",
+      "MergeNode": "Diamond",
+      "Metadata": "DashedRect",
+      "Occurrence": "Rect",
+      "Package": "Rect",
+      "Part": "Rect",
+      "Port": "Rect",
+      "Rendering": "Rect",
+      "Requirement": "Rect",
+      "SendAction": "Pentagon",
+      "SqProxy": "FilledCircle",
+      "State": "RoundedRect",
+      "TerminateNode": "CrossCircle",
+      "UseCase": "Ellipse",
+      "VerificationCase": "Rect",
+      "View": "Rect",
+      "Viewpoint": "Rect"
+    },
+    "typography": {
+      "compartment_font_size_px": 11.0,
+      "compartment_line_stride_px": 16.0,
+      "label_font_size_px": 12.0
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.parameter-membership-owning-type",
+  "title": "Parameter Membership Owning Type",
+  "language": "KerML",
+  "category": [
+    "validation"
+  ],
+  "summary": "Parameter membership is only allowed in behaviors and steps",
+  "keywords": [
+    "parameter",
+    "membership",
+    "owning",
+    "type",
+    "parametermembership",
+    "s040",
+    "validation"
+  ],
+  "aliases": [
+    "S040"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.6.4",
+      "anchor": "parametermembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "ParameterMembership"
+  ],
+  "validation_rules": [
+    "S040"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ParameterMembership",
+    "authority": "KerML",
+    "supertypes": [
+      "FeatureMembership"
+    ],
+    "shacl_shape": "ParameterMembershipShape",
+    "properties": [
+      {
+        "name": "owningType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#ParameterMembership",
+      "references/sysmlv2/KerML-shapes.ttl#ParameterMembershipShape"
+    ]
+  }
+}

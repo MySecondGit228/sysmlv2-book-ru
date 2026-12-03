@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.class",
+  "title": "Class",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A class is a classifier of occurrences — things that exist over time and space with intrinsic identity. It is the KerML base from which SysML parts and other occurrence-typed constructs derive.",
+  "keywords": [
+    "class",
+    "occurrence",
+    "identity"
+  ],
+  "aliases": [
+    "Class"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Class"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "7.4.3",
+      "anchor": "classes",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "TypePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "class"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ClassifierDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "TypeBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "TypePrefix",
+    "ClassifierDeclaration",
+    "TypeBody"
+  ],
+  "semantic_types": [
+    "Class"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.class.positive.basic"
+    ],
+    "negative": [
+      "kerml.structure.class.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Class",
+    "authority": "KerML",
+    "supertypes": [
+      "Classifier"
+    ],
+    "shacl_shape": "ClassShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Class",
+      "references/sysmlv2/KerML-shapes.ttl#ClassShape"
+    ]
+  }
+}

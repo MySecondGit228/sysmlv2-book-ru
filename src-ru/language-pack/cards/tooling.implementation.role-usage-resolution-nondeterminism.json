@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.role-usage-resolution-nondeterminism",
+  "title": "membership-wrapped role usages under-resolve their type refs nondeterministically",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "Membership-wrapped role usages once stamped their typing/reference target as a string prop on the membership (no lowered intermediate usage), so the resolver's pass-1 loop hit a `_ => {}` no-op: the target was never resolved and a missing one never counted as unresolved — a silent drop (`subject s : Missing` gave no diagnostic), with nondeterminism from a runtime fallback scanning a HashMap in hash order. FIXED. Subject/objective: pass 1 routes them through `resolve_feature_typing` (resolves in the membership's owning scope, stamps a `type` Ref, fail-hards a dangling target). assume/require constraint and framed concern reference forms: the parser mints the membership's owned ConstraintUsage and hangs the grammar's relationship on it — a ReferenceSubsetting for the bare-name form (SysML.xtext:448), a FeatureTyping for the `: Def` form — and `referencedConstraint` derives from that (SysML-vocab.ttl:2576), the resolver fail-harding both through the standard path. actor/stakeholder were always unaffected (they lower a real FeatureTyping).",
+  "keywords": [
+    "subject-membership",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "SubjectMembership"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "resolution.membership-wrapped-role-usage-underresolves"
+  ],
+  "related_cards": [
+    "sysml.requirements.subject",
+    "sysml.requirements.actor",
+    "sysml.requirements.stakeholder",
+    "sysml.requirements.framed-concern",
+    "sysml.cases.objective"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

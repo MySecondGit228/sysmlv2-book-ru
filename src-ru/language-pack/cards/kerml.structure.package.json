@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.package",
+  "title": "Package",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A package is the concrete namespace a modeller writes to group related members and control their visibility. It owns named members and defines the scope in which those names resolve; membership within a package must be name-unique.",
+  "keywords": [
+    "package",
+    "namespace",
+    "member"
+  ],
+  "aliases": [
+    "Package"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Package"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "7.4.14",
+      "anchor": "packages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "PrefixMetadataMember"
+          }
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "PackageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "PackageBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "PrefixMetadataMember",
+    "PackageDeclaration",
+    "PackageBody"
+  ],
+  "semantic_types": [
+    "Package"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.package.positive.members"
+    ],
+    "negative": [
+      "kerml.structure.package.negative.duplicate-member"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "validated",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Package",
+    "authority": "KerML",
+    "supertypes": [
+      "Namespace"
+    ],
+    "shacl_shape": "PackageShape",
+    "properties": [
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Package",
+      "references/sysmlv2/KerML-shapes.ttl#PackageShape"
+    ]
+  }
+}

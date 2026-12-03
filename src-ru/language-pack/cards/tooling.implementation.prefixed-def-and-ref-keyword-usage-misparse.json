@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.prefixed-def-and-ref-keyword-usage-misparse",
+  "title": "prefixed `individual|variation <kind> def` and `ref <keyword-usage>` forms misparse",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "Two LR(1) lookahead splits: (a) `individual part def` / `individual occurrence def` / `variation part def` misparse into a standard_usage plus a feature_declaration — the usage-vs-definition choice must be made on the prefix+keyword lookahead but the forms diverge one token later at `def`; (b) `ref enum` / `ref port` (any `ref <keyword-usage>`) splits into an empty standard_usage plus the keyword usage. Implementation limitations, not language restrictions — both forms are normative (SysML.xtext OccurrenceDefinitionPrefix:800-806 / IndividualDefinition:813-817 / DefinitionPrefix variation, and RefPrefix on usages). The bare forms (`individual def X;`, standalone `enum e;`, `port p;`) all parse and lower.",
+  "keywords": [
+    "occurrence-definition-prefix",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "OccurrenceDefinitionPrefix"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.prefixed-def-and-ref-keyword-usage-misparse"
+  ],
+  "related_cards": [
+    "sysml.structure.occurrence-definition",
+    "sysml.structure.part-definition",
+    "sysml.structure.enumeration-definition",
+    "sysml.structure.port-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

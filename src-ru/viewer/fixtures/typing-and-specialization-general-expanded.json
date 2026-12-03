@@ -1,0 +1,954 @@
+{
+  "frame": {
+    "bottom_left": null,
+    "bottom_right": null,
+    "name": "specializationOverview",
+    "top_right": {
+      "text": "expose TypingAndSpecialization"
+    },
+    "type_name": "StandardViewDefinitions::GeneralView",
+    "view_kind": "General"
+  },
+  "interactions": {
+    "entries": {
+      "2bd21ab0-7ec3-42db-a1ec-b0387e95c8a7": {
+        "type_definition": "fe64ff2e-214f-43fb-962c-11caf3ae000f"
+      },
+      "781301cb-8970-4b4b-b8c7-4e9512890f0e": {
+        "type_definition": "fd87e827-0567-4d04-be66-bdf60a14d6e7"
+      },
+      "b26e325d-ceab-4711-9d32-2ed73d734923": {
+        "type_definition": "068ac423-186c-4e26-8d45-b51b17f8b3f9"
+      },
+      "b59a8cf7-e2ec-43cc-a073-d997c48db085": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "b7c1c2c4-7a7e-465e-acb6-7bbb01612301": {
+        "type_definition": "3ce8b01c-fd25-48fb-8f41-a331fa16aea7"
+      }
+    }
+  },
+  "non_graph": null,
+  "scene": {
+    "buttons": [],
+    "edges": [
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "2a7baa1a-1800-4b3d-b0a0-ba7721bea5a4",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "b7c1c2c4-7a7e-465e-acb6-7bbb01612301",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "3ce8b01c-fd25-48fb-8f41-a331fa16aea7",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "e9a9f51d-0b52-424a-acad-d71d1266c9bd",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "781301cb-8970-4b4b-b8c7-4e9512890f0e",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "fd87e827-0567-4d04-be66-bdf60a14d6e7",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "141daff7-ae7d-4173-a451-327df83fe9fc",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "b26e325d-ceab-4711-9d32-2ed73d734923",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "068ac423-186c-4e26-8d45-b51b17f8b3f9",
+        "target_port_id": null
+      }
+    ],
+    "nodes": [
+      {
+        "buttons": [
+          {
+            "button_type": "Expand",
+            "position": null,
+            "size": null
+          }
+        ],
+        "children": [
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "292048ee-f6a3-4da1-a7d1-72cf0815472b/doc/0",
+                    "source": "Owned",
+                    "text": "/* A high-pressure espresso machine specializing"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "292048ee-f6a3-4da1-a7d1-72cf0815472b/doc/1",
+                    "source": "Owned",
+                    "text": "   CoffeeMachine. * Redefines brewer with a"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "292048ee-f6a3-4da1-a7d1-72cf0815472b/doc/2",
+                    "source": "Owned",
+                    "text": "   specialized PressureBrewer. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "781301cb-8970-4b4b-b8c7-4e9512890f0e",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewer",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» brewer\ntype: PressureBrewer\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "3ce8b01c-fd25-48fb-8f41-a331fa16aea7",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "EspressoMachine",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» EspressoMachine\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "af8fcac5-e00c-4c9a-b675-def1b30acf97",
+                    "source": "Owned",
+                    "text": "brewPressure"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "b59a8cf7-e2ec-43cc-a073-d997c48db085",
+                    "source": "Owned",
+                    "text": "maxPressure : Real"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "fd87e827-0567-4d04-be66-bdf60a14d6e7",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "PressureBrewer",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» PressureBrewer\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "e44b738a-fbce-4484-bb9a-49a1232b437b/doc/0",
+                    "source": "Owned",
+                    "text": "/* A commercial machine with dual grinders and"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "e44b738a-fbce-4484-bb9a-49a1232b437b/doc/1",
+                    "source": "Owned",
+                    "text": "   larger tank. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "b26e325d-ccab-4711-9d32-2ed73d714923",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "fineGrinder",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» fineGrinder\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "2bd21ab0-7ec3-42db-a1ec-b0387e95c8a7",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "coarseGrinder",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» coarseGrinder\ntype: Grinder\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "b26e325d-ceab-4711-9d32-2ed73d734923",
+                    "element_kind": "PartUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "waterTank",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«part»",
+                    "tags": [],
+                    "tooltip": "«part» waterTank\ntype: LargeWaterTank\nhierarchy: parts",
+                    "visual_kind": "Part"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "5107e252-fd3c-4344-ae24-f951f4cdbfb0",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "CommercialMachine",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» CommercialMachine\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "068ac423-186c-4e26-8d45-b51b17f8b3f9",
+              "element_kind": "PartDefinition",
+              "expanded": null,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "LargeWaterTank",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» LargeWaterTank\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Attributes",
+                    "element_id": "c347bb92-293f-4d76-b98a-22696317530d",
+                    "source": "Owned",
+                    "text": "serialNumber = ESP-2026-001"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "b7c1c2c4-7a7e-465e-acb6-7bbb01612301",
+              "element_kind": "PartUsage",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "myEspresso",
+              "node_kind": "Usage",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part»",
+              "tags": [],
+              "tooltip": "«part» myEspresso\ntype: EspressoMachine\nhierarchy: parts",
+              "visual_kind": "Part"
+            }
+          }
+        ],
+        "diagnostic_severity": null,
+        "element_id": "7d36f315-0e2b-4510-bb72-ae1707eec29a",
+        "element_kind": "Package",
+        "expanded": true,
+        "header_style": "Normal",
+        "layout": "Free",
+        "name": "TypingAndSpecialization",
+        "node_kind": "Neutral",
+        "ports": [],
+        "position": null,
+        "sequence_layout": null,
+        "size": null,
+        "solver_status": null,
+        "stereotype": "«package»",
+        "tags": [],
+        "tooltip": "«package» TypingAndSpecialization",
+        "visual_kind": "Package"
+      }
+    ],
+    "view_type": "General"
+  },
+  "text_map": {
+    "spans": {
+      "068ac423-186c-4e26-8d45-b51b17f8b3f9": {
+        "col": 4,
+        "end": 1496,
+        "file": "typing-and-specialization.sysml",
+        "line": 36,
+        "start": 1391
+      },
+      "141daff7-ae7d-4173-a451-327df83fe9fc": {
+        "col": 25,
+        "end": 1349,
+        "file": "typing-and-specialization.sysml",
+        "line": 33,
+        "start": 1335
+      },
+      "2a7baa1a-1800-4b3d-b0a0-ba7721bea5a4": {
+        "col": 22,
+        "end": 1603,
+        "file": "typing-and-specialization.sysml",
+        "line": 41,
+        "start": 1588
+      },
+      "2bd21ab0-7ec3-42db-a1ec-b0387e95c8a7": {
+        "col": 8,
+        "end": 1256,
+        "file": "typing-and-specialization.sysml",
+        "line": 30,
+        "start": 1227
+      },
+      "3ce8b01c-fd25-48fb-8f41-a331fa16aea7": {
+        "col": 4,
+        "end": 630,
+        "file": "typing-and-specialization.sysml",
+        "line": 8,
+        "start": 282
+      },
+      "5107e252-fd3c-4344-ae24-f951f4cdbfb0": {
+        "col": 4,
+        "end": 1385,
+        "file": "typing-and-specialization.sysml",
+        "line": 25,
+        "start": 988
+      },
+      "781301cb-8970-4b4b-b8c7-4e9512890f0e": {
+        "col": 8,
+        "end": 624,
+        "file": "typing-and-specialization.sysml",
+        "line": 14,
+        "start": 569
+      },
+      "7d36f315-0e2b-4510-bb72-ae1707eec29a": {
+        "col": 0,
+        "end": 1694,
+        "file": "typing-and-specialization.sysml",
+        "line": 4,
+        "start": 144
+      },
+      "af8fcac5-e00c-4c9a-b675-def1b30acf97": {
+        "col": 8,
+        "end": 847,
+        "file": "typing-and-specialization.sysml",
+        "line": 20,
+        "start": 799
+      },
+      "b26e325d-ccab-4711-9d32-2ed73d714923": {
+        "col": 8,
+        "end": 1218,
+        "file": "typing-and-specialization.sysml",
+        "line": 29,
+        "start": 1190
+      },
+      "b26e325d-ceab-4711-9d32-2ed73d734923": {
+        "col": 8,
+        "end": 1379,
+        "file": "typing-and-specialization.sysml",
+        "line": 33,
+        "start": 1318
+      },
+      "b59a8cf7-e2ec-43cc-a073-d997c48db085": {
+        "col": 8,
+        "end": 885,
+        "file": "typing-and-specialization.sysml",
+        "line": 21,
+        "start": 856
+      },
+      "b7c1c2c4-7a7e-465e-acb6-7bbb01612301": {
+        "col": 4,
+        "end": 1692,
+        "file": "typing-and-specialization.sysml",
+        "line": 41,
+        "start": 1570
+      },
+      "c347bb92-293f-4d76-b98a-22696317530d": {
+        "col": 8,
+        "end": 1686,
+        "file": "typing-and-specialization.sysml",
+        "line": 42,
+        "start": 1614
+      },
+      "e9a9f51d-0b52-424a-acad-d71d1266c9bd": {
+        "col": 22,
+        "end": 597,
+        "file": "typing-and-specialization.sysml",
+        "line": 14,
+        "start": 583
+      },
+      "fd87e827-0567-4d04-be66-bdf60a14d6e7": {
+        "col": 4,
+        "end": 926,
+        "file": "typing-and-specialization.sysml",
+        "line": 18,
+        "start": 694
+      }
+    }
+  },
+  "tokens": {
+    "categories": {
+      "AcceptAction": "action",
+      "Action": "action",
+      "Actor": "node_fallback",
+      "Allocation": "allocation",
+      "AnalysisCase": "usecase",
+      "Attribute": "attribute",
+      "Calculation": "action",
+      "Comment": "comment",
+      "Concern": "requirement",
+      "Connection": "block",
+      "Constraint": "constraint",
+      "DecisionNode": "node_fallback",
+      "Enumeration": "enumeration",
+      "FinalNode": "node_fallback",
+      "Flow": "flow",
+      "ForkNode": "node_fallback",
+      "Generic": "node_fallback",
+      "InitialNode": "node_fallback",
+      "Interface": "interface",
+      "Item": "item",
+      "JoinNode": "node_fallback",
+      "Lifeline": "node_fallback",
+      "MergeNode": "node_fallback",
+      "Metadata": "metadata",
+      "Occurrence": "occurrence",
+      "Package": "package",
+      "Part": "block",
+      "Port": "node_fallback",
+      "Rendering": "block",
+      "Requirement": "requirement",
+      "SendAction": "action",
+      "SqProxy": "node_fallback",
+      "State": "state",
+      "TerminateNode": "node_fallback",
+      "UseCase": "usecase",
+      "VerificationCase": "requirement",
+      "View": "view",
+      "Viewpoint": "view"
+    },
+    "edge_styles": {
+      "allocate": {
+        "arrowhead": "Open",
+        "label": "«allocate»",
+        "line_style": "Dashed"
+      },
+      "annotation": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "assert": {
+        "arrowhead": "Open",
+        "label": "«assert»",
+        "line_style": "Dashed"
+      },
+      "assume": {
+        "arrowhead": "Open",
+        "label": "«assume»",
+        "line_style": "Dashed"
+      },
+      "binding": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "composition": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "connection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "dependency": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "derive": {
+        "arrowhead": "Open",
+        "label": "«deriveReqt»",
+        "line_style": "Dashed"
+      },
+      "eventOccurrence": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "exhibit": {
+        "arrowhead": "Open",
+        "label": "«exhibit»",
+        "line_style": "Dashed"
+      },
+      "expose": {
+        "arrowhead": "Open",
+        "label": "«expose»",
+        "line_style": "Dashed"
+      },
+      "featureMembership": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flowOnConnection": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "frame": {
+        "arrowhead": "Open",
+        "label": "«frame»",
+        "line_style": "Dashed"
+      },
+      "import": {
+        "arrowhead": "Open",
+        "label": "«import»",
+        "line_style": "Dashed"
+      },
+      "include": {
+        "arrowhead": "Open",
+        "label": "«include»",
+        "line_style": "Dashed"
+      },
+      "interfaceConnection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "membership": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "message": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "owning": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "parameterLink": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "perform": {
+        "arrowhead": "Open",
+        "label": "«perform»",
+        "line_style": "Dashed"
+      },
+      "portion": {
+        "arrowhead": "Open",
+        "label": "«portion»",
+        "line_style": "Dashed"
+      },
+      "redefine": {
+        "arrowhead": "Hollow",
+        "label": "«redefines»",
+        "line_style": "Solid"
+      },
+      "reference": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "refine": {
+        "arrowhead": "Open",
+        "label": "«refine»",
+        "line_style": "Dashed"
+      },
+      "require": {
+        "arrowhead": "Open",
+        "label": "«require»",
+        "line_style": "Dashed"
+      },
+      "satisfy": {
+        "arrowhead": "Open",
+        "label": "«satisfy»",
+        "line_style": "Solid"
+      },
+      "specialize": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "subsetting": {
+        "arrowhead": "Open",
+        "label": "«subsets»",
+        "line_style": "Dotted"
+      },
+      "succession": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "successionFlow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "trace": {
+        "arrowhead": "Open",
+        "label": "«trace»",
+        "line_style": "Dashed"
+      },
+      "transition": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "typeOf": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "verify": {
+        "arrowhead": "Open",
+        "label": "«verify»",
+        "line_style": "Solid"
+      }
+    },
+    "palette": {
+      "action": {
+        "fill": "oklch(29% 0.02 290)",
+        "header": "oklch(35% 0.05 290)",
+        "stroke": "oklch(62% 0.10 290)"
+      },
+      "actor_stroke": "oklch(80% 0.008 70)",
+      "allocation": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "attribute": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "bg": "oklch(24% 0.014 55)",
+      "block": {
+        "fill": "oklch(29% 0.02 250)",
+        "header": "oklch(35% 0.05 250)",
+        "stroke": "oklch(62% 0.10 250)"
+      },
+      "body_fill": "oklch(27% 0.012 55)",
+      "comment": {
+        "fill": "oklch(30% 0.012 60)",
+        "header": null,
+        "stroke": "oklch(55% 0.014 62)"
+      },
+      "compartment_text": "oklch(78% 0.014 70)",
+      "constraint": {
+        "fill": "oklch(30% 0.02 145)",
+        "header": "oklch(35% 0.05 145)",
+        "stroke": "oklch(62% 0.09 145)"
+      },
+      "control_fill": "oklch(85% 0.008 70)",
+      "control_stroke": "oklch(85% 0.008 70)",
+      "edge_label_bg": "oklch(24% 0.014 55 / 0.85)",
+      "enumeration": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "flow": {
+        "fill": "oklch(29% 0.02 315)",
+        "header": "oklch(35% 0.045 315)",
+        "stroke": "oklch(60% 0.07 315)"
+      },
+      "grid_major": "oklch(30% 0.014 55)",
+      "grid_minor": "oklch(27% 0.013 55)",
+      "interface": {
+        "fill": "oklch(29% 0.02 210)",
+        "header": "oklch(35% 0.045 210)",
+        "stroke": "oklch(62% 0.08 210)"
+      },
+      "item": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "lifeline_fill": "oklch(28% 0.012 230)",
+      "lifeline_stroke": "oklch(58% 0.06 230)",
+      "link": {
+        "connection": "oklch(55% 0.06 210)",
+        "dependency": "oklch(52% 0.014 60)",
+        "derive": "oklch(52% 0.06 340)",
+        "flow": "oklch(55% 0.06 315)",
+        "ownership": "oklch(52% 0.014 60)",
+        "req": "oklch(55% 0.07 340)",
+        "specialization": "oklch(52% 0.014 60)",
+        "succession": "oklch(52% 0.014 60)",
+        "typing": "oklch(52% 0.014 60)",
+        "verify": "oklch(55% 0.07 340)"
+      },
+      "metadata": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "muted": "oklch(66% 0.016 68)",
+      "node_fallback": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "occurrence": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "package": {
+        "fill": "oklch(28% 0.010 60)",
+        "header": "oklch(33% 0.010 60)",
+        "stroke": "oklch(50% 0.012 60)"
+      },
+      "port": {
+        "in_": "oklch(62% 0.09 155)",
+        "inout": "oklch(60% 0.07 210)",
+        "out": "oklch(64% 0.11 25)"
+      },
+      "requirement": {
+        "fill": "oklch(29% 0.02 340)",
+        "header": "oklch(35% 0.05 340)",
+        "stroke": "oklch(62% 0.10 340)"
+      },
+      "select": "oklch(75% 0.13 65)",
+      "sev": {
+        "error": "oklch(60% 0.15 25)",
+        "info": "oklch(58% 0.02 60)",
+        "warning": "oklch(68% 0.10 100)"
+      },
+      "sim": {
+        "active": "oklch(75% 0.14 65)",
+        "active_glow": "oklch(75% 0.14 65 / 0.35)",
+        "completed": "oklch(60% 0.11 150)",
+        "inactive_opacity": 0.45,
+        "transition": "oklch(70% 0.13 65)"
+      },
+      "state": {
+        "fill": "oklch(30% 0.02 185)",
+        "header": "oklch(35% 0.05 185)",
+        "stroke": "oklch(62% 0.09 185)"
+      },
+      "text": "oklch(95.5% 0.008 75)",
+      "usecase": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "verdict": {
+        "error": "oklch(33% 0.012 55)",
+        "fail": "oklch(52% 0.16 25)",
+        "inconclusive": "oklch(55% 0.014 60)",
+        "pass": "oklch(55% 0.10 150)"
+      },
+      "view": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      }
+    },
+    "shapes": {
+      "AcceptAction": "HourglassPentagon",
+      "Action": "RoundedRect",
+      "Actor": "Rect",
+      "Allocation": "Rect",
+      "AnalysisCase": "Rect",
+      "Attribute": "Rect",
+      "Calculation": "RoundedRect",
+      "Comment": "NoteRect",
+      "Concern": "Rect",
+      "Connection": "Rect",
+      "Constraint": "RoundedRect",
+      "DecisionNode": "Diamond",
+      "Enumeration": "Rect",
+      "FinalNode": "BullseyeCircle",
+      "Flow": "Rect",
+      "ForkNode": "HBar",
+      "Generic": "Rect",
+      "InitialNode": "FilledCircle",
+      "Interface": "Rect",
+      "Item": "Rect",
+      "JoinNode": "HBar",
+      "Lifeline": "Rect",
+      "MergeNode": "Diamond",
+      "Metadata": "DashedRect",
+      "Occurrence": "Rect",
+      "Package": "Rect",
+      "Part": "Rect",
+      "Port": "Rect",
+      "Rendering": "Rect",
+      "Requirement": "Rect",
+      "SendAction": "Pentagon",
+      "SqProxy": "FilledCircle",
+      "State": "RoundedRect",
+      "TerminateNode": "CrossCircle",
+      "UseCase": "Ellipse",
+      "VerificationCase": "Rect",
+      "View": "Rect",
+      "Viewpoint": "Rect"
+    },
+    "typography": {
+      "compartment_font_size_px": 11.0,
+      "compartment_line_stride_px": 16.0,
+      "label_font_size_px": 12.0
+    }
+  }
+}

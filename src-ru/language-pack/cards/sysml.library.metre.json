@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.library.metre",
+  "title": "metre (SI Unit)",
+  "language": "SysML",
+  "category": [
+    "library"
+  ],
+  "summary": "The SI base unit of length (short name `m`), typing LengthValue quantities. Imported from the SI library and composed into derived units such as newton.",
+  "keywords": [
+    "metre",
+    "library",
+    "sysml",
+    "meter",
+    "m",
+    "length",
+    "si",
+    "unit",
+    "(si",
+    "unit)"
+  ],
+  "aliases": [
+    "metre"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "9.8.6",
+      "anchor": "si",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.length-value"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Domain Libraries/Quantities and Units/SI.sysml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "8fa533350656ac42f9ce3e9a4068ec1251d54e074af08109cdafc47ac0b24288",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

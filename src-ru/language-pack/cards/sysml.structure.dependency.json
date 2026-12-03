@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.dependency",
+  "title": "Dependency",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A dependency declares that one or more client elements depend on one or more supplier elements — a coarse traceability link. It is a cross-grammar concept declared identically in KerML and SysML.",
+  "keywords": [
+    "dependency",
+    "depend",
+    "trace",
+    "from",
+    ",",
+    "to"
+  ],
+  "aliases": [
+    "Dependency"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "Dependency"
+    },
+    {
+      "grammar": "kerml",
+      "name": "Dependency"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.3.2",
+      "anchor": "dependency-declaration",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "PrefixMetadataAnnotation"
+          }
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "dependency"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "optional",
+              "item": {
+                "op": "rule-ref",
+                "name": "Identification"
+              }
+            },
+            {
+              "op": "keyword",
+              "value": "from"
+            }
+          ]
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "client",
+        "operator": "+=",
+        "item": {
+          "op": "cross-ref",
+          "name": "Element"
+        }
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": ","
+            },
+            {
+              "op": "assignment",
+              "feature": "client",
+              "operator": "+=",
+              "item": {
+                "op": "cross-ref",
+                "name": "Element"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "to"
+      },
+      {
+        "op": "assignment",
+        "feature": "supplier",
+        "operator": "+=",
+        "item": {
+          "op": "cross-ref",
+          "name": "Element"
+        }
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": ","
+            },
+            {
+              "op": "assignment",
+              "feature": "supplier",
+              "operator": "+=",
+              "item": {
+                "op": "cross-ref",
+                "name": "Element"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "RelationshipBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "PrefixMetadataAnnotation",
+    "Identification",
+    "Element",
+    "RelationshipBody"
+  ],
+  "semantic_types": [
+    "Dependency"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.dependency.positive.client-supplier"
+    ],
+    "negative": [
+      "sysml.structure.dependency.negative.unresolved-supplier"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Dependency",
+    "authority": "KerML",
+    "supertypes": [
+      "Relationship"
+    ],
+    "shacl_shape": "DependencyShape",
+    "properties": [
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Dependency",
+      "references/sysmlv2/KerML-shapes.ttl#DependencyShape"
+    ]
+  }
+}

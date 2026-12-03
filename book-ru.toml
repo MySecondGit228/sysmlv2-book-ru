@@ -1,0 +1,22 @@
+[book]
+title = "Книга по SysML v2"
+authors = ["sysml-rs contributors", "Перевод на русский: локализация проекта"]
+language = "ru"
+src = "src-ru"
+
+[build]
+build-dir = "_book/ru"
+create-missing = false
+
+[preprocessor.tabs]
+
+[output.html]
+smart-punctuation = true
+site-url = "/sysmlv2-book-ru/"
+git-repository-url = "https://github.com/MySecondGit228/sysmlv2-book-ru"
+edit-url-template = "https://github.com/MySecondGit228/sysmlv2-book-ru/edit/localization/ru/{path}"
+additional-js = ["sysml-highlight.js", "theme/tabs.js", "theme/lang-switch.js"]
+additional-css = ["src/css/book-diagrams.css", "theme/tabs.css"]
+
+[output.html.search]
+limit-results = 20

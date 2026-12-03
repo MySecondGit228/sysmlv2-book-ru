@@ -1,0 +1,12 @@
+{{!--
+  Custom head template for the bilingual edition.
+  Provides proper lang attributes and Open Graph metadata.
+  This file is included via additional-head in book-ru.toml.
+  For the EN book, the default mdBook head is used.
+--}}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{#if (eq meta.lang "ru")}}
+<meta http-equiv="Content-Language" content="ru">
+{{else}}
+<meta http-equiv="Content-Language" content="en">
+{{/if}}

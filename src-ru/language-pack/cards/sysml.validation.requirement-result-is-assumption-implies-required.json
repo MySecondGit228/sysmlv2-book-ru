@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.requirement-result-is-assumption-implies-required",
+  "title": "Requirement Result Is Assumption Implies Required",
+  "language": "SysML",
+  "category": [
+    "requirements",
+    "validation"
+  ],
+  "summary": "Effective result = `allTrue(assumptions) implies allTrue(constraints)`; required constraints checked only when assumptions hold.",
+  "keywords": [
+    "requirement",
+    "result",
+    "is",
+    "assumption",
+    "implies",
+    "required",
+    "requirements",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "requirement-result-is-assumption-implies-required"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.21.2",
+      "anchor": "requirement-definition-and-usage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "requirement-result-is-assumption-implies-required"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/requirements.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "27861ef5e513df795174a25c905fb6ee85df00aeb36f8615dcaf475d47c4b247",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

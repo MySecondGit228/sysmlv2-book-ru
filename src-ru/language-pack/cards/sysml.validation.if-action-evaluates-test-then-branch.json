@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.if-action-evaluates-test-then-branch",
+  "title": "If Action Evaluates Test Then Branch",
+  "language": "SysML",
+  "category": [
+    "behavior",
+    "validation"
+  ],
+  "summary": "An IfThenAction evaluates its `ifTest`; if true, performs `thenClause`; an IfThenElseAction additionally performs `elseClause` when `ifTest` is false.",
+  "keywords": [
+    "if",
+    "action",
+    "evaluates",
+    "test",
+    "then",
+    "branch",
+    "actions",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "if-action-evaluates-test-then-branch"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.4.13.9",
+      "anchor": "if-action-usages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "if-action-evaluates-test-then-branch"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/actions.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "038a4feb28717c1bdf08bb80eeccd059436995a599618b3e4f4cf31b5105643d",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

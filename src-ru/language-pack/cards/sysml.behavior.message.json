@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.message",
+  "title": "Message",
+  "language": "SysML",
+  "category": [
+    "behavior"
+  ],
+  "summary": "A message (`message ... from ... to ...`) models a transfer between a source and target end without specifying how the payload is obtained or delivered. The spec models a message as a flow usage (the grammar rule `Message` returns FlowUsage), so it lowers to a FlowUsage — there is no distinct Message metaclass.",
+  "keywords": [
+    "message",
+    "flow",
+    "from",
+    "to"
+  ],
+  "aliases": [
+    "Message"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "Message"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.16.1",
+      "anchor": "flows-and-messages-overview",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "MessageKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "MessageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "MessageKeyword",
+    "MessageDeclaration",
+    "DefinitionBody"
+  ],
+  "semantic_types": [
+    "FlowUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.message.positive.message"
+    ],
+    "negative": [
+      "sysml.behavior.message.negative.missing-target-end"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

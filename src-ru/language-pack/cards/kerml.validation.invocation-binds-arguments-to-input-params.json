@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.invocation-binds-arguments-to-input-params",
+  "title": "Invocation Binds Arguments To Input Params",
+  "language": "KerML",
+  "category": [
+    "behavior",
+    "validation"
+  ],
+  "summary": "Input parameters bind to their corresponding argument values.",
+  "keywords": [
+    "invocation",
+    "binds",
+    "arguments",
+    "to",
+    "input",
+    "params",
+    "calculations",
+    "obligation",
+    "validation",
+    "kerml"
+  ],
+  "aliases": [
+    "invocation-binds-arguments-to-input-params"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "7.4.9.1",
+      "anchor": "expressions-overview",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "invocation-binds-arguments-to-input-params"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/calculations.md",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "d96f7ae30abfd8c73ef3ac752e12197d91aa13f8b4f0186bb67527b04e0c9fc2",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

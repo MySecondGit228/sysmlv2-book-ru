@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.message-event",
+  "title": "Message Event",
+  "language": "SysML",
+  "category": [
+    "behavior"
+  ],
+  "summary": "A message event is one end of a message (`message m from a to b;` — each of `a` and `b`). The grammar rule `MessageEvent` returns EventOccurrenceUsage: each end lowers to an unnamed EventOccurrenceUsage owned by the message through a ParameterMembership, referencing the end feature via an owned ReferenceSubsetting — there is no distinct MessageEvent metaclass.",
+  "keywords": [
+    "message",
+    "event",
+    "end",
+    "from",
+    "to"
+  ],
+  "aliases": [
+    "MessageEvent"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "MessageEvent"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.2.2.16",
+      "anchor": "flows-textual-notation",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "assignment",
+    "feature": "ownedRelationship",
+    "operator": "+=",
+    "item": {
+      "op": "rule-ref",
+      "name": "OwnedReferenceSubsetting"
+    }
+  },
+  "rule_dependencies": [
+    "OwnedReferenceSubsetting"
+  ],
+  "semantic_types": [
+    "EventOccurrenceUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.message-event.positive.message-ends"
+    ],
+    "negative": [
+      "sysml.behavior.message-event.negative.unresolved-end"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

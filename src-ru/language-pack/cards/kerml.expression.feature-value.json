@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.expression.feature-value",
+  "title": "Feature Value",
+  "language": "KerML",
+  "category": [
+    "expression"
+  ],
+  "summary": "A feature value binds a feature to the result of an expression, either as an initial value or a fixed binding. The value's type must be compatible with the feature.",
+  "keywords": [
+    "value",
+    "binding",
+    "default",
+    "=",
+    ":=",
+    "feature"
+  ],
+  "aliases": [
+    "FeatureValue"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "FeatureValue"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.10.2",
+      "anchor": "featurevalue",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "keyword",
+            "value": "="
+          },
+          {
+            "op": "assignment",
+            "feature": "isInitial",
+            "operator": "?=",
+            "item": {
+              "op": "keyword",
+              "value": ":="
+            }
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "assignment",
+                "feature": "isDefault",
+                "operator": "?=",
+                "item": {
+                  "op": "keyword",
+                  "value": "default"
+                }
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "choice",
+                  "items": [
+                    {
+                      "op": "keyword",
+                      "value": "="
+                    },
+                    {
+                      "op": "assignment",
+                      "feature": "isInitial",
+                      "operator": "?=",
+                      "item": {
+                        "op": "keyword",
+                        "value": ":="
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelatedElement",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "OwnedExpression"
+        }
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OwnedExpression"
+  ],
+  "semantic_types": [
+    "FeatureValue"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.expression.feature-value.positive.literal"
+    ],
+    "negative": [
+      "kerml.expression.feature-value.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.calculation"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "FeatureValue",
+    "authority": "KerML",
+    "supertypes": [
+      "OwningMembership"
+    ],
+    "shacl_shape": "FeatureValueShape",
+    "properties": [
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "value",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Expression"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#FeatureValue",
+      "references/sysmlv2/KerML-shapes.ttl#FeatureValueShape"
+    ]
+  }
+}

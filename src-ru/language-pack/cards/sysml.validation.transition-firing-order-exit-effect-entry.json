@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.transition-firing-order-exit-effect-entry",
+  "title": "Transition Firing Order Exit Effect Entry",
+  "language": "SysML",
+  "category": [
+    "state-machine",
+    "validation"
+  ],
+  "summary": "Firing sequence: interrupt source do → source exit → transition effect → target entry → target do.",
+  "keywords": [
+    "transition",
+    "firing",
+    "order",
+    "exit",
+    "effect",
+    "entry",
+    "state machines",
+    "obligation",
+    "validation",
+    "sysml"
+  ],
+  "aliases": [
+    "transition-firing-order-exit-effect-entry"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.18.3",
+      "anchor": "transition-usages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "transition-firing-order-exit-effect-entry"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/state-machines.md",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "47dad1e7e70f52e1c20dac77ade380a5055e3bbfe78dc03f1eb25a8ee53c7ab0",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

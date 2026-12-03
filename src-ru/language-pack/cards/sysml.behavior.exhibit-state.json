@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.behavior.exhibit-state",
+  "title": "Exhibit State Usage",
+  "language": "SysML",
+  "category": [
+    "behavior"
+  ],
+  "summary": "An exhibit state usage lets a part or other structure display a state machine defined elsewhere as its own behavior, without redefining it. It is written with the exhibit state keywords and references the state whose behavior is exhibited.",
+  "keywords": [
+    "exhibit",
+    "state",
+    "behavior",
+    "usage"
+  ],
+  "aliases": [
+    "ExhibitStateUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "ExhibitStateUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.18.2",
+      "anchor": "exhibitstateusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "keyword",
+        "value": "exhibit"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "assignment",
+                "feature": "ownedRelationship",
+                "operator": "+=",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "OwnedReferenceSubsetting"
+                }
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "FeatureSpecializationPart"
+                }
+              }
+            ]
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "rule-ref",
+                "name": "StateUsageKeyword"
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "UsageDeclaration"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "rule-ref",
+          "name": "ValuePart"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "StateUsageBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "OwnedReferenceSubsetting",
+    "FeatureSpecializationPart",
+    "StateUsageKeyword",
+    "UsageDeclaration",
+    "ValuePart",
+    "StateUsageBody"
+  ],
+  "semantic_types": [
+    "ExhibitStateUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.behavior.exhibit-state.positive.exhibit"
+    ],
+    "negative": [
+      "sysml.behavior.exhibit-state.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ExhibitStateUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "PerformActionUsage",
+      "StateUsage"
+    ],
+    "shacl_shape": "ExhibitStateUsageShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "doAction",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "ActionUsage"
+      },
+      {
+        "name": "entryAction",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "ActionUsage"
+      },
+      {
+        "name": "exitAction",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "ActionUsage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isParallel",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#ExhibitStateUsage",
+      "references/sysmlv2/SysML-shapes.ttl#ExhibitStateUsageShape"
+    ]
+  }
+}

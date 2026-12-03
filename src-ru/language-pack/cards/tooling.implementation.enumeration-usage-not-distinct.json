@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.enumeration-usage-not-distinct",
+  "title": "enum members do not lower to a distinct EnumerationUsage",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "Members declared with `enum` inside an `enum def` parse cleanly, but the lowering produces no model element for them at all — not merely a generic usage in place of a distinct EnumerationUsage, but zero elements — so enumerated-value membership is not modelled in any form. This is an implementation limitation, not a language restriction — the concept exists in the grammar.",
+  "keywords": [
+    "enumeration-usage",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "EnumerationUsage"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.enumeration-usage-not-distinct"
+  ],
+  "related_cards": [
+    "sysml.structure.enumeration-definition"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,1361 @@
+{
+  "frame": {
+    "bottom_left": null,
+    "bottom_right": null,
+    "name": "calculationsOverview",
+    "top_right": {
+      "text": "expose Calculations"
+    },
+    "type_name": "StandardViewDefinitions::GeneralView",
+    "view_kind": "General"
+  },
+  "interactions": {
+    "entries": {
+      "05261b94-954f-45e8-8852-c4c0e8667b8e": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "0f666605-5861-46df-8110-f8fe05b5cd20": {
+        "type_definition": "3f899d20-14d6-46d3-8b72-dccb39400350"
+      },
+      "144e7f7a-8b50-4209-890a-48220b2f1175": {
+        "type_definition": "3f7e9d20-14d6-4ad3-8072-dccb3940037c"
+      },
+      "229f1762-b345-460d-ae8c-433bc421175d": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "2a9fec68-b557-4205-ae8c-4334c62be159": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "34286919-ae62-4457-814d-cec2f3487d17": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "3c81f440-5599-46ea-9707-8dd8b5524caf": {
+        "type_definition": "7d75795e-beae-433e-84d5-aa243a026b16"
+      },
+      "67af0a11-e54e-4c7f-8fbe-93982fe71528": {
+        "type_definition": "5ea5ee82-c35c-4e8b-98ed-088de6826ac7"
+      },
+      "862b4fec-0e29-419d-a1dc-4e2d88321477": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      },
+      "c14c7fa7-b14c-4955-ac3c-97bc39d548c1": {
+        "type_definition": "a6924ef5-1107-4b36-ae38-f0914257eda9"
+      }
+    }
+  },
+  "non_graph": null,
+  "scene": {
+    "buttons": [],
+    "edges": [
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "b829b1b0-9f2e-4219-b1c3-f2cc256e9d08",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "67af0a11-e54e-4c7f-8fbe-93982fe71528",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "5ea5ee82-c35c-4e8b-98ed-088de6826ac7",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "4808c642-ab81-44bc-b882-2cf485917814",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "144e7f7a-8b50-4209-890a-48220b2f1175",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "3f7e9d20-14d6-4ad3-8072-dccb3940037c",
+        "target_port_id": null
+      },
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "164eceda-fe04-4b75-b5e6-e6807cd48f56",
+        "kind": {
+          "Relationship": "typeOf"
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "0f666605-5861-46df-8110-f8fe05b5cd20",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "3f899d20-14d6-46d3-8b72-dccb39400350",
+        "target_port_id": null
+      }
+    ],
+    "nodes": [
+      {
+        "buttons": [
+          {
+            "button_type": "Expand",
+            "position": null,
+            "size": null
+          }
+        ],
+        "children": [
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "823e66f3-e352-4d63-85d6-4524b64a4137/doc/0",
+                    "source": "Owned",
+                    "text": "/* Calculate optimal extraction time based on brew"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "823e66f3-e352-4d63-85d6-4524b64a4137/doc/1",
+                    "source": "Owned",
+                    "text": "   parameters. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "05261b94-954f-45e8-8852-c4c0e8667b8e",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewTemp",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» brewTemp\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "538728cb-bb5c-4598-8458-d1b3378eb7b7",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewPressure",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» brewPressure",
+                    "visual_kind": "Generic"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "154d2bf3-5a49-4dc2-b92a-4766b20e4151",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "time",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» time",
+                    "visual_kind": "Generic"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "862b4fec-0e29-419d-a1dc-4e2d88321477",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "time",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» time\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "76ac8df5-d66c-4593-8e4a-bde57f069487",
+              "element_kind": "CalculationDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "ExtractionTime",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«calc def»",
+              "tags": [],
+              "tooltip": "«calc def» ExtractionTime\nhierarchy: Calculation",
+              "visual_kind": "Calculation"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "3c81f440-5599-46ea-9707-8dd8b5524caf",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "drinkType",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» drinkType\ntype: DrinkType",
+                    "visual_kind": "Generic"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "6de63d81-4ee1-4959-966c-caab517daf0c",
+              "element_kind": "CalculationDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "WaterVolume",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«calc def»",
+              "tags": [],
+              "tooltip": "«calc def» WaterVolume\nhierarchy: Calculation",
+              "visual_kind": "Calculation"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "835a4db8-e611-46e6-b1c2-2a5ac7c206e5/doc/0",
+                    "source": "Owned",
+                    "text": "/* Water temperature must be between 90 and 96"
+                  }
+                },
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "835a4db8-e611-46e6-b1c2-2a5ac7c206e5/doc/1",
+                    "source": "Owned",
+                    "text": "   degrees Celsius. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "c14c7fa7-b14c-4955-ac3c-97bc39d548c1",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "temp",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» temp\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "3f899d20-14d6-46d3-8b72-dccb39400350",
+              "element_kind": "ConstraintDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "BrewTempConstraint",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«constraint def»",
+              "tags": [],
+              "tooltip": "«constraint def» BrewTempConstraint\nhierarchy: ConstraintCheck",
+              "visual_kind": "Constraint"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Text": {
+                    "compartment": "Documentation",
+                    "element_id": "83ef4db8-e611-42e6-9ec2-2a5ac7c206b1/doc/0",
+                    "source": "Owned",
+                    "text": "/* Total brew cycle must take less than 60 seconds. */"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "34286919-ae62-4457-814d-cec2f3487d17",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "totalTime",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» totalTime\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "3f7e9d20-14d6-4ad3-8072-dccb3940037c",
+              "element_kind": "ConstraintDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "BrewTimeConstraint",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«constraint def»",
+              "tags": [],
+              "tooltip": "«constraint def» BrewTimeConstraint\nhierarchy: ConstraintCheck",
+              "visual_kind": "Constraint"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "2a9fec68-b557-4205-ae8c-4334c62be159",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "actualSize",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» actualSize\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "229f1762-b345-460d-ae8c-433bc421175d",
+                    "element_kind": "ReferenceUsage",
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "targetSize",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«ref»",
+                    "tags": [],
+                    "tooltip": "«ref» targetSize\ntype: Real",
+                    "visual_kind": "Generic"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "5ea5ee82-c35c-4e8b-98ed-088de6826ac7",
+              "element_kind": "ConstraintDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "GrindConsistencyConstraint",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«constraint def»",
+              "tags": [],
+              "tooltip": "«constraint def» GrindConsistencyConstraint\nhierarchy: ConstraintCheck",
+              "visual_kind": "Constraint"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Node": {
+                    "buttons": [
+                      {
+                        "button_type": "Expand",
+                        "position": null,
+                        "size": null
+                      }
+                    ],
+                    "children": [
+                      {
+                        "Node": {
+                          "buttons": [],
+                          "children": [],
+                          "diagnostic_severity": null,
+                          "element_id": "5cdbaef0-b4e6-4f45-9498-b5d080e6adf5",
+                          "element_kind": "ReferenceUsage",
+                          "expanded": null,
+                          "header_style": "Normal",
+                          "layout": "Free",
+                          "name": "temp",
+                          "node_kind": "Usage",
+                          "ports": [],
+                          "position": null,
+                          "sequence_layout": null,
+                          "size": null,
+                          "solver_status": null,
+                          "stereotype": "«ref»",
+                          "tags": [],
+                          "tooltip": "«ref» temp",
+                          "visual_kind": "Generic"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "0f666605-5861-46df-8110-f8fe05b5cd20",
+                    "element_kind": "AssertConstraintUsage",
+                    "expanded": true,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewTempOk",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«assert»",
+                    "tags": [],
+                    "tooltip": "«assert» brewTempOk\ntype: BrewTempConstraint\nhierarchy: assertedConstraintChecks",
+                    "visual_kind": "Constraint"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [
+                      {
+                        "button_type": "Expand",
+                        "position": null,
+                        "size": null
+                      }
+                    ],
+                    "children": [
+                      {
+                        "Node": {
+                          "buttons": [],
+                          "children": [],
+                          "diagnostic_severity": null,
+                          "element_id": "10520109-f80a-48ce-9b86-dac0e20233e4",
+                          "element_kind": "ReferenceUsage",
+                          "expanded": null,
+                          "header_style": "Normal",
+                          "layout": "Free",
+                          "name": "totalTime",
+                          "node_kind": "Usage",
+                          "ports": [],
+                          "position": null,
+                          "sequence_layout": null,
+                          "size": null,
+                          "solver_status": null,
+                          "stereotype": "«ref»",
+                          "tags": [],
+                          "tooltip": "«ref» totalTime",
+                          "visual_kind": "Generic"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "144e7f7a-8b50-4209-890a-48220b2f1175",
+                    "element_kind": "AssertConstraintUsage",
+                    "expanded": true,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "brewTimeFast",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«assert»",
+                    "tags": [],
+                    "tooltip": "«assert» brewTimeFast\ntype: BrewTimeConstraint\nhierarchy: assertedConstraintChecks",
+                    "visual_kind": "Constraint"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [
+                      {
+                        "button_type": "Expand",
+                        "position": null,
+                        "size": null
+                      }
+                    ],
+                    "children": [
+                      {
+                        "Node": {
+                          "buttons": [],
+                          "children": [],
+                          "diagnostic_severity": null,
+                          "element_id": "0ae2b5fb-80c5-4649-adbc-9fccec6f577e",
+                          "element_kind": "ReferenceUsage",
+                          "expanded": null,
+                          "header_style": "Normal",
+                          "layout": "Free",
+                          "name": "actualSize",
+                          "node_kind": "Usage",
+                          "ports": [],
+                          "position": null,
+                          "sequence_layout": null,
+                          "size": null,
+                          "solver_status": null,
+                          "stereotype": "«ref»",
+                          "tags": [],
+                          "tooltip": "«ref» actualSize",
+                          "visual_kind": "Generic"
+                        }
+                      },
+                      {
+                        "Node": {
+                          "buttons": [],
+                          "children": [],
+                          "diagnostic_severity": null,
+                          "element_id": "0ae286fd-8aeb-4a41-ada7-99d21a735f7e",
+                          "element_kind": "ReferenceUsage",
+                          "expanded": null,
+                          "header_style": "Normal",
+                          "layout": "Free",
+                          "name": "targetSize",
+                          "node_kind": "Usage",
+                          "ports": [],
+                          "position": null,
+                          "sequence_layout": null,
+                          "size": null,
+                          "solver_status": null,
+                          "stereotype": "«ref»",
+                          "tags": [],
+                          "tooltip": "«ref» targetSize",
+                          "visual_kind": "Generic"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "67af0a11-e54e-4c7f-8fbe-93982fe71528",
+                    "element_kind": "AssertConstraintUsage",
+                    "expanded": true,
+                    "header_style": "Normal",
+                    "layout": "Free",
+                    "name": "grindOk",
+                    "node_kind": "Usage",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«assert»",
+                    "tags": [],
+                    "tooltip": "«assert» grindOk\ntype: GrindConsistencyConstraint\nhierarchy: assertedConstraintChecks",
+                    "visual_kind": "Constraint"
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "226fa31a-f647-4dce-b2d0-f3a932f91047",
+              "element_kind": "PartDefinition",
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "ConstrainedCoffeeMachine",
+              "node_kind": "Definition",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "«part def»",
+              "tags": [],
+              "tooltip": "«part def» ConstrainedCoffeeMachine\nhierarchy: Part",
+              "visual_kind": "Part"
+            }
+          }
+        ],
+        "diagnostic_severity": null,
+        "element_id": "08543877-7193-4c6f-91b2-89a82b7883fc",
+        "element_kind": "Package",
+        "expanded": true,
+        "header_style": "Normal",
+        "layout": "Free",
+        "name": "Calculations",
+        "node_kind": "Neutral",
+        "ports": [],
+        "position": null,
+        "sequence_layout": null,
+        "size": null,
+        "solver_status": null,
+        "stereotype": "«package»",
+        "tags": [],
+        "tooltip": "«package» Calculations",
+        "visual_kind": "Package"
+      }
+    ],
+    "view_type": "General"
+  },
+  "text_map": {
+    "spans": {
+      "05261b94-954f-45e8-8852-c4c0e8667b8e": {
+        "col": 8,
+        "end": 450,
+        "file": "calculations.sysml",
+        "line": 12,
+        "start": 431
+      },
+      "08543877-7193-4c6f-91b2-89a82b7883fc": {
+        "col": 0,
+        "end": 2070,
+        "file": "calculations.sysml",
+        "line": 4,
+        "start": 128
+      },
+      "0ae286fd-8aeb-4a41-ada7-99d21a735f7e": {
+        "col": 12,
+        "end": 2052,
+        "file": "calculations.sysml",
+        "line": 59,
+        "start": 2032
+      },
+      "0ae2b5fb-80c5-4649-adbc-9fccec6f577e": {
+        "col": 12,
+        "end": 2019,
+        "file": "calculations.sysml",
+        "line": 58,
+        "start": 1985
+      },
+      "0f666605-5861-46df-8110-f8fe05b5cd20": {
+        "col": 8,
+        "end": 1782,
+        "file": "calculations.sysml",
+        "line": 49,
+        "start": 1681
+      },
+      "10520109-f80a-48ce-9b86-dac0e20233e4": {
+        "col": 12,
+        "end": 1878,
+        "file": "calculations.sysml",
+        "line": 54,
+        "start": 1858
+      },
+      "144e7f7a-8b50-4209-890a-48220b2f1175": {
+        "col": 8,
+        "end": 1906,
+        "file": "calculations.sysml",
+        "line": 53,
+        "start": 1792
+      },
+      "154d2bf3-5a49-4dc2-b92a-4766b20e4151": {
+        "col": 15,
+        "end": 536,
+        "file": "calculations.sysml",
+        "line": 14,
+        "start": 532
+      },
+      "164eceda-fe04-4b75-b5e6-e6807cd48f56": {
+        "col": 39,
+        "end": 1730,
+        "file": "calculations.sysml",
+        "line": 49,
+        "start": 1712
+      },
+      "226fa31a-f647-4dce-b2d0-f3a932f91047": {
+        "col": 4,
+        "end": 2068,
+        "file": "calculations.sysml",
+        "line": 48,
+        "start": 1620
+      },
+      "229f1762-b345-460d-ae8c-433bc421175d": {
+        "col": 8,
+        "end": 1512,
+        "file": "calculations.sysml",
+        "line": 43,
+        "start": 1491
+      },
+      "2a9fec68-b557-4205-ae8c-4334c62be159": {
+        "col": 8,
+        "end": 1482,
+        "file": "calculations.sysml",
+        "line": 42,
+        "start": 1461
+      },
+      "34286919-ae62-4457-814d-cec2f3487d17": {
+        "col": 8,
+        "end": 1323,
+        "file": "calculations.sysml",
+        "line": 36,
+        "start": 1303
+      },
+      "3c81f440-5599-46ea-9707-8dd8b5524caf": {
+        "col": 8,
+        "end": 823,
+        "file": "calculations.sysml",
+        "line": 22,
+        "start": 798
+      },
+      "3f7e9d20-14d6-4ad3-8072-dccb3940037c": {
+        "col": 4,
+        "end": 1354,
+        "file": "calculations.sysml",
+        "line": 34,
+        "start": 1192
+      },
+      "3f899d20-14d6-46d3-8b72-dccb39400350": {
+        "col": 4,
+        "end": 1124,
+        "file": "calculations.sysml",
+        "line": 27,
+        "start": 942
+      },
+      "4808c642-ab81-44bc-b882-2cf485917814": {
+        "col": 41,
+        "end": 1843,
+        "file": "calculations.sysml",
+        "line": 53,
+        "start": 1825
+      },
+      "538728cb-bb5c-4598-8458-d1b3378eb7b7": {
+        "col": 8,
+        "end": 499,
+        "file": "calculations.sysml",
+        "line": 13,
+        "start": 484
+      },
+      "5cdbaef0-b4e6-4f45-9498-b5d080e6adf5": {
+        "col": 12,
+        "end": 1772,
+        "file": "calculations.sysml",
+        "line": 50,
+        "start": 1745
+      },
+      "5ea5ee82-c35c-4e8b-98ed-088de6826ac7": {
+        "col": 4,
+        "end": 1562,
+        "file": "calculations.sysml",
+        "line": 41,
+        "start": 1409
+      },
+      "67af0a11-e54e-4c7f-8fbe-93982fe71528": {
+        "col": 8,
+        "end": 2062,
+        "file": "calculations.sysml",
+        "line": 57,
+        "start": 1916
+      },
+      "6de63d81-4ee1-4959-966c-caab517daf0c": {
+        "col": 4,
+        "end": 878,
+        "file": "calculations.sysml",
+        "line": 21,
+        "start": 767
+      },
+      "76ac8df5-d66c-4593-8e4a-bde57f069487": {
+        "col": 4,
+        "end": 703,
+        "file": "calculations.sysml",
+        "line": 10,
+        "start": 319
+      },
+      "862b4fec-0e29-419d-a1dc-4e2d88321477": {
+        "col": 20,
+        "end": 697,
+        "file": "calculations.sysml",
+        "line": 14,
+        "start": 537
+      },
+      "b829b1b0-9f2e-4219-b1c3-f2cc256e9d08": {
+        "col": 36,
+        "end": 1970,
+        "file": "calculations.sysml",
+        "line": 57,
+        "start": 1944
+      },
+      "c14c7fa7-b14c-4955-ac3c-97bc39d548c1": {
+        "col": 8,
+        "end": 1080,
+        "file": "calculations.sysml",
+        "line": 29,
+        "start": 1065
+      }
+    }
+  },
+  "tokens": {
+    "categories": {
+      "AcceptAction": "action",
+      "Action": "action",
+      "Actor": "node_fallback",
+      "Allocation": "allocation",
+      "AnalysisCase": "usecase",
+      "Attribute": "attribute",
+      "Calculation": "action",
+      "Comment": "comment",
+      "Concern": "requirement",
+      "Connection": "block",
+      "Constraint": "constraint",
+      "DecisionNode": "node_fallback",
+      "Enumeration": "enumeration",
+      "FinalNode": "node_fallback",
+      "Flow": "flow",
+      "ForkNode": "node_fallback",
+      "Generic": "node_fallback",
+      "InitialNode": "node_fallback",
+      "Interface": "interface",
+      "Item": "item",
+      "JoinNode": "node_fallback",
+      "Lifeline": "node_fallback",
+      "MergeNode": "node_fallback",
+      "Metadata": "metadata",
+      "Occurrence": "occurrence",
+      "Package": "package",
+      "Part": "block",
+      "Port": "node_fallback",
+      "Rendering": "block",
+      "Requirement": "requirement",
+      "SendAction": "action",
+      "SqProxy": "node_fallback",
+      "State": "state",
+      "TerminateNode": "node_fallback",
+      "UseCase": "usecase",
+      "VerificationCase": "requirement",
+      "View": "view",
+      "Viewpoint": "view"
+    },
+    "edge_styles": {
+      "allocate": {
+        "arrowhead": "Open",
+        "label": "«allocate»",
+        "line_style": "Dashed"
+      },
+      "annotation": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "assert": {
+        "arrowhead": "Open",
+        "label": "«assert»",
+        "line_style": "Dashed"
+      },
+      "assume": {
+        "arrowhead": "Open",
+        "label": "«assume»",
+        "line_style": "Dashed"
+      },
+      "binding": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "composition": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "connection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "dependency": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "derive": {
+        "arrowhead": "Open",
+        "label": "«deriveReqt»",
+        "line_style": "Dashed"
+      },
+      "eventOccurrence": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "exhibit": {
+        "arrowhead": "Open",
+        "label": "«exhibit»",
+        "line_style": "Dashed"
+      },
+      "expose": {
+        "arrowhead": "Open",
+        "label": "«expose»",
+        "line_style": "Dashed"
+      },
+      "featureMembership": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flowOnConnection": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "frame": {
+        "arrowhead": "Open",
+        "label": "«frame»",
+        "line_style": "Dashed"
+      },
+      "import": {
+        "arrowhead": "Open",
+        "label": "«import»",
+        "line_style": "Dashed"
+      },
+      "include": {
+        "arrowhead": "Open",
+        "label": "«include»",
+        "line_style": "Dashed"
+      },
+      "interfaceConnection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "membership": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "message": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "owning": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "parameterLink": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "perform": {
+        "arrowhead": "Open",
+        "label": "«perform»",
+        "line_style": "Dashed"
+      },
+      "portion": {
+        "arrowhead": "Open",
+        "label": "«portion»",
+        "line_style": "Dashed"
+      },
+      "redefine": {
+        "arrowhead": "Hollow",
+        "label": "«redefines»",
+        "line_style": "Solid"
+      },
+      "reference": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "refine": {
+        "arrowhead": "Open",
+        "label": "«refine»",
+        "line_style": "Dashed"
+      },
+      "require": {
+        "arrowhead": "Open",
+        "label": "«require»",
+        "line_style": "Dashed"
+      },
+      "satisfy": {
+        "arrowhead": "Open",
+        "label": "«satisfy»",
+        "line_style": "Solid"
+      },
+      "specialize": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "subsetting": {
+        "arrowhead": "Open",
+        "label": "«subsets»",
+        "line_style": "Dotted"
+      },
+      "succession": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "successionFlow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "trace": {
+        "arrowhead": "Open",
+        "label": "«trace»",
+        "line_style": "Dashed"
+      },
+      "transition": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "typeOf": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "verify": {
+        "arrowhead": "Open",
+        "label": "«verify»",
+        "line_style": "Solid"
+      }
+    },
+    "palette": {
+      "action": {
+        "fill": "oklch(29% 0.02 290)",
+        "header": "oklch(35% 0.05 290)",
+        "stroke": "oklch(62% 0.10 290)"
+      },
+      "actor_stroke": "oklch(80% 0.008 70)",
+      "allocation": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "attribute": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "bg": "oklch(24% 0.014 55)",
+      "block": {
+        "fill": "oklch(29% 0.02 250)",
+        "header": "oklch(35% 0.05 250)",
+        "stroke": "oklch(62% 0.10 250)"
+      },
+      "body_fill": "oklch(27% 0.012 55)",
+      "comment": {
+        "fill": "oklch(30% 0.012 60)",
+        "header": null,
+        "stroke": "oklch(55% 0.014 62)"
+      },
+      "compartment_text": "oklch(78% 0.014 70)",
+      "constraint": {
+        "fill": "oklch(30% 0.02 145)",
+        "header": "oklch(35% 0.05 145)",
+        "stroke": "oklch(62% 0.09 145)"
+      },
+      "control_fill": "oklch(85% 0.008 70)",
+      "control_stroke": "oklch(85% 0.008 70)",
+      "edge_label_bg": "oklch(24% 0.014 55 / 0.85)",
+      "enumeration": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "flow": {
+        "fill": "oklch(29% 0.02 315)",
+        "header": "oklch(35% 0.045 315)",
+        "stroke": "oklch(60% 0.07 315)"
+      },
+      "grid_major": "oklch(30% 0.014 55)",
+      "grid_minor": "oklch(27% 0.013 55)",
+      "interface": {
+        "fill": "oklch(29% 0.02 210)",
+        "header": "oklch(35% 0.045 210)",
+        "stroke": "oklch(62% 0.08 210)"
+      },
+      "item": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "lifeline_fill": "oklch(28% 0.012 230)",
+      "lifeline_stroke": "oklch(58% 0.06 230)",
+      "link": {
+        "connection": "oklch(55% 0.06 210)",
+        "dependency": "oklch(52% 0.014 60)",
+        "derive": "oklch(52% 0.06 340)",
+        "flow": "oklch(55% 0.06 315)",
+        "ownership": "oklch(52% 0.014 60)",
+        "req": "oklch(55% 0.07 340)",
+        "specialization": "oklch(52% 0.014 60)",
+        "succession": "oklch(52% 0.014 60)",
+        "typing": "oklch(52% 0.014 60)",
+        "verify": "oklch(55% 0.07 340)"
+      },
+      "metadata": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "muted": "oklch(66% 0.016 68)",
+      "node_fallback": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "occurrence": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "package": {
+        "fill": "oklch(28% 0.010 60)",
+        "header": "oklch(33% 0.010 60)",
+        "stroke": "oklch(50% 0.012 60)"
+      },
+      "port": {
+        "in_": "oklch(62% 0.09 155)",
+        "inout": "oklch(60% 0.07 210)",
+        "out": "oklch(64% 0.11 25)"
+      },
+      "requirement": {
+        "fill": "oklch(29% 0.02 340)",
+        "header": "oklch(35% 0.05 340)",
+        "stroke": "oklch(62% 0.10 340)"
+      },
+      "select": "oklch(75% 0.13 65)",
+      "sev": {
+        "error": "oklch(60% 0.15 25)",
+        "info": "oklch(58% 0.02 60)",
+        "warning": "oklch(68% 0.10 100)"
+      },
+      "sim": {
+        "active": "oklch(75% 0.14 65)",
+        "active_glow": "oklch(75% 0.14 65 / 0.35)",
+        "completed": "oklch(60% 0.11 150)",
+        "inactive_opacity": 0.45,
+        "transition": "oklch(70% 0.13 65)"
+      },
+      "state": {
+        "fill": "oklch(30% 0.02 185)",
+        "header": "oklch(35% 0.05 185)",
+        "stroke": "oklch(62% 0.09 185)"
+      },
+      "text": "oklch(95.5% 0.008 75)",
+      "usecase": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "verdict": {
+        "error": "oklch(33% 0.012 55)",
+        "fail": "oklch(52% 0.16 25)",
+        "inconclusive": "oklch(55% 0.014 60)",
+        "pass": "oklch(55% 0.10 150)"
+      },
+      "view": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      }
+    },
+    "shapes": {
+      "AcceptAction": "HourglassPentagon",
+      "Action": "RoundedRect",
+      "Actor": "Rect",
+      "Allocation": "Rect",
+      "AnalysisCase": "Rect",
+      "Attribute": "Rect",
+      "Calculation": "RoundedRect",
+      "Comment": "NoteRect",
+      "Concern": "Rect",
+      "Connection": "Rect",
+      "Constraint": "RoundedRect",
+      "DecisionNode": "Diamond",
+      "Enumeration": "Rect",
+      "FinalNode": "BullseyeCircle",
+      "Flow": "Rect",
+      "ForkNode": "HBar",
+      "Generic": "Rect",
+      "InitialNode": "FilledCircle",
+      "Interface": "Rect",
+      "Item": "Rect",
+      "JoinNode": "HBar",
+      "Lifeline": "Rect",
+      "MergeNode": "Diamond",
+      "Metadata": "DashedRect",
+      "Occurrence": "Rect",
+      "Package": "Rect",
+      "Part": "Rect",
+      "Port": "Rect",
+      "Rendering": "Rect",
+      "Requirement": "Rect",
+      "SendAction": "Pentagon",
+      "SqProxy": "FilledCircle",
+      "State": "RoundedRect",
+      "TerminateNode": "CrossCircle",
+      "UseCase": "Ellipse",
+      "VerificationCase": "Rect",
+      "View": "Rect",
+      "Viewpoint": "Rect"
+    },
+    "typography": {
+      "compartment_font_size_px": 11.0,
+      "compartment_line_stride_px": 16.0,
+      "label_font_size_px": 12.0
+    }
+  }
+}

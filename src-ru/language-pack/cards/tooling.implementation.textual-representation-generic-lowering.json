@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1",
+  "id": "tooling.implementation.textual-representation-generic-lowering",
+  "title": "TextualRepresentation lowers to a generic ReferenceUsage",
+  "language": "Tooling",
+  "category": [
+    "implementation"
+  ],
+  "summary": "A KerML TextualRepresentation annotating element (a `rep` with a `language` string and a body) parses cleanly, but the tree-sitter lowering produces a generic ReferenceUsage rather than a distinct TextualRepresentation element, so the representation's language and body are not modelled as such. This is an implementation limitation, not a language restriction — the concept exists in the grammar.",
+  "keywords": [
+    "textual-representation",
+    "tooling",
+    "implementation",
+    "limitation",
+    "known-gap"
+  ],
+  "aliases": [
+    "TextualRepresentation"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [
+    "tree-sitter.textual-representation-generic-lowering"
+  ],
+  "related_cards": [
+    "sysml.structure.reference-usage"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

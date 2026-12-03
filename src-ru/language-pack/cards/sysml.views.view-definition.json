@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.views.view-definition",
+  "title": "View Definition",
+  "language": "SysML",
+  "category": [
+    "views"
+  ],
+  "summary": "A view definition defines a reusable kind of view — a rendered projection of the model for a stakeholder, governed by a viewpoint. View usages instantiate it.",
+  "keywords": [
+    "view",
+    "def",
+    "render",
+    "definition"
+  ],
+  "aliases": [
+    "ViewDefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "ViewDefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.26.7",
+      "anchor": "viewdefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceDefinitionPrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ViewDefKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "ViewDefinitionBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceDefinitionPrefix",
+    "ViewDefKeyword",
+    "DefinitionDeclaration",
+    "ViewDefinitionBody"
+  ],
+  "semantic_types": [
+    "ViewDefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.views.view-definition.positive.basic"
+    ],
+    "negative": [
+      "sysml.views.view-definition.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "ViewDefinition",
+    "authority": "SysML",
+    "supertypes": [
+      "PartDefinition"
+    ],
+    "shacl_shape": "ViewDefinitionShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRendering",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "satisfiedViewpoint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ViewpointUsage"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      },
+      {
+        "name": "viewCondition",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Expression"
+      },
+      {
+        "name": "viewRendering",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#ViewDefinition",
+      "references/sysmlv2/SysML-shapes.ttl#ViewDefinitionShape"
+    ]
+  }
+}

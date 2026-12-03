@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.interface-definition",
+  "title": "Interface Definition",
+  "language": "SysML",
+  "category": [
+    "structure",
+    "connection"
+  ],
+  "summary": "An interface definition defines a reusable kind of connection between ports, coupling their directed features. Interface usages instantiate it between specific ports.",
+  "keywords": [
+    "interface",
+    "def",
+    "port",
+    "definition"
+  ],
+  "aliases": [
+    "InterfaceDefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "InterfaceDefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.14.2",
+      "anchor": "interfacedefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceDefinitionPrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "InterfaceDefKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "InterfaceBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceDefinitionPrefix",
+    "InterfaceDefKeyword",
+    "DefinitionDeclaration",
+    "InterfaceBody"
+  ],
+  "semantic_types": [
+    "InterfaceDefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.interface-definition.positive.basic"
+    ],
+    "negative": [
+      "sysml.structure.interface-definition.negative.unresolved-specialization"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "InterfaceDefinition",
+    "authority": "SysML",
+    "supertypes": [
+      "ConnectionDefinition"
+    ],
+    "shacl_shape": "InterfaceDefinitionShape",
+    "properties": [
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRendering",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#InterfaceDefinition",
+      "references/sysmlv2/SysML-shapes.ttl#InterfaceDefinitionShape"
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.requirements.requirement-definition",
+  "title": "Requirement Definition",
+  "language": "SysML",
+  "category": [
+    "requirements"
+  ],
+  "summary": "A requirement definition states a condition a system must meet, over a subject and optional constraints. A requirement has at most one subject.",
+  "keywords": [
+    "requirement",
+    "subject",
+    "constraint",
+    "definition"
+  ],
+  "aliases": [
+    "RequirementDefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "RequirementDefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.21.8",
+      "anchor": "requirementdefinition",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceDefinitionPrefix"
+      },
+      {
+        "op": "rule-ref",
+        "name": "RequirementDefKeyword"
+      },
+      {
+        "op": "rule-ref",
+        "name": "DefinitionDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "RequirementBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceDefinitionPrefix",
+    "RequirementDefKeyword",
+    "DefinitionDeclaration",
+    "RequirementBody"
+  ],
+  "semantic_types": [
+    "RequirementDefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.requirements.requirement-definition.positive.subject"
+    ],
+    "negative": [
+      "sysml.requirements.requirement-definition.negative.two-subjects"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "validated",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.requirement-check"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "RequirementDefinition",
+    "authority": "SysML",
+    "supertypes": [
+      "ConstraintDefinition"
+    ],
+    "shacl_shape": "RequirementDefinitionShape",
+    "properties": [
+      {
+        "name": "actorParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "assumedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "framedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "ownedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "ownedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "ownedRendering",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RenderingUsage"
+      },
+      {
+        "name": "ownedRequirement",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "RequirementUsage"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "reqId",
+        "multiplicity": "0..1",
+        "kind": "any"
+      },
+      {
+        "name": "requiredConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "stakeholderParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "subjectParameter",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "text",
+        "multiplicity": "0..*",
+        "kind": "any"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#RequirementDefinition",
+      "references/sysmlv2/SysML-shapes.ttl#RequirementDefinitionShape"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.library.tail",
+  "title": "tail (Sequence Function)",
+  "language": "KerML",
+  "category": [
+    "library"
+  ],
+  "summary": "The Kernel sequence function returning every element of an ordered collection except the first — the complement of `head`, used for recursive traversal.",
+  "keywords": [
+    "tail",
+    "library",
+    "kerml",
+    "rest",
+    "remainder",
+    "ordered",
+    "sequence",
+    "(sequence",
+    "function)"
+  ],
+  "aliases": [
+    "tail"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "9.4.14",
+      "anchor": "sequence-functions",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "kerml.library.head"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Kernel Libraries/Kernel Function Library/SequenceFunctions.kerml",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "927237bb8156b6e8c9a6c3444999d7da98b58af00d7d2a63c487c9260165265e",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

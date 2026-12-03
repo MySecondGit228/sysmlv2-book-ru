@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.intersecting",
+  "title": "Intersecting",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An intersecting relationship (`intersects`) makes a type the intersection of the listed types — its instances are those common to all intersected types. Lowers to a distinct Intersecting relationship owned by the declaring type.",
+  "keywords": [
+    "intersects",
+    "intersection",
+    "intersecting"
+  ],
+  "aliases": [
+    "Intersecting"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "Intersecting"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.3.1.7",
+      "anchor": "intersecting",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "choice",
+    "items": [
+      {
+        "op": "assignment",
+        "feature": "intersectingType",
+        "operator": "=",
+        "item": {
+          "op": "cross-ref",
+          "name": "Type"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelatedElement",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "OwnedFeatureChain"
+        }
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "Type",
+    "OwnedFeatureChain"
+  ],
+  "semantic_types": [
+    "Intersecting"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.intersecting.positive.intersects"
+    ],
+    "negative": [
+      "kerml.structure.intersecting.negative.unresolved-intersected"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "Intersecting",
+    "authority": "KerML",
+    "supertypes": [
+      "Relationship"
+    ],
+    "shacl_shape": "IntersectingShape",
+    "properties": [
+      {
+        "name": "intersectingType",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#Intersecting",
+      "references/sysmlv2/KerML-shapes.ttl#IntersectingShape"
+    ]
+  }
+}

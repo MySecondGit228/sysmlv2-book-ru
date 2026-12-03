@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.requirements.satisfaction",
+  "title": "Requirement Satisfaction",
+  "language": "SysML",
+  "category": [
+    "requirements"
+  ],
+  "summary": "A satisfy relationship asserts that a subject element meets a requirement. It links the satisfying element to the requirement it fulfils.",
+  "keywords": [
+    "satisfy",
+    "requirement",
+    "by",
+    "assert",
+    "not",
+    "satisfaction"
+  ],
+  "aliases": [
+    "SatisfyRequirementUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "SatisfyRequirementUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.21.10",
+      "anchor": "satisfyrequirementusage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "OccurrenceUsagePrefix"
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "keyword",
+          "value": "assert"
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "isNegated",
+          "operator": "?=",
+          "item": {
+            "op": "keyword",
+            "value": "not"
+          }
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "satisfy"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "assignment",
+                "feature": "ownedRelationship",
+                "operator": "+=",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "OwnedReferenceSubsetting"
+                }
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "FeatureSpecializationPart"
+                }
+              }
+            ]
+          },
+          {
+            "op": "sequence",
+            "items": [
+              {
+                "op": "rule-ref",
+                "name": "RequirementUsageKeyword"
+              },
+              {
+                "op": "optional",
+                "item": {
+                  "op": "rule-ref",
+                  "name": "UsageDeclaration"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "rule-ref",
+          "name": "ValuePart"
+        }
+      },
+      {
+        "op": "optional",
+        "item": {
+          "op": "sequence",
+          "items": [
+            {
+              "op": "keyword",
+              "value": "by"
+            },
+            {
+              "op": "assignment",
+              "feature": "ownedRelationship",
+              "operator": "+=",
+              "item": {
+                "op": "rule-ref",
+                "name": "SatisfactionSubjectMember"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "RequirementBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "OccurrenceUsagePrefix",
+    "OwnedReferenceSubsetting",
+    "FeatureSpecializationPart",
+    "RequirementUsageKeyword",
+    "UsageDeclaration",
+    "ValuePart",
+    "SatisfactionSubjectMember",
+    "RequirementBody"
+  ],
+  "semantic_types": [
+    "SatisfyRequirementUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.requirements.satisfaction.positive.satisfy"
+    ],
+    "negative": [
+      "sysml.requirements.satisfaction.negative.malformed-satisfy"
+    ],
+    "composed": [
+      "sysml.requirements.satisfaction.composed.cross-file"
+    ]
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "SatisfyRequirementUsage",
+    "authority": "SysML",
+    "supertypes": [
+      "AssertConstraintUsage",
+      "RequirementUsage"
+    ],
+    "shacl_shape": "SatisfyRequirementUsageShape",
+    "properties": [
+      {
+        "name": "actorParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "assumedConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "directedUsage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "framedConcern",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConcernUsage"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isIndividual",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "isVariation",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "reqId",
+        "multiplicity": "0..1",
+        "kind": "any"
+      },
+      {
+        "name": "requiredConstraint",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "ConstraintUsage"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "stakeholderParameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "PartUsage"
+      },
+      {
+        "name": "subjectParameter",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "text",
+        "multiplicity": "0..*",
+        "kind": "any"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "usage",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variant",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Usage"
+      },
+      {
+        "name": "variantMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "VariantMembership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#SatisfyRequirementUsage",
+      "references/sysmlv2/SysML-shapes.ttl#SatisfyRequirementUsageShape"
+    ]
+  }
+}

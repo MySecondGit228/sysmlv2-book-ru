@@ -1,8 +1,8 @@
-name: Deploy the book to GitHub Pages
+name: Deploy the bilingual book to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, localization/ru]
   workflow_dispatch:
 
 # Least privilege: the build job only reads the repo. The deploy job gets the
@@ -17,15 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # configure-pages needs pages: write to turn Pages on for the first time.
-    # Without enablement the very first run fails with "Get Pages site failed"
-    # until somebody enables Pages by hand.
     permissions:
       contents: read
       pages: write
     env:
-      # book.toml declares [preprocessor.tabs], so mdbook-tabs must be present
-      # or the build fails rather than silently dropping the tab blocks.
       MDBOOK_VERSION: '0.5.2'
       MDBOOK_TABS_VERSION: '0.3.4'
     steps:
@@ -43,10 +38,17 @@ jobs:
           command -v mdbook      || cargo install mdbook      --version "${MDBOOK_VERSION}" --locked
           command -v mdbook-tabs || cargo install mdbook-tabs --version "${MDBOOK_TABS_VERSION}" --locked
 
-      - name: Build
-        # create-missing = false in book.toml, so a broken SUMMARY.md entry
-        # fails here instead of quietly producing a stub page.
-        run: mdbook build
+      - name: Build both editions
+        run: |
+          set -euo pipefail
+          # Build English edition
+          mdbook build
+          # Build Russian edition (workaround: mdBook 0.5.x lacks --config)
+          cp book.toml book.toml.en.bak
+          cp book-ru.toml book.toml
+          mdbook build
+          cp book.toml.en.bak book.toml
+          rm book.toml.en.bak
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
         with:

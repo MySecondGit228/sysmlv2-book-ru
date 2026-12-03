@@ -1,0 +1,259 @@
+{
+  "raw_rows": 725,
+  "unique_names": 650,
+  "cross_grammar_shared": 73,
+  "merge_count": 51,
+  "split_count": 22,
+  "cards_from_shared": 95,
+  "split_set": [
+    "AnnotatingElement",
+    "ConnectorEnd",
+    "ExpressionBody",
+    "FeatureDeclaration",
+    "FeatureSpecialization",
+    "FeatureTyping",
+    "FlowDeclaration",
+    "MetadataBody",
+    "MultiplicityRange",
+    "OwnedFeatureTyping",
+    "OwnedMultiplicity",
+    "PackageBody",
+    "PayloadFeature",
+    "PrefixMetadataAnnotation",
+    "PrefixMetadataMember",
+    "Redefines",
+    "RelationshipBody",
+    "ResultExpressionMember",
+    "RootNamespace",
+    "Subsets",
+    "TypedBy",
+    "Typings"
+  ],
+  "split_user_facing": [
+    "FeatureTyping"
+  ],
+  "split_helpers": [
+    "AnnotatingElement",
+    "ConnectorEnd",
+    "ExpressionBody",
+    "FeatureDeclaration",
+    "FeatureSpecialization",
+    "FlowDeclaration",
+    "MetadataBody",
+    "MultiplicityRange",
+    "OwnedFeatureTyping",
+    "OwnedMultiplicity",
+    "PackageBody",
+    "PayloadFeature",
+    "PrefixMetadataAnnotation",
+    "PrefixMetadataMember",
+    "Redefines",
+    "RelationshipBody",
+    "ResultExpressionMember",
+    "RootNamespace",
+    "Subsets",
+    "TypedBy",
+    "Typings"
+  ],
+  "conflicts": [
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "AnnotatingElement",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "ConnectorEnd",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "ExpressionBody",
+      "grammars": [
+        "expressions",
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "FeatureDeclaration",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "FeatureSpecialization",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "FeatureTyping",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "FlowDeclaration",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "MetadataBody",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "MultiplicityRange",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "OwnedFeatureTyping",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "OwnedMultiplicity",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "PackageBody",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "PayloadFeature",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "PrefixMetadataAnnotation",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "PrefixMetadataMember",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "Redefines",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "RelationshipBody",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "ResultExpressionMember",
+      "grammars": [
+        "expressions",
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "RootNamespace",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "Subsets",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "TypedBy",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    },
+    {
+      "kind": "cross-grammar-divergence",
+      "raw_name": "Typings",
+      "grammars": [
+        "kerml",
+        "sysml"
+      ]
+    }
+  ],
+  "reviewed_reclassifications": {
+    "ConnectorEnd": "a connector endpoint fragment (kerml returns Feature, sysml ReferenceUsage); modellers write `connect a to b`, the ends are implicit — folds under connection-usage",
+    "FeatureSpecialization": "the specialization clause of a feature declaration (returns Feature); grammar plumbing collecting typing/subsetting/redefinition, not a written concept",
+    "MultiplicityRange": "the `[m..n]` range sub-production of multiplicity; folds under the multiplicity concept card",
+    "OwnedFeatureTyping": "an Owned* wrapper producing a FeatureTyping; §3.2 aliases Owned* siblings — folds under feature-typing",
+    "OwnedMultiplicity": "an OwningMembership wrapper for a multiplicity; membership plumbing — folds under multiplicity",
+    "PayloadFeature": "the payload fragment of accept/send action nodes; folds under the action-node concepts",
+    "PrefixMetadataAnnotation": "the `#Meta` prefix-annotation fragment (returns Annotation); folds under metadata-usage",
+    "Redefines": "the `:>>`/`redefines` redefinition-clause fragment (returns Feature) producing a Redefinition relationship — folds under specialization",
+    "RootNamespace": "the implicit file-root namespace container, not a modeller-written construct (predecessor-flagged candidate)",
+    "Subsets": "the `:>`/`subsets` subsetting-clause fragment (returns Feature) producing a Subsetting relationship — folds under specialization",
+    "TypedBy": "the `:`/`typed by` typing-clause fragment (returns Feature) that produces a FeatureTyping relationship — folds under feature-typing",
+    "Typings": "a fragment collecting one-or-more typings (returns Feature); the plural syntax plumbing behind feature-typing"
+  },
+  "classification_counts": {
+    "abstract-only": 8,
+    "lexical-helper": 32,
+    "operator": 18,
+    "structural-helper": 451,
+    "user-facing": 141
+  }
+}

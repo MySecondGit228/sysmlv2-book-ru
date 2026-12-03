@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.validation.variant-membership-in-variation",
+  "title": "Variant Membership In Variation",
+  "language": "SysML",
+  "category": [
+    "validation"
+  ],
+  "summary": "A variant must be an owned member of a variation",
+  "keywords": [
+    "variant",
+    "membership",
+    "in",
+    "variation",
+    "variantmembership",
+    "s050",
+    "validation"
+  ],
+  "aliases": [
+    "S050"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "8.3.6.5",
+      "anchor": "variantmembership",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [
+    "VariantMembership"
+  ],
+  "validation_rules": [
+    "S050"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/lang/codegen/src/semantic_rules.toml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "7bd8707c66a517c1ffc652313e5a836b9d44755bc5fdc823742f72a777fe96cd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "VariantMembership",
+    "authority": "SysML",
+    "supertypes": [
+      "OwningMembership"
+    ],
+    "shacl_shape": "VariantMembershipShape",
+    "properties": [
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/SysML-vocab.ttl#VariantMembership",
+      "references/sysmlv2/SysML-shapes.ttl#VariantMembershipShape"
+    ]
+  }
+}

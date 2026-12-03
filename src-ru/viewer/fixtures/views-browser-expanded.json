@@ -1,0 +1,855 @@
+{
+  "frame": {
+    "bottom_left": null,
+    "bottom_right": null,
+    "name": "viewsTree",
+    "top_right": {
+      "text": "expose Views"
+    },
+    "type_name": "StandardViewDefinitions::BrowserView",
+    "view_kind": "Browser"
+  },
+  "interactions": {
+    "entries": {
+      "656f9bde-874c-4ac0-a028-0a0b76abbf3b": {
+        "type_definition": "a1e63d66-116e-4653-97b2-626f33cf1a06"
+      },
+      "678becad-d4aa-4ac6-91e9-af90f4100a4c": {
+        "type_definition": "d31c9b1f-bcce-47a2-b454-67ebee7c846e"
+      },
+      "846709a8-d4a6-4e93-a5f6-df631a03fd5a": {
+        "type_definition": "f0287e12-bcf2-4bd7-9041-57da1c695b74"
+      },
+      "8ab4752f-565f-455a-8bb5-a95752520628": {
+        "type_definition": "d8efb19a-f19f-48f4-ae19-26fbb8d76e7f"
+      },
+      "cb44abf1-8d07-40f4-9b41-4fd17f60838b": {
+        "type_definition": "af87962d-08c1-4c62-b1bd-d0866d0817e6"
+      }
+    }
+  },
+  "non_graph": {
+    "data": {
+      "kind": "containment_tree",
+      "roots": [
+        {
+          "children": [
+            {
+              "cssClasses": [
+                "partdefinition",
+                "definition",
+                "part"
+              ],
+              "elementId": "2964bcff-cde8-4615-b83c-203e45a76d89",
+              "id": "2964bcff-cde8-4615-b83c-203e45a76d89",
+              "kindLabel": "PartDefinition",
+              "label": "SystemArchitect"
+            },
+            {
+              "cssClasses": [
+                "partdefinition",
+                "definition",
+                "part"
+              ],
+              "elementId": "9ada6ad5-89d3-43cc-824a-0a10609677a7",
+              "id": "9ada6ad5-89d3-43cc-824a-0a10609677a7",
+              "kindLabel": "PartDefinition",
+              "label": "SafetyEngineer"
+            },
+            {
+              "cssClasses": [
+                "partdefinition",
+                "definition",
+                "part"
+              ],
+              "elementId": "65816aa4-ce08-46c7-a94e-4ff56b8c114a",
+              "id": "65816aa4-ce08-46c7-a94e-4ff56b8c114a",
+              "kindLabel": "PartDefinition",
+              "label": "TestEngineer"
+            },
+            {
+              "cssClasses": [
+                "viewpointdefinition",
+                "definition",
+                "viewpoint"
+              ],
+              "elementId": "05f1fcb0-f39e-4201-97be-b33a382f3a77",
+              "id": "05f1fcb0-f39e-4201-97be-b33a382f3a77",
+              "kindLabel": "ViewpointDefinition",
+              "label": "StructuralCompletenessViewpoint"
+            },
+            {
+              "cssClasses": [
+                "viewpointdefinition",
+                "definition",
+                "viewpoint"
+              ],
+              "elementId": "67658b26-4e54-485f-9488-cfcc004da9a5",
+              "id": "67658b26-4e54-485f-9488-cfcc004da9a5",
+              "kindLabel": "ViewpointDefinition",
+              "label": "SafetyComplianceViewpoint"
+            },
+            {
+              "cssClasses": [
+                "viewpointdefinition",
+                "definition",
+                "viewpoint"
+              ],
+              "elementId": "86ebebce-44ef-49ee-92a0-d87206826232",
+              "id": "86ebebce-44ef-49ee-92a0-d87206826232",
+              "kindLabel": "ViewpointDefinition",
+              "label": "VerificationCoverageViewpoint"
+            },
+            {
+              "cssClasses": [
+                "renderingdefinition",
+                "definition",
+                "rendering"
+              ],
+              "elementId": "b2666370-450f-435c-bbcc-08d0755d1f30",
+              "id": "b2666370-450f-435c-bbcc-08d0755d1f30",
+              "kindLabel": "RenderingDefinition",
+              "label": "StandardInterconnection"
+            },
+            {
+              "cssClasses": [
+                "renderingdefinition",
+                "definition",
+                "rendering"
+              ],
+              "elementId": "97f0d31c-6449-4f55-a650-23973ea87613",
+              "id": "97f0d31c-6449-4f55-a650-23973ea87613",
+              "kindLabel": "RenderingDefinition",
+              "label": "TraceabilityTable"
+            },
+            {
+              "cssClasses": [
+                "viewdefinition",
+                "definition",
+                "view"
+              ],
+              "elementId": "a1e63d66-116e-4653-97b2-626f33cf1a06",
+              "id": "a1e63d66-116e-4653-97b2-626f33cf1a06",
+              "kindLabel": "ViewDefinition",
+              "label": "StructuralOverviewView"
+            },
+            {
+              "children": [
+                {
+                  "cssClasses": [
+                    "satisfyrequirementusage",
+                    "usage",
+                    "requirement"
+                  ],
+                  "elementId": "03198ea5-f427-4bda-81df-94bde25c211d",
+                  "id": "03198ea5-f427-4bda-81df-94bde25c211d",
+                  "kindLabel": "SatisfyRequirementUsage",
+                  "label": "unnamed"
+                }
+              ],
+              "cssClasses": [
+                "viewusage",
+                "usage",
+                "view"
+              ],
+              "elementId": "656f9bde-874c-4ac0-a028-0a0b76abbf3b",
+              "id": "656f9bde-874c-4ac0-a028-0a0b76abbf3b",
+              "kindLabel": "ViewUsage",
+              "label": "structuralOverview"
+            },
+            {
+              "cssClasses": [
+                "viewdefinition",
+                "definition",
+                "view"
+              ],
+              "elementId": "f0287e12-bcf2-4bd7-9041-57da1c695b74",
+              "id": "f0287e12-bcf2-4bd7-9041-57da1c695b74",
+              "kindLabel": "ViewDefinition",
+              "label": "SafetyReviewView"
+            },
+            {
+              "children": [
+                {
+                  "cssClasses": [
+                    "satisfyrequirementusage",
+                    "usage",
+                    "requirement"
+                  ],
+                  "elementId": "fd2f1e5f-5e6e-4a24-97a4-9525098c7a19",
+                  "id": "fd2f1e5f-5e6e-4a24-97a4-9525098c7a19",
+                  "kindLabel": "SatisfyRequirementUsage",
+                  "label": "unnamed"
+                }
+              ],
+              "cssClasses": [
+                "viewusage",
+                "usage",
+                "view"
+              ],
+              "elementId": "846709a8-d4a6-4e93-a5f6-df631a03fd5a",
+              "id": "846709a8-d4a6-4e93-a5f6-df631a03fd5a",
+              "kindLabel": "ViewUsage",
+              "label": "safetyReview"
+            },
+            {
+              "cssClasses": [
+                "viewdefinition",
+                "definition",
+                "view"
+              ],
+              "elementId": "af87962d-08c1-4c62-b1bd-d0866d0817e6",
+              "id": "af87962d-08c1-4c62-b1bd-d0866d0817e6",
+              "kindLabel": "ViewDefinition",
+              "label": "VerificationDashboardView"
+            },
+            {
+              "children": [
+                {
+                  "cssClasses": [
+                    "satisfyrequirementusage",
+                    "usage",
+                    "requirement"
+                  ],
+                  "elementId": "7ce86ddf-cf02-4f6f-9a44-273650023527",
+                  "id": "7ce86ddf-cf02-4f6f-9a44-273650023527",
+                  "kindLabel": "SatisfyRequirementUsage",
+                  "label": "unnamed"
+                }
+              ],
+              "cssClasses": [
+                "viewusage",
+                "usage",
+                "view"
+              ],
+              "elementId": "cb44abf1-8d07-40f4-9b41-4fd17f60838b",
+              "id": "cb44abf1-8d07-40f4-9b41-4fd17f60838b",
+              "kindLabel": "ViewUsage",
+              "label": "verificationDashboard"
+            },
+            {
+              "cssClasses": [
+                "viewdefinition",
+                "definition",
+                "view"
+              ],
+              "elementId": "d31c9b1f-bcce-47a2-b454-67ebee7c846e",
+              "id": "d31c9b1f-bcce-47a2-b454-67ebee7c846e",
+              "kindLabel": "ViewDefinition",
+              "label": "BrewSequenceView"
+            },
+            {
+              "cssClasses": [
+                "viewusage",
+                "usage",
+                "view"
+              ],
+              "elementId": "678becad-d4aa-4ac6-91e9-af90f4100a4c",
+              "id": "678becad-d4aa-4ac6-91e9-af90f4100a4c",
+              "kindLabel": "ViewUsage",
+              "label": "brewSequence"
+            },
+            {
+              "cssClasses": [
+                "viewusage",
+                "usage",
+                "view"
+              ],
+              "elementId": "8ab4752f-565f-455a-8bb5-a95752520628",
+              "id": "8ab4752f-565f-455a-8bb5-a95752520628",
+              "kindLabel": "ViewUsage",
+              "label": "scratch"
+            }
+          ],
+          "cssClasses": [
+            "package",
+            "package"
+          ],
+          "elementId": "f9a6bce1-a8f4-43e7-aa4e-6baa7790717d",
+          "id": "f9a6bce1-a8f4-43e7-aa4e-6baa7790717d",
+          "kindLabel": "Package",
+          "label": "Views"
+        }
+      ],
+      "title": "Containment Tree"
+    },
+    "kind": "tree"
+  },
+  "scene": {
+    "buttons": [],
+    "edges": [],
+    "nodes": [],
+    "view_type": "Browser"
+  },
+  "text_map": {
+    "spans": {
+      "03198ea5-f427-4bda-81df-94bde25c211d": {
+        "col": 8,
+        "end": 4769,
+        "file": "views.sysml",
+        "line": 81,
+        "start": 4729
+      },
+      "05f1fcb0-f39e-4201-97be-b33a382f3a77": {
+        "col": 4,
+        "end": 2504,
+        "file": "views.sysml",
+        "line": 37,
+        "start": 2254
+      },
+      "2964bcff-cde8-4615-b83c-203e45a76d89": {
+        "col": 4,
+        "end": 1653,
+        "file": "views.sysml",
+        "line": 28,
+        "start": 1628
+      },
+      "656f9bde-874c-4ac0-a028-0a0b76abbf3b": {
+        "col": 4,
+        "end": 4805,
+        "file": "views.sysml",
+        "line": 80,
+        "start": 4670
+      },
+      "65816aa4-ce08-46c7-a94e-4ff56b8c114a": {
+        "col": 4,
+        "end": 1709,
+        "file": "views.sysml",
+        "line": 30,
+        "start": 1687
+      },
+      "67658b26-4e54-485f-9488-cfcc004da9a5": {
+        "col": 4,
+        "end": 2744,
+        "file": "views.sysml",
+        "line": 44,
+        "start": 2510
+      },
+      "678becad-d4aa-4ac6-91e9-af90f4100a4c": {
+        "col": 4,
+        "end": 6825,
+        "file": "views.sysml",
+        "line": 127,
+        "start": 6746
+      },
+      "7ce86ddf-cf02-4f6f-9a44-273650023527": {
+        "col": 8,
+        "end": 6389,
+        "file": "views.sysml",
+        "line": 116,
+        "start": 6351
+      },
+      "846709a8-d4a6-4e93-a5f6-df631a03fd5a": {
+        "col": 4,
+        "end": 5679,
+        "file": "views.sysml",
+        "line": 98,
+        "start": 5560
+      },
+      "86ebebce-44ef-49ee-92a0-d87206826232": {
+        "col": 4,
+        "end": 2972,
+        "file": "views.sysml",
+        "line": 51,
+        "start": 2750
+      },
+      "8ab4752f-565f-455a-8bb5-a95752520628": {
+        "col": 4,
+        "end": 7189,
+        "file": "views.sysml",
+        "line": 135,
+        "start": 7084
+      },
+      "97f0d31c-6449-4f55-a650-23973ea87613": {
+        "col": 4,
+        "end": 3608,
+        "file": "views.sysml",
+        "line": 64,
+        "start": 3576
+      },
+      "9ada6ad5-89d3-43cc-824a-0a10609677a7": {
+        "col": 4,
+        "end": 1682,
+        "file": "views.sysml",
+        "line": 29,
+        "start": 1658
+      },
+      "a1e63d66-116e-4653-97b2-626f33cf1a06": {
+        "col": 4,
+        "end": 4664,
+        "file": "views.sysml",
+        "line": 75,
+        "start": 4445
+      },
+      "af87962d-08c1-4c62-b1bd-d0866d0817e6": {
+        "col": 4,
+        "end": 6280,
+        "file": "views.sysml",
+        "line": 107,
+        "start": 5948
+      },
+      "b2666370-450f-435c-bbcc-08d0755d1f30": {
+        "col": 4,
+        "end": 3571,
+        "file": "views.sysml",
+        "line": 63,
+        "start": 3533
+      },
+      "cb44abf1-8d07-40f4-9b41-4fd17f60838b": {
+        "col": 4,
+        "end": 6459,
+        "file": "views.sysml",
+        "line": 115,
+        "start": 6286
+      },
+      "d31c9b1f-bcce-47a2-b454-67ebee7c846e": {
+        "col": 4,
+        "end": 6740,
+        "file": "views.sysml",
+        "line": 123,
+        "start": 6602
+      },
+      "f0287e12-bcf2-4bd7-9041-57da1c695b74": {
+        "col": 4,
+        "end": 5554,
+        "file": "views.sysml",
+        "line": 89,
+        "start": 5114
+      },
+      "f9a6bce1-a8f4-43e7-aa4e-6baa7790717d": {
+        "col": 0,
+        "end": 7191,
+        "file": "views.sysml",
+        "line": 16,
+        "start": 769
+      },
+      "fd2f1e5f-5e6e-4a24-97a4-9525098c7a19": {
+        "col": 8,
+        "end": 5641,
+        "file": "views.sysml",
+        "line": 99,
+        "start": 5607
+      }
+    }
+  },
+  "tokens": {
+    "categories": {
+      "AcceptAction": "action",
+      "Action": "action",
+      "Actor": "node_fallback",
+      "Allocation": "allocation",
+      "AnalysisCase": "usecase",
+      "Attribute": "attribute",
+      "Calculation": "action",
+      "Comment": "comment",
+      "Concern": "requirement",
+      "Connection": "block",
+      "Constraint": "constraint",
+      "DecisionNode": "node_fallback",
+      "Enumeration": "enumeration",
+      "FinalNode": "node_fallback",
+      "Flow": "flow",
+      "ForkNode": "node_fallback",
+      "Generic": "node_fallback",
+      "InitialNode": "node_fallback",
+      "Interface": "interface",
+      "Item": "item",
+      "JoinNode": "node_fallback",
+      "Lifeline": "node_fallback",
+      "MergeNode": "node_fallback",
+      "Metadata": "metadata",
+      "Occurrence": "occurrence",
+      "Package": "package",
+      "Part": "block",
+      "Port": "node_fallback",
+      "Rendering": "block",
+      "Requirement": "requirement",
+      "SendAction": "action",
+      "SqProxy": "node_fallback",
+      "State": "state",
+      "TerminateNode": "node_fallback",
+      "UseCase": "usecase",
+      "VerificationCase": "requirement",
+      "View": "view",
+      "Viewpoint": "view"
+    },
+    "edge_styles": {
+      "allocate": {
+        "arrowhead": "Open",
+        "label": "«allocate»",
+        "line_style": "Dashed"
+      },
+      "annotation": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "assert": {
+        "arrowhead": "Open",
+        "label": "«assert»",
+        "line_style": "Dashed"
+      },
+      "assume": {
+        "arrowhead": "Open",
+        "label": "«assume»",
+        "line_style": "Dashed"
+      },
+      "binding": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "composition": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "connection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "dependency": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "derive": {
+        "arrowhead": "Open",
+        "label": "«deriveReqt»",
+        "line_style": "Dashed"
+      },
+      "eventOccurrence": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "exhibit": {
+        "arrowhead": "Open",
+        "label": "«exhibit»",
+        "line_style": "Dashed"
+      },
+      "expose": {
+        "arrowhead": "Open",
+        "label": "«expose»",
+        "line_style": "Dashed"
+      },
+      "featureMembership": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flowOnConnection": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "frame": {
+        "arrowhead": "Open",
+        "label": "«frame»",
+        "line_style": "Dashed"
+      },
+      "import": {
+        "arrowhead": "Open",
+        "label": "«import»",
+        "line_style": "Dashed"
+      },
+      "include": {
+        "arrowhead": "Open",
+        "label": "«include»",
+        "line_style": "Dashed"
+      },
+      "interfaceConnection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "membership": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "message": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "owning": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "parameterLink": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "perform": {
+        "arrowhead": "Open",
+        "label": "«perform»",
+        "line_style": "Dashed"
+      },
+      "portion": {
+        "arrowhead": "Open",
+        "label": "«portion»",
+        "line_style": "Dashed"
+      },
+      "redefine": {
+        "arrowhead": "Hollow",
+        "label": "«redefines»",
+        "line_style": "Solid"
+      },
+      "reference": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "refine": {
+        "arrowhead": "Open",
+        "label": "«refine»",
+        "line_style": "Dashed"
+      },
+      "require": {
+        "arrowhead": "Open",
+        "label": "«require»",
+        "line_style": "Dashed"
+      },
+      "satisfy": {
+        "arrowhead": "Open",
+        "label": "«satisfy»",
+        "line_style": "Solid"
+      },
+      "specialize": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "subsetting": {
+        "arrowhead": "Open",
+        "label": "«subsets»",
+        "line_style": "Dotted"
+      },
+      "succession": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "successionFlow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "trace": {
+        "arrowhead": "Open",
+        "label": "«trace»",
+        "line_style": "Dashed"
+      },
+      "transition": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "typeOf": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "verify": {
+        "arrowhead": "Open",
+        "label": "«verify»",
+        "line_style": "Solid"
+      }
+    },
+    "palette": {
+      "action": {
+        "fill": "oklch(29% 0.02 290)",
+        "header": "oklch(35% 0.05 290)",
+        "stroke": "oklch(62% 0.10 290)"
+      },
+      "actor_stroke": "oklch(80% 0.008 70)",
+      "allocation": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "attribute": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "bg": "oklch(24% 0.014 55)",
+      "block": {
+        "fill": "oklch(29% 0.02 250)",
+        "header": "oklch(35% 0.05 250)",
+        "stroke": "oklch(62% 0.10 250)"
+      },
+      "body_fill": "oklch(27% 0.012 55)",
+      "comment": {
+        "fill": "oklch(30% 0.012 60)",
+        "header": null,
+        "stroke": "oklch(55% 0.014 62)"
+      },
+      "compartment_text": "oklch(78% 0.014 70)",
+      "constraint": {
+        "fill": "oklch(30% 0.02 145)",
+        "header": "oklch(35% 0.05 145)",
+        "stroke": "oklch(62% 0.09 145)"
+      },
+      "control_fill": "oklch(85% 0.008 70)",
+      "control_stroke": "oklch(85% 0.008 70)",
+      "edge_label_bg": "oklch(24% 0.014 55 / 0.85)",
+      "enumeration": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "flow": {
+        "fill": "oklch(29% 0.02 315)",
+        "header": "oklch(35% 0.045 315)",
+        "stroke": "oklch(60% 0.07 315)"
+      },
+      "grid_major": "oklch(30% 0.014 55)",
+      "grid_minor": "oklch(27% 0.013 55)",
+      "interface": {
+        "fill": "oklch(29% 0.02 210)",
+        "header": "oklch(35% 0.045 210)",
+        "stroke": "oklch(62% 0.08 210)"
+      },
+      "item": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "lifeline_fill": "oklch(28% 0.012 230)",
+      "lifeline_stroke": "oklch(58% 0.06 230)",
+      "link": {
+        "connection": "oklch(55% 0.06 210)",
+        "dependency": "oklch(52% 0.014 60)",
+        "derive": "oklch(52% 0.06 340)",
+        "flow": "oklch(55% 0.06 315)",
+        "ownership": "oklch(52% 0.014 60)",
+        "req": "oklch(55% 0.07 340)",
+        "specialization": "oklch(52% 0.014 60)",
+        "succession": "oklch(52% 0.014 60)",
+        "typing": "oklch(52% 0.014 60)",
+        "verify": "oklch(55% 0.07 340)"
+      },
+      "metadata": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "muted": "oklch(66% 0.016 68)",
+      "node_fallback": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "occurrence": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "package": {
+        "fill": "oklch(28% 0.010 60)",
+        "header": "oklch(33% 0.010 60)",
+        "stroke": "oklch(50% 0.012 60)"
+      },
+      "port": {
+        "in_": "oklch(62% 0.09 155)",
+        "inout": "oklch(60% 0.07 210)",
+        "out": "oklch(64% 0.11 25)"
+      },
+      "requirement": {
+        "fill": "oklch(29% 0.02 340)",
+        "header": "oklch(35% 0.05 340)",
+        "stroke": "oklch(62% 0.10 340)"
+      },
+      "select": "oklch(75% 0.13 65)",
+      "sev": {
+        "error": "oklch(60% 0.15 25)",
+        "info": "oklch(58% 0.02 60)",
+        "warning": "oklch(68% 0.10 100)"
+      },
+      "sim": {
+        "active": "oklch(75% 0.14 65)",
+        "active_glow": "oklch(75% 0.14 65 / 0.35)",
+        "completed": "oklch(60% 0.11 150)",
+        "inactive_opacity": 0.45,
+        "transition": "oklch(70% 0.13 65)"
+      },
+      "state": {
+        "fill": "oklch(30% 0.02 185)",
+        "header": "oklch(35% 0.05 185)",
+        "stroke": "oklch(62% 0.09 185)"
+      },
+      "text": "oklch(95.5% 0.008 75)",
+      "usecase": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "verdict": {
+        "error": "oklch(33% 0.012 55)",
+        "fail": "oklch(52% 0.16 25)",
+        "inconclusive": "oklch(55% 0.014 60)",
+        "pass": "oklch(55% 0.10 150)"
+      },
+      "view": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      }
+    },
+    "shapes": {
+      "AcceptAction": "HourglassPentagon",
+      "Action": "RoundedRect",
+      "Actor": "Rect",
+      "Allocation": "Rect",
+      "AnalysisCase": "Rect",
+      "Attribute": "Rect",
+      "Calculation": "RoundedRect",
+      "Comment": "NoteRect",
+      "Concern": "Rect",
+      "Connection": "Rect",
+      "Constraint": "RoundedRect",
+      "DecisionNode": "Diamond",
+      "Enumeration": "Rect",
+      "FinalNode": "BullseyeCircle",
+      "Flow": "Rect",
+      "ForkNode": "HBar",
+      "Generic": "Rect",
+      "InitialNode": "FilledCircle",
+      "Interface": "Rect",
+      "Item": "Rect",
+      "JoinNode": "HBar",
+      "Lifeline": "Rect",
+      "MergeNode": "Diamond",
+      "Metadata": "DashedRect",
+      "Occurrence": "Rect",
+      "Package": "Rect",
+      "Part": "Rect",
+      "Port": "Rect",
+      "Rendering": "Rect",
+      "Requirement": "Rect",
+      "SendAction": "Pentagon",
+      "SqProxy": "FilledCircle",
+      "State": "RoundedRect",
+      "TerminateNode": "CrossCircle",
+      "UseCase": "Ellipse",
+      "VerificationCase": "Rect",
+      "View": "Rect",
+      "Viewpoint": "Rect"
+    },
+    "typography": {
+      "compartment_font_size_px": 11.0,
+      "compartment_line_stride_px": 16.0,
+      "label_font_size_px": 12.0
+    }
+  }
+}

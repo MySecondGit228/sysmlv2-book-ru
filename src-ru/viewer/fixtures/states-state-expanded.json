@@ -1,0 +1,1678 @@
+{
+  "frame": {
+    "bottom_left": null,
+    "bottom_right": null,
+    "name": "lifecycleStates",
+    "top_right": {
+      "text": "expose States::CoffeeMachineLifecycle"
+    },
+    "type_name": "StandardViewDefinitions::StateTransitionView",
+    "view_kind": "StateTransition"
+  },
+  "interactions": {
+    "entries": {
+      "d13f5bca-d38e-4b03-bae8-d5870855b043": {
+        "type_definition": "4722152f-dcec-4850-ace8-05278367ea1d"
+      },
+      "d8f00749-2d35-4f04-b4e1-f74cdf30ac34": {
+        "type_definition": "04b1e2aa-6e7f-4d1d-8310-fef61320c262"
+      }
+    }
+  },
+  "non_graph": null,
+  "scene": {
+    "buttons": [],
+    "edges": [
+      {
+        "endpoint_mode": "AutoSide",
+        "id": "9e7217e1-2aec-42de-bf20-f74fe2390c7e",
+        "kind": {
+          "Transition": {
+            "guard": "cupDetected",
+            "trigger": "idle_to_brewing"
+          }
+        },
+        "label": "",
+        "label_placement": {
+          "offset": null,
+          "position": 0.5,
+          "rotate": false,
+          "side": "on"
+        },
+        "precomputed_route": null,
+        "secondary_labels": [],
+        "source_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+        "source_port_id": null,
+        "tags": [],
+        "target_id": "d82de5e4-5a07-46f5-981b-309c1dd1747b",
+        "target_port_id": null
+      }
+    ],
+    "nodes": [
+      {
+        "buttons": [],
+        "children": [
+          {
+            "Node": {
+              "buttons": [],
+              "children": [],
+              "diagnostic_severity": null,
+              "element_id": "9e89524a-6bbc-498c-9153-4c98a621c03e/initial",
+              "element_kind": null,
+              "expanded": null,
+              "header_style": "None",
+              "layout": "Free",
+              "name": "",
+              "node_kind": "Neutral",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": [
+                20.0,
+                20.0
+              ],
+              "solver_status": null,
+              "stereotype": "",
+              "tags": [],
+              "tooltip": null,
+              "visual_kind": "InitialNode"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/initial",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "None",
+                    "layout": "Free",
+                    "name": "",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": [
+                      20.0,
+                      20.0
+                    ],
+                    "solver_status": null,
+                    "stereotype": "",
+                    "tags": [],
+                    "tooltip": null,
+                    "visual_kind": "InitialNode"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "c810fd9a-87a0-4406-9ce1-ef633be40c8a",
+                          "source": "Owned",
+                          "text": "entry / openSteamValve"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Do",
+                          "element_id": "70125894-8ec1-4815-83e9-c3283fa73603",
+                          "source": "Owned",
+                          "text": "do / regulateSteam"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Exit",
+                          "element_id": "a060bee9-9dd9-4612-b725-164b28bc3a4c",
+                          "source": "Owned",
+                          "text": "exit / closeSteamValve"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "d941cafd-e737-460a-910d-09663fc74d0d",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "steaming",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» steaming\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "21b049f9-c4a1-4115-9553-711cf391500d",
+                          "source": "Owned",
+                          "text": "entry / startClean"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "d944cafd-172f-460a-900d-09663ff7450d",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "cleaning",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» cleaning\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "37d4a189-fbb9-41cb-836b-13b657678fc9",
+                          "source": "Owned",
+                          "text": "entry / startBrew"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Do",
+                          "element_id": "2ec294f8-07b7-44a3-805d-48e81368eae1",
+                          "source": "Owned",
+                          "text": "do / monitorTemp"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Exit",
+                          "element_id": "50ec9598-f6c6-4397-ae0d-45d4192f8edf",
+                          "source": "Owned",
+                          "text": "exit / stopPump"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "d82de5e4-5a07-46f5-981b-309c1dd1747b",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "brewing",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» brewing\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "44ea7290-6a86-4094-b082-db57de709c2a",
+                          "source": "Owned",
+                          "text": "entry / resetDisplay"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "idle",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» idle\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "49a7acc2-8240-468f-8f34-610c9010d51a",
+                          "source": "Owned",
+                          "text": "entry / displayError"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "de24a61c-a790-4be9-a040-3027efb91565",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "error",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» error\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/init-edge",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": null
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/initial",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "d941cafd-e737-460a-910d-09663fc74d0d",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-1e92fe6d-7349-4a30-aa16-c0dd4f42db76",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "errorCleared"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "de24a61c-a790-4be9-a040-3027efb91565",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-0a708a72-4d61-4ce0-8bcb-77986d3ecf49",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": null
+                      }
+                    },
+                    "label": "any_to_error",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "de24a61c-a790-4be9-a040-3027efb91565",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-229a0c00-df8d-4026-a42f-0cde010dcd72",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "steamCommand"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "d941cafd-e737-460a-910d-09663fc74d0d",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-228ff9eb-dd69-471c-88f0-10b43353df69",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "steamComplete"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d941cafd-e737-460a-910d-09663fc74d0d",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-228ef9eb-ad61-471c-89f0-10b43303b769",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "cleanComplete"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d944cafd-172f-460a-900d-09663ff7450d",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-219a0c00-dfbd-4826-a42e-0cde3105cd72",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "cleanCommand"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "d944cafd-172f-460a-900d-09663ff7450d",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-1a9e23d2-8a98-406c-8be2-1ad22d53d284",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "brewComplete"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d82de5e4-5a07-46f5-981b-309c1dd1747b",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34/trans-edge-05960bda-b59c-4200-bb37-10d0175dce57",
+                    "kind": {
+                      "Transition": {
+                        "guard": "cupDetected",
+                        "trigger": null
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "c2f9b490-b697-4cd7-9502-15489daefb81",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "d82de5e4-5a07-46f5-981b-309c1dd1747b",
+                    "target_port_id": null
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34",
+              "element_kind": null,
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "operatingStates : MachineStates",
+              "node_kind": "Neutral",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "",
+              "tags": [],
+              "tooltip": "«state» operatingStates\ntype: MachineStates\nhierarchy: stateActions",
+              "visual_kind": "State"
+            }
+          },
+          {
+            "Node": {
+              "buttons": [
+                {
+                  "button_type": "Expand",
+                  "position": null,
+                  "size": null
+                }
+              ],
+              "children": [
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "d13f5bca-d38e-4b03-bae8-d5870855b043/initial",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "None",
+                    "layout": "Free",
+                    "name": "",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": [
+                      20.0,
+                      20.0
+                    ],
+                    "solver_status": null,
+                    "stereotype": "",
+                    "tags": [],
+                    "tooltip": null,
+                    "visual_kind": "InitialNode"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "off",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» off\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "cdb08d78-33f4-448e-a515-6ce7be6d1a71",
+                          "source": "Owned",
+                          "text": "entry / startHeater"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Do",
+                          "element_id": "3910f7a2-4a1c-42e4-87be-a63ea47f01e1",
+                          "source": "Owned",
+                          "text": "do / monitorBoilerTemp"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "b7ddf6c0-4587-4549-967d-772108a439f0",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "warmingUp",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» warmingUp\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [
+                      {
+                        "Text": {
+                          "compartment": "Entry",
+                          "element_id": "9599b83d-1e51-4000-9d9f-3dcb29bd48bc",
+                          "source": "Owned",
+                          "text": "entry / dimDisplay"
+                        }
+                      },
+                      {
+                        "Text": {
+                          "compartment": "Exit",
+                          "element_id": "b4cece94-0f20-48dd-9b88-4fb447b554a4",
+                          "source": "Owned",
+                          "text": "exit / wakeDisplay"
+                        }
+                      }
+                    ],
+                    "diagnostic_severity": null,
+                    "element_id": "d30abdd9-31e7-415b-80df-8ffc90bf29c3",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "standby",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» standby\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Node": {
+                    "buttons": [],
+                    "children": [],
+                    "diagnostic_severity": null,
+                    "element_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "element_kind": null,
+                    "expanded": null,
+                    "header_style": "Normal",
+                    "layout": "VBox",
+                    "name": "operating",
+                    "node_kind": "Neutral",
+                    "ports": [],
+                    "position": null,
+                    "sequence_layout": null,
+                    "size": null,
+                    "solver_status": null,
+                    "stereotype": "«state»",
+                    "tags": [],
+                    "tooltip": "«state» operating\nhierarchy: stateActions",
+                    "visual_kind": "State"
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/init-edge",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": null
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d13f5bca-d38e-4b03-bae8-d5870855b043/initial",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-9f307a44-af93-45f9-b496-5acee4c56c7a",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "boilerReady"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "b7ddf6c0-4587-4549-967d-772108a439f0",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-72173e50-a6b3-4eb0-a537-371e9e75d9e5",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": null
+                      }
+                    },
+                    "label": "off_to_warmingUp",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "b7ddf6c0-4587-4549-967d-772108a439f0",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-66e769f5-af0f-477e-8128-0f2a8c400733",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "powerOff"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-4f325104-c4f4-4fa0-b359-03578b780935",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "powerOff"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "b7ddf6c0-4587-4549-967d-772108a439f0",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-6ed95941-d988-4e94-9739-79adf8be3c08",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "inactivityTimeout"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "d30abdd9-31e7-415b-80df-8ffc90bf29c3",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-b7107b7d-ca62-4efd-9160-5e93e7f67d60",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "boilerCooled"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "b7ddf6c0-4587-4549-967d-772108a439f0",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-610e675d-d19b-417c-878c-798de1b3f90a",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "userWake"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d30abdd9-31e7-415b-80df-8ffc90bf29c3",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2",
+                    "target_port_id": null
+                  }
+                },
+                {
+                  "Edge": {
+                    "endpoint_mode": "AutoSide",
+                    "id": "d13f5bca-d38e-4b03-bae8-d5870855b043/trans-edge-6e46fc4e-a302-407f-9a19-0000526cf93c",
+                    "kind": {
+                      "Transition": {
+                        "guard": null,
+                        "trigger": "powerOff"
+                      }
+                    },
+                    "label": "",
+                    "label_placement": {
+                      "offset": null,
+                      "position": 0.5,
+                      "rotate": false,
+                      "side": "on"
+                    },
+                    "precomputed_route": null,
+                    "secondary_labels": [],
+                    "source_id": "d30abdd9-31e7-415b-80df-8ffc90bf29c3",
+                    "source_port_id": null,
+                    "tags": [],
+                    "target_id": "f17dcfbc-1b36-40fe-8723-0ed8d5db391b",
+                    "target_port_id": null
+                  }
+                }
+              ],
+              "diagnostic_severity": null,
+              "element_id": "d13f5bca-d38e-4b03-bae8-d5870855b043",
+              "element_kind": null,
+              "expanded": true,
+              "header_style": "Normal",
+              "layout": "Free",
+              "name": "powerStates : MachinePowerStates",
+              "node_kind": "Neutral",
+              "ports": [],
+              "position": null,
+              "sequence_layout": null,
+              "size": null,
+              "solver_status": null,
+              "stereotype": "",
+              "tags": [],
+              "tooltip": "«state» powerStates\ntype: MachinePowerStates\nhierarchy: stateActions",
+              "visual_kind": "State"
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "AutoSide",
+              "id": "9e89524a-6bbc-498c-9153-4c98a621c03e/init-edge",
+              "kind": {
+                "Transition": {
+                  "guard": null,
+                  "trigger": null
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "9e89524a-6bbc-498c-9153-4c98a621c03e/initial",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "AutoSide",
+              "id": "9e89524a-6bbc-498c-9153-4c98a621c03e/trans-edge-80940158-07f7-4787-952d-fb909b399022",
+              "kind": {
+                "Transition": {
+                  "guard": null,
+                  "trigger": null
+                }
+              },
+              "label": "power_to_ops",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "d13f5bca-d38e-4b03-bae8-d5870855b043",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34",
+              "target_port_id": null
+            }
+          },
+          {
+            "Edge": {
+              "endpoint_mode": "AutoSide",
+              "id": "9e89524a-6bbc-498c-9153-4c98a621c03e/trans-edge-6b9d516b-0807-4479-a25b-e5404e1ba14e",
+              "kind": {
+                "Transition": {
+                  "guard": null,
+                  "trigger": "escalateShutdown"
+                }
+              },
+              "label": "",
+              "label_placement": {
+                "offset": null,
+                "position": 0.5,
+                "rotate": false,
+                "side": "on"
+              },
+              "precomputed_route": null,
+              "secondary_labels": [],
+              "source_id": "d8f00749-2d35-4f04-b4e1-f74cdf30ac34",
+              "source_port_id": null,
+              "tags": [],
+              "target_id": "d13f5bca-d38e-4b03-bae8-d5870855b043",
+              "target_port_id": null
+            }
+          }
+        ],
+        "diagnostic_severity": null,
+        "element_id": "9e89524a-6bbc-498c-9153-4c98a621c03e",
+        "element_kind": null,
+        "expanded": true,
+        "header_style": "Normal",
+        "layout": "Free",
+        "name": "CoffeeMachineLifecycle",
+        "node_kind": "Neutral",
+        "ports": [],
+        "position": null,
+        "sequence_layout": null,
+        "size": null,
+        "solver_status": null,
+        "stereotype": "",
+        "tags": [],
+        "tooltip": "«state def» CoffeeMachineLifecycle\nhierarchy: StateAction",
+        "visual_kind": "State"
+      }
+    ],
+    "view_type": "StateTransition"
+  },
+  "text_map": {
+    "spans": {
+      "21b049f9-c4a1-4115-9553-711cf391500d": {
+        "col": 8,
+        "end": 2740,
+        "file": "states.sysml",
+        "line": 112,
+        "start": 2735
+      },
+      "2ec294f8-07b7-44a3-805d-48e81368eae1": {
+        "col": 8,
+        "end": 2408,
+        "file": "states.sysml",
+        "line": 97,
+        "start": 2406
+      },
+      "37d4a189-fbb9-41cb-836b-13b657678fc9": {
+        "col": 8,
+        "end": 2367,
+        "file": "states.sysml",
+        "line": 96,
+        "start": 2362
+      },
+      "3910f7a2-4a1c-42e4-87be-a63ea47f01e1": {
+        "col": 8,
+        "end": 638,
+        "file": "states.sysml",
+        "line": 23,
+        "start": 636
+      },
+      "44ea7290-6a86-4094-b082-db57de709c2a": {
+        "col": 8,
+        "end": 2252,
+        "file": "states.sysml",
+        "line": 91,
+        "start": 2247
+      },
+      "49a7acc2-8240-468f-8f34-610c9010d51a": {
+        "col": 8,
+        "end": 2865,
+        "file": "states.sysml",
+        "line": 117,
+        "start": 2860
+      },
+      "50ec9598-f6c6-4397-ae0d-45d4192f8edf": {
+        "col": 8,
+        "end": 2441,
+        "file": "states.sysml",
+        "line": 98,
+        "start": 2437
+      },
+      "70125894-8ec1-4815-83e9-c3283fa73603": {
+        "col": 8,
+        "end": 2574,
+        "file": "states.sysml",
+        "line": 104,
+        "start": 2572
+      },
+      "8e2aeed3-4a9a-4d63-a4ac-73160bbc3ff2": {
+        "col": 4,
+        "end": 829,
+        "file": "states.sysml",
+        "line": 26,
+        "start": 676
+      },
+      "9599b83d-1e51-4000-9d9f-3dcb29bd48bc": {
+        "col": 8,
+        "end": 931,
+        "file": "states.sysml",
+        "line": 34,
+        "start": 926
+      },
+      "9e89524a-6bbc-498c-9153-4c98a621c03e": {
+        "col": 0,
+        "end": 4863,
+        "file": "states.sysml",
+        "line": 170,
+        "start": 4075
+      },
+      "a060bee9-9dd9-4612-b725-164b28bc3a4c": {
+        "col": 8,
+        "end": 2609,
+        "file": "states.sysml",
+        "line": 105,
+        "start": 2605
+      },
+      "b4cece94-0f20-48dd-9b88-4fb447b554a4": {
+        "col": 8,
+        "end": 963,
+        "file": "states.sysml",
+        "line": 35,
+        "start": 959
+      },
+      "b7ddf6c0-4587-4549-967d-772108a439f0": {
+        "col": 4,
+        "end": 670,
+        "file": "states.sysml",
+        "line": 20,
+        "start": 517
+      },
+      "c2f9b490-b697-4cd7-9502-15489daefb81": {
+        "col": 4,
+        "end": 2279,
+        "file": "states.sysml",
+        "line": 89,
+        "start": 2166
+      },
+      "c810fd9a-87a0-4406-9ce1-ef633be40c8a": {
+        "col": 8,
+        "end": 2540,
+        "file": "states.sysml",
+        "line": 103,
+        "start": 2535
+      },
+      "cdb08d78-33f4-448e-a515-6ce7be6d1a71": {
+        "col": 8,
+        "end": 607,
+        "file": "states.sysml",
+        "line": 22,
+        "start": 602
+      },
+      "d13f5bca-d38e-4b03-bae8-d5870855b043": {
+        "col": 4,
+        "end": 4429,
+        "file": "states.sysml",
+        "line": 178,
+        "start": 4335
+      },
+      "d30abdd9-31e7-415b-80df-8ffc90bf29c3": {
+        "col": 4,
+        "end": 989,
+        "file": "states.sysml",
+        "line": 32,
+        "start": 839
+      },
+      "d82de5e4-5a07-46f5-981b-309c1dd1747b": {
+        "col": 4,
+        "end": 2464,
+        "file": "states.sysml",
+        "line": 94,
+        "start": 2285
+      },
+      "d8f00749-2d35-4f04-b4e1-f74cdf30ac34": {
+        "col": 4,
+        "end": 4545,
+        "file": "states.sysml",
+        "line": 182,
+        "start": 4435
+      },
+      "d941cafd-e737-460a-910d-09663fc74d0d": {
+        "col": 4,
+        "end": 2639,
+        "file": "states.sysml",
+        "line": 101,
+        "start": 2470
+      },
+      "d944cafd-172f-460a-900d-09663ff7450d": {
+        "col": 4,
+        "end": 2778,
+        "file": "states.sysml",
+        "line": 110,
+        "start": 2647
+      },
+      "de24a61c-a790-4be9-a040-3027efb91565": {
+        "col": 4,
+        "end": 2892,
+        "file": "states.sysml",
+        "line": 115,
+        "start": 2784
+      },
+      "f17dcfbc-1b36-40fe-8723-0ed8d5db391b": {
+        "col": 4,
+        "end": 511,
+        "file": "states.sysml",
+        "line": 16,
+        "start": 452
+      }
+    }
+  },
+  "tokens": {
+    "categories": {
+      "AcceptAction": "action",
+      "Action": "action",
+      "Actor": "node_fallback",
+      "Allocation": "allocation",
+      "AnalysisCase": "usecase",
+      "Attribute": "attribute",
+      "Calculation": "action",
+      "Comment": "comment",
+      "Concern": "requirement",
+      "Connection": "block",
+      "Constraint": "constraint",
+      "DecisionNode": "node_fallback",
+      "Enumeration": "enumeration",
+      "FinalNode": "node_fallback",
+      "Flow": "flow",
+      "ForkNode": "node_fallback",
+      "Generic": "node_fallback",
+      "InitialNode": "node_fallback",
+      "Interface": "interface",
+      "Item": "item",
+      "JoinNode": "node_fallback",
+      "Lifeline": "node_fallback",
+      "MergeNode": "node_fallback",
+      "Metadata": "metadata",
+      "Occurrence": "occurrence",
+      "Package": "package",
+      "Part": "block",
+      "Port": "node_fallback",
+      "Rendering": "block",
+      "Requirement": "requirement",
+      "SendAction": "action",
+      "SqProxy": "node_fallback",
+      "State": "state",
+      "TerminateNode": "node_fallback",
+      "UseCase": "usecase",
+      "VerificationCase": "requirement",
+      "View": "view",
+      "Viewpoint": "view"
+    },
+    "edge_styles": {
+      "allocate": {
+        "arrowhead": "Open",
+        "label": "«allocate»",
+        "line_style": "Dashed"
+      },
+      "annotation": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "assert": {
+        "arrowhead": "Open",
+        "label": "«assert»",
+        "line_style": "Dashed"
+      },
+      "assume": {
+        "arrowhead": "Open",
+        "label": "«assume»",
+        "line_style": "Dashed"
+      },
+      "binding": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "composition": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "connection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "dependency": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "derive": {
+        "arrowhead": "Open",
+        "label": "«deriveReqt»",
+        "line_style": "Dashed"
+      },
+      "eventOccurrence": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "exhibit": {
+        "arrowhead": "Open",
+        "label": "«exhibit»",
+        "line_style": "Dashed"
+      },
+      "expose": {
+        "arrowhead": "Open",
+        "label": "«expose»",
+        "line_style": "Dashed"
+      },
+      "featureMembership": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "flowOnConnection": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "frame": {
+        "arrowhead": "Open",
+        "label": "«frame»",
+        "line_style": "Dashed"
+      },
+      "import": {
+        "arrowhead": "Open",
+        "label": "«import»",
+        "line_style": "Dashed"
+      },
+      "include": {
+        "arrowhead": "Open",
+        "label": "«include»",
+        "line_style": "Dashed"
+      },
+      "interfaceConnection": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "membership": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "message": {
+        "arrowhead": "Filled",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "owning": {
+        "arrowhead": "None",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "parameterLink": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Dashed"
+      },
+      "perform": {
+        "arrowhead": "Open",
+        "label": "«perform»",
+        "line_style": "Dashed"
+      },
+      "portion": {
+        "arrowhead": "Open",
+        "label": "«portion»",
+        "line_style": "Dashed"
+      },
+      "redefine": {
+        "arrowhead": "Hollow",
+        "label": "«redefines»",
+        "line_style": "Solid"
+      },
+      "reference": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "refine": {
+        "arrowhead": "Open",
+        "label": "«refine»",
+        "line_style": "Dashed"
+      },
+      "require": {
+        "arrowhead": "Open",
+        "label": "«require»",
+        "line_style": "Dashed"
+      },
+      "satisfy": {
+        "arrowhead": "Open",
+        "label": "«satisfy»",
+        "line_style": "Solid"
+      },
+      "specialize": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "subsetting": {
+        "arrowhead": "Open",
+        "label": "«subsets»",
+        "line_style": "Dotted"
+      },
+      "succession": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "successionFlow": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "trace": {
+        "arrowhead": "Open",
+        "label": "«trace»",
+        "line_style": "Dashed"
+      },
+      "transition": {
+        "arrowhead": "Open",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "typeOf": {
+        "arrowhead": "Hollow",
+        "label": null,
+        "line_style": "Solid"
+      },
+      "verify": {
+        "arrowhead": "Open",
+        "label": "«verify»",
+        "line_style": "Solid"
+      }
+    },
+    "palette": {
+      "action": {
+        "fill": "oklch(29% 0.02 290)",
+        "header": "oklch(35% 0.05 290)",
+        "stroke": "oklch(62% 0.10 290)"
+      },
+      "actor_stroke": "oklch(80% 0.008 70)",
+      "allocation": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "attribute": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "bg": "oklch(24% 0.014 55)",
+      "block": {
+        "fill": "oklch(29% 0.02 250)",
+        "header": "oklch(35% 0.05 250)",
+        "stroke": "oklch(62% 0.10 250)"
+      },
+      "body_fill": "oklch(27% 0.012 55)",
+      "comment": {
+        "fill": "oklch(30% 0.012 60)",
+        "header": null,
+        "stroke": "oklch(55% 0.014 62)"
+      },
+      "compartment_text": "oklch(78% 0.014 70)",
+      "constraint": {
+        "fill": "oklch(30% 0.02 145)",
+        "header": "oklch(35% 0.05 145)",
+        "stroke": "oklch(62% 0.09 145)"
+      },
+      "control_fill": "oklch(85% 0.008 70)",
+      "control_stroke": "oklch(85% 0.008 70)",
+      "edge_label_bg": "oklch(24% 0.014 55 / 0.85)",
+      "enumeration": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "flow": {
+        "fill": "oklch(29% 0.02 315)",
+        "header": "oklch(35% 0.045 315)",
+        "stroke": "oklch(60% 0.07 315)"
+      },
+      "grid_major": "oklch(30% 0.014 55)",
+      "grid_minor": "oklch(27% 0.013 55)",
+      "interface": {
+        "fill": "oklch(29% 0.02 210)",
+        "header": "oklch(35% 0.045 210)",
+        "stroke": "oklch(62% 0.08 210)"
+      },
+      "item": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "lifeline_fill": "oklch(28% 0.012 230)",
+      "lifeline_stroke": "oklch(58% 0.06 230)",
+      "link": {
+        "connection": "oklch(55% 0.06 210)",
+        "dependency": "oklch(52% 0.014 60)",
+        "derive": "oklch(52% 0.06 340)",
+        "flow": "oklch(55% 0.06 315)",
+        "ownership": "oklch(52% 0.014 60)",
+        "req": "oklch(55% 0.07 340)",
+        "specialization": "oklch(52% 0.014 60)",
+        "succession": "oklch(52% 0.014 60)",
+        "typing": "oklch(52% 0.014 60)",
+        "verify": "oklch(55% 0.07 340)"
+      },
+      "metadata": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "muted": "oklch(66% 0.016 68)",
+      "node_fallback": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "occurrence": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "package": {
+        "fill": "oklch(28% 0.010 60)",
+        "header": "oklch(33% 0.010 60)",
+        "stroke": "oklch(50% 0.012 60)"
+      },
+      "port": {
+        "in_": "oklch(62% 0.09 155)",
+        "inout": "oklch(60% 0.07 210)",
+        "out": "oklch(64% 0.11 25)"
+      },
+      "requirement": {
+        "fill": "oklch(29% 0.02 340)",
+        "header": "oklch(35% 0.05 340)",
+        "stroke": "oklch(62% 0.10 340)"
+      },
+      "select": "oklch(75% 0.13 65)",
+      "sev": {
+        "error": "oklch(60% 0.15 25)",
+        "info": "oklch(58% 0.02 60)",
+        "warning": "oklch(68% 0.10 100)"
+      },
+      "sim": {
+        "active": "oklch(75% 0.14 65)",
+        "active_glow": "oklch(75% 0.14 65 / 0.35)",
+        "completed": "oklch(60% 0.11 150)",
+        "inactive_opacity": 0.45,
+        "transition": "oklch(70% 0.13 65)"
+      },
+      "state": {
+        "fill": "oklch(30% 0.02 185)",
+        "header": "oklch(35% 0.05 185)",
+        "stroke": "oklch(62% 0.09 185)"
+      },
+      "text": "oklch(95.5% 0.008 75)",
+      "usecase": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      },
+      "verdict": {
+        "error": "oklch(33% 0.012 55)",
+        "fail": "oklch(52% 0.16 25)",
+        "inconclusive": "oklch(55% 0.014 60)",
+        "pass": "oklch(55% 0.10 150)"
+      },
+      "view": {
+        "fill": "oklch(29% 0.012 60)",
+        "header": "oklch(34% 0.012 60)",
+        "stroke": "oklch(52% 0.014 62)"
+      }
+    },
+    "shapes": {
+      "AcceptAction": "HourglassPentagon",
+      "Action": "RoundedRect",
+      "Actor": "Rect",
+      "Allocation": "Rect",
+      "AnalysisCase": "Rect",
+      "Attribute": "Rect",
+      "Calculation": "RoundedRect",
+      "Comment": "NoteRect",
+      "Concern": "Rect",
+      "Connection": "Rect",
+      "Constraint": "RoundedRect",
+      "DecisionNode": "Diamond",
+      "Enumeration": "Rect",
+      "FinalNode": "BullseyeCircle",
+      "Flow": "Rect",
+      "ForkNode": "HBar",
+      "Generic": "Rect",
+      "InitialNode": "FilledCircle",
+      "Interface": "Rect",
+      "Item": "Rect",
+      "JoinNode": "HBar",
+      "Lifeline": "Rect",
+      "MergeNode": "Diamond",
+      "Metadata": "DashedRect",
+      "Occurrence": "Rect",
+      "Package": "Rect",
+      "Part": "Rect",
+      "Port": "Rect",
+      "Rendering": "Rect",
+      "Requirement": "Rect",
+      "SendAction": "Pentagon",
+      "SqProxy": "FilledCircle",
+      "State": "RoundedRect",
+      "TerminateNode": "CrossCircle",
+      "UseCase": "Ellipse",
+      "VerificationCase": "Rect",
+      "View": "Rect",
+      "Viewpoint": "Rect"
+    },
+    "typography": {
+      "compartment_font_size_px": 11.0,
+      "compartment_line_stride_px": 16.0,
+      "label_font_size_px": 12.0
+    }
+  }
+}

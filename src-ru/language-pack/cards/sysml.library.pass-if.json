@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.library.pass-if",
+  "title": "Pass If",
+  "language": "SysML",
+  "category": [
+    "library"
+  ],
+  "summary": "The library calculation mapping a Boolean to a VerdictKind: it returns `VerdictKind::pass` when its `isPassing` argument is true, otherwise `VerdictKind::fail`.",
+  "keywords": [
+    "passif",
+    "library",
+    "sysml",
+    "calculation",
+    "boolean",
+    "verdict",
+    "pass",
+    "if"
+  ],
+  "aliases": [
+    "PassIf"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.24",
+      "anchor": "verification-cases",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [
+    "sysml.library.verdict-kind"
+  ],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/sysml.library/Systems Library/VerificationCases.sysml",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "dbee7255e16df9c5cf0bded96c43cb60b1e5026b6973c5fb1176316902ac47b9",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

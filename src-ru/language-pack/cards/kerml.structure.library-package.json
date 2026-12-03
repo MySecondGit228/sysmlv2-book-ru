@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.library-package",
+  "title": "Library Package",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A library package is a package marked as a reusable model library with the library keyword. Its members are standard/shared definitions imported by other models; it lowers to a distinct LibraryPackage element.",
+  "keywords": [
+    "library",
+    "package",
+    "standard"
+  ],
+  "aliases": [
+    "LibraryPackage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "LibraryPackage"
+    },
+    {
+      "grammar": "sysml",
+      "name": "LibraryPackage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.13.3",
+      "anchor": "librarypackage",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "assignment",
+          "feature": "isStandard",
+          "operator": "?=",
+          "item": {
+            "op": "keyword",
+            "value": "standard"
+          }
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "library"
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "assignment",
+          "feature": "ownedRelationship",
+          "operator": "+=",
+          "item": {
+            "op": "rule-ref",
+            "name": "PrefixMetadataMember"
+          }
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "PackageDeclaration"
+      },
+      {
+        "op": "rule-ref",
+        "name": "PackageBody"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "PrefixMetadataMember",
+    "PackageDeclaration",
+    "PackageBody"
+  ],
+  "semantic_types": [
+    "LibraryPackage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.library-package.positive.library"
+    ],
+    "negative": [
+      "kerml.structure.library-package.negative.missing-name"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "LibraryPackage",
+    "authority": "KerML",
+    "supertypes": [
+      "Package"
+    ],
+    "shacl_shape": "LibraryPackageShape",
+    "properties": [
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#LibraryPackage",
+      "references/sysmlv2/KerML-shapes.ttl#LibraryPackageShape"
+    ]
+  }
+}

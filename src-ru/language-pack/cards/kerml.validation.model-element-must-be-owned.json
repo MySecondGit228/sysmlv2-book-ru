@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.validation.model-element-must-be-owned",
+  "title": "Model Element Must Be Owned",
+  "language": "KerML",
+  "category": [
+    "validation"
+  ],
+  "summary": "Every non-root model element is owned by (a member of) a namespace; a bare top-level usage/def that is not a package is an orphan.",
+  "keywords": [
+    "model",
+    "element",
+    "must",
+    "be",
+    "owned",
+    "structural",
+    "obligation",
+    "validation",
+    "kerml"
+  ],
+  "aliases": [
+    "model-element-must-be-owned"
+  ],
+  "normative_rules": [],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.2",
+      "anchor": "concrete-syntax",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": null,
+  "rule_dependencies": [],
+  "semantic_types": [],
+  "validation_rules": [
+    "model-element-must-be-owned"
+  ],
+  "examples": {
+    "positive": [],
+    "negative": [],
+    "composed": []
+  },
+  "support": {
+    "parse": "unknown",
+    "lower": "unknown",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "crates/testing/sysml-spec-tests/spec-obligations/structural.md",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "34777f0dc56f78f2b06be1d8a8c4e35f17f45c81b656056b50bc98c6f5d6981b",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.individual-usage",
+  "title": "Individual Usage",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An individual usage (the `individual` prefix) names a single identified occurrence. The spec models it as an OccurrenceUsage with isIndividual = true; it lowers to an OccurrenceUsage carrying that flag — there is no distinct IndividualUsage metaclass.",
+  "keywords": [
+    "individual",
+    "occurrence",
+    "usage"
+  ],
+  "aliases": [
+    "IndividualUsage"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "IndividualUsage"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.9.4",
+      "anchor": "individual-definitions-and-usages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "BasicUsagePrefix"
+      },
+      {
+        "op": "assignment",
+        "feature": "isIndividual",
+        "operator": "?=",
+        "item": {
+          "op": "keyword",
+          "value": "individual"
+        }
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "UsageExtensionKeyword"
+        }
+      },
+      {
+        "op": "rule-ref",
+        "name": "Usage"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "BasicUsagePrefix",
+    "UsageExtensionKeyword",
+    "Usage"
+  ],
+  "semantic_types": [
+    "OccurrenceUsage"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.individual-usage.positive.individual"
+    ],
+    "negative": [
+      "sysml.structure.individual-usage.negative.unresolved-type"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

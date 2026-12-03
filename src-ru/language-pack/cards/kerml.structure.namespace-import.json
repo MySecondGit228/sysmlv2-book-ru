@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.structure.namespace-import",
+  "title": "Namespace Import",
+  "language": "KerML",
+  "category": [
+    "structure"
+  ],
+  "summary": "A namespace import brings every member of a namespace into scope, written import Path::*. It lowers to a distinct NamespaceImport and is the wildcard companion of the single-member membership import.",
+  "keywords": [
+    "import",
+    "namespace",
+    "wildcard"
+  ],
+  "aliases": [
+    "NamespaceImport"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "kerml",
+      "name": "NamespaceImport"
+    },
+    {
+      "grammar": "sysml",
+      "name": "NamespaceImport"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.2.4.6",
+      "anchor": "namespaceimport",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "rule-ref",
+        "name": "ImportPrefix"
+      },
+      {
+        "op": "choice",
+        "items": [
+          {
+            "op": "rule-ref",
+            "name": "ImportedNamespace"
+          },
+          {
+            "op": "assignment",
+            "feature": "ownedRelatedElement",
+            "operator": "+=",
+            "item": {
+              "op": "rule-ref",
+              "name": "FilterPackage"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "ImportPrefix",
+    "ImportedNamespace",
+    "FilterPackage"
+  ],
+  "semantic_types": [
+    "NamespaceImport"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.structure.namespace-import.positive.wildcard"
+    ],
+    "negative": [
+      "kerml.structure.namespace-import.negative.dangling-path"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.xtext/src/org/omg/kerml/xtext/KerML.xtext",
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "22a1e03f39138871f12f425d9c90d8640eabd5ed82cdafb049ffad55c44fed74",
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "NamespaceImport",
+    "authority": "KerML",
+    "supertypes": [
+      "Import"
+    ],
+    "shacl_shape": "NamespaceImportShape",
+    "properties": [
+      {
+        "name": "source",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "target",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Element"
+      },
+      {
+        "name": "visibility",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#NamespaceImport",
+      "references/sysmlv2/KerML-shapes.ttl#NamespaceImportShape"
+    ]
+  }
+}

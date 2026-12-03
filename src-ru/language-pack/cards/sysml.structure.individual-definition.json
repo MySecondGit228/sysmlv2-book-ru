@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.1",
+  "id": "sysml.structure.individual-definition",
+  "title": "Individual Definition",
+  "language": "SysML",
+  "category": [
+    "structure"
+  ],
+  "summary": "An individual definition (`individual def X;`) defines a class constrained to represent at most one individual over its lifetime. The grammar rule `IndividualDefinition` returns OccurrenceDefinition with isIndividual = true — there is no distinct IndividualDefinition metaclass. It lowers to an OccurrenceDefinition carrying the flag (the spec's owned empty-multiplicity member is consciously carried by the flag alone).",
+  "keywords": [
+    "individual",
+    "def",
+    "occurrence",
+    "definition"
+  ],
+  "aliases": [
+    "IndividualDefinition"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "sysml",
+      "name": "IndividualDefinition"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "SysML",
+      "clause": "7.9.4",
+      "anchor": "individual-definitions-and-usages",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "sequence",
+    "items": [
+      {
+        "op": "optional",
+        "item": {
+          "op": "rule-ref",
+          "name": "BasicDefinitionPrefix"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "isIndividual",
+        "operator": "?=",
+        "item": {
+          "op": "keyword",
+          "value": "individual"
+        }
+      },
+      {
+        "op": "assignment",
+        "feature": "ownedRelationship",
+        "operator": "+=",
+        "item": {
+          "op": "rule-ref",
+          "name": "EmptyMultiplicityMember"
+        }
+      },
+      {
+        "op": "zero-or-more",
+        "item": {
+          "op": "rule-ref",
+          "name": "DefinitionExtensionKeyword"
+        }
+      },
+      {
+        "op": "keyword",
+        "value": "def"
+      },
+      {
+        "op": "rule-ref",
+        "name": "Definition"
+      }
+    ]
+  },
+  "rule_dependencies": [
+    "BasicDefinitionPrefix",
+    "EmptyMultiplicityMember",
+    "DefinitionExtensionKeyword",
+    "Definition"
+  ],
+  "semantic_types": [
+    "OccurrenceDefinition"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "sysml.structure.individual-definition.positive.individual-def"
+    ],
+    "negative": [
+      "sysml.structure.individual-definition.negative.unresolved-supertype"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "validated",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.sysml.xtext/src/org/omg/sysml/xtext/SysML.xtext",
+      "references/sysmlv2/derived/SysML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "9f3ab27959272f9f4b2ee5082ce16516d032145c48b3e44731f6073a27f019dd",
+      "87fb7c1609722021e327fbb638690d1f607d73bafd29170965547b178c27b0db"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  }
+}

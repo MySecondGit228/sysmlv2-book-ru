@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.1",
+  "id": "kerml.expression.literal-boolean",
+  "title": "Boolean Literal",
+  "language": "Expressions",
+  "category": [
+    "expression"
+  ],
+  "summary": "A boolean literal is one of the two truth constants, true or false.",
+  "keywords": [
+    "boolean",
+    "true",
+    "false",
+    "literal"
+  ],
+  "aliases": [
+    "LiteralBoolean"
+  ],
+  "normative_rules": [
+    {
+      "grammar": "expressions",
+      "name": "LiteralBoolean"
+    }
+  ],
+  "normative_clauses": [
+    {
+      "document": "KerML",
+      "clause": "8.3.4.8.9",
+      "anchor": "literalboolean",
+      "resolution": "exact"
+    }
+  ],
+  "normalized_grammar": {
+    "op": "assignment",
+    "feature": "value",
+    "operator": "=",
+    "item": {
+      "op": "rule-ref",
+      "name": "BooleanValue"
+    }
+  },
+  "rule_dependencies": [
+    "BooleanValue"
+  ],
+  "semantic_types": [
+    "LiteralBoolean"
+  ],
+  "validation_rules": [],
+  "examples": {
+    "positive": [
+      "kerml.expression.literal-boolean.positive.bool"
+    ],
+    "negative": [
+      "kerml.expression.literal-boolean.negative.missing-value"
+    ],
+    "composed": []
+  },
+  "support": {
+    "parse": "validated",
+    "lower": "validated",
+    "resolve": "unknown",
+    "elaborate": "unknown",
+    "validate": "unknown",
+    "execute": "unknown",
+    "format": "unknown",
+    "lsp": "unknown"
+  },
+  "known_gaps": [],
+  "related_cards": [],
+  "provenance": {
+    "spec_drop": "2025-04",
+    "source_paths": [
+      "references/sysmlv2/SysML-v2-Pilot-Implementation/org.omg.kerml.expressions.xtext/src/org/omg/kerml/expressions/xtext/KerMLExpressions.xtext",
+      "references/sysmlv2/derived/KerML-spec-r2025-04.txt"
+    ],
+    "source_hashes": [
+      "322cf9f30f701186b9eb0fe849d3cab1680424d5605ed8e4e961f6649201afcb",
+      "9d081aa915cb43a3d2ee601c45c3c4a86de7ec9a42f1a8f3d1b8b56cb078d21c"
+    ],
+    "generated_by": "tools/spec-index@2025-04"
+  },
+  "metamodel_facet": {
+    "metaclass": "LiteralBoolean",
+    "authority": "KerML",
+    "supertypes": [
+      "LiteralExpression"
+    ],
+    "shacl_shape": "LiteralBooleanShape",
+    "properties": [
+      {
+        "name": "chainingFeature",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "differencingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "featuringType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "importedMembership",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Membership"
+      },
+      {
+        "name": "intersectingType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "isModelLevelEvaluable",
+        "multiplicity": "1",
+        "kind": "boolean"
+      },
+      {
+        "name": "owningType",
+        "multiplicity": "0..1",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "parameter",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "result",
+        "multiplicity": "1",
+        "kind": "reference",
+        "reference_type": "Feature"
+      },
+      {
+        "name": "type",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "unioningType",
+        "multiplicity": "0..*",
+        "kind": "reference",
+        "reference_type": "Type"
+      },
+      {
+        "name": "value",
+        "multiplicity": "1",
+        "kind": "boolean"
+      }
+    ],
+    "source_pointers": [
+      "references/sysmlv2/Kerml-Vocab.ttl#LiteralBoolean",
+      "references/sysmlv2/KerML-shapes.ttl#LiteralBooleanShape"
+    ]
+  }
+}
